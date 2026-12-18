@@ -1,0 +1,13 @@
+node_modules/
+android/.gradle/
+android/local.properties
+android/**/build/
+.env
+.env.*
+*.db
+*.sqlite
+*.sqlite3
+*.jks
+*.keystore
+google-services.json
+.DS_Store

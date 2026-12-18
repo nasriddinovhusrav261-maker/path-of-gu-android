@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#17212b">
+<title>Path of Gu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="header">
+  <div class="logo">PATH OF GU</div>
+  <div class="location">Восточные равнины · Рынок трёх дорог</div>
+</header>
+
+<main id="chat" class="chat">
+  <div class="date">ДЕНЬ 8 · УТРО</div>
+
+  <article class="message system">
+    <b>Система мира</b>
+    <p>Наступил новый день. Торговцы открывают лавки, жители отправляются по своим делам.</p>
+    <time>08:00</time>
+  </article>
+
+  <article class="message player">
+    <b>Хусрав</b>
+    <p>Осмотреть рынок</p>
+    <time>08:02</time>
+  </article>
+
+  <article class="message system">
+    <b>Результат</b>
+    <p>На рынке открыты торговые ряды. Рядом находятся кузница и лавка травника.</p>
+    <time>08:02</time>
+  </article>
+</main>
+
+<section class="actions">
+  <button onclick="gameAction('Осмотреть рынок')">Осмотреть</button>
+  <button onclick="gameAction('Персонаж')">Персонаж</button>
+  <button onclick="gameAction('Культивация')">Культивация</button>
+</section>
+
+<nav class="navigation">
+  <button onclick="gameAction('Коллекция Gu')">Gu</button>
+  <button onclick="gameAction('Инвентарь')">Инвентарь</button>
+  <button onclick="gameAction('Карта мира')">Мир</button>
+  <button onclick="gameAction('Журнал')">Журнал</button>
+</nav>
+
+<form class="input-area" onsubmit="sendCommand(event)">
+  <input id="command" placeholder="Введите действие или команду..." autocomplete="off">
+  <button type="submit">➤</button>
+</form>
+
+<script src="app.js"></script>
+</body>
+</html>
