@@ -1,58 +1,125 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="theme-color" content="#17212b">
-<title>Path of Gu</title>
-<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#211d19">
+  <title>Path of Gu</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="header">
-  <div class="logo">PATH OF GU</div>
-  <div class="location">Восточные равнины · Рынок трёх дорог</div>
-</header>
 
-<main id="chat" class="chat">
-  <div class="date">ДЕНЬ 8 · УТРО</div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title">PATH OF GU</div>
+      <div class="brand-subtitle">Путь бессмертного</div>
+    </div>
 
-  <article class="message system">
-    <b>Система мира</b>
-    <p>Наступил новый день. Торговцы открывают лавки, жители отправляются по своим делам.</p>
-    <time>08:00</time>
-  </article>
+    <div class="player-info">
+      <div class="player-avatar">Х</div>
+      <div>
+        <div class="player-name">Хусрав</div>
+        <div class="player-rank">Ранг 1 · Начальная ступень</div>
+      </div>
+    </div>
 
-  <article class="message player">
-    <b>Хусрав</b>
-    <p>Осмотреть рынок</p>
-    <time>08:02</time>
-  </article>
+    <div class="resources">
+      <div class="resource"><span>◈</span> 105</div>
+      <div class="resource"><span>✧</span> 4 / 100</div>
+      <div class="resource"><span>♧</span> 100%</div>
+    </div>
 
-  <article class="message system">
-    <b>Результат</b>
-    <p>На рынке открыты торговые ряды. Рядом находятся кузница и лавка травника.</p>
-    <time>08:02</time>
-  </article>
-</main>
+    <div class="world-time">
+      <div>ДЕНЬ 8</div>
+      <span>Утро · 08:00</span>
+    </div>
+  </header>
 
-<section class="actions">
-  <button onclick="gameAction('Осмотреть рынок')">Осмотреть</button>
-  <button onclick="gameAction('Персонаж')">Персонаж</button>
-  <button onclick="gameAction('Культивация')">Культивация</button>
-</section>
+  <main class="game-layout">
 
-<nav class="navigation">
-  <button onclick="gameAction('Коллекция Gu')">Gu</button>
-  <button onclick="gameAction('Инвентарь')">Инвентарь</button>
-  <button onclick="gameAction('Карта мира')">Мир</button>
-  <button onclick="gameAction('Журнал')">Журнал</button>
-</nav>
+    <aside class="left-panel">
+      <div class="panel-heading">Положение</div>
+      <div class="location-name">Восточные равнины</div>
+      <div class="location-detail">Рынок трёх дорог</div>
 
-<form class="input-area" onsubmit="sendCommand(event)">
-  <input id="command" placeholder="Введите действие или команду..." autocomplete="off">
-  <button type="submit">➤</button>
-</form>
+      <div class="panel-divider"></div>
 
-<script src="app.js"></script>
+      <div class="panel-heading">События мира</div>
+      <div class="notice">
+        <span class="notice-mark">◆</span>
+        <div>
+          <b>Новый день</b>
+          <p>Торговцы открывают лавки.</p>
+        </div>
+      </div>
+      <div class="notice">
+        <span class="notice-mark">◆</span>
+        <div>
+          <b>Рынок</b>
+          <p>Доступны торговые ряды.</p>
+        </div>
+      </div>
+
+      <div class="panel-divider"></div>
+
+      <div class="panel-heading">Активность</div>
+      <p class="small-text" id="activity-text">Мир продолжает жить своей жизнью.</p>
+    </aside>
+
+    <section class="world-area">
+      <div class="world-art">
+        <div class="mountain mountain-back"></div>
+        <div class="mountain mountain-middle"></div>
+        <div class="mountain mountain-front"></div>
+        <div class="mist mist-one"></div>
+        <div class="mist mist-two"></div>
+        <div class="pagoda pagoda-one"><span></span></div>
+        <div class="pagoda pagoda-two"><span></span></div>
+        <div class="world-caption">
+          <div class="caption-kicker">ВОСТОЧНЫЕ РАВНИНЫ</div>
+          <h1 id="view-title">Рынок трёх дорог</h1>
+          <p id="view-description">Торговые ряды пробуждаются с первыми лучами солнца.</p>
+        </div>
+      </div>
+
+      <div class="scene-actions" id="scene-actions">
+        <button class="action-button primary" data-action="Осмотреть рынок">Осмотреть рынок</button>
+        <button class="action-button" data-action="Поговорить с торговцами">Торговцы</button>
+        <button class="action-button" data-action="Исследовать окрестности">Окрестности</button>
+      </div>
+
+      <div class="event-log" id="event-log" aria-live="polite">
+        <span class="log-label">ЛЕТОПИСЬ</span>
+        <span id="log-message">Вы находитесь на рынке трёх дорог.</span>
+      </div>
+    </section>
+
+    <aside class="right-panel">
+      <div class="panel-heading">Путь развития</div>
+      <button class="menu-button active" data-screen="home">⌂ <span>Главная</span></button>
+      <button class="menu-button" data-screen="character">◉ <span>Персонаж</span></button>
+      <button class="menu-button" data-screen="cultivation">✧ <span>Культивация</span></button>
+      <button class="menu-button" data-screen="gu">❖ <span>Управление Gu</span></button>
+      <button class="menu-button" data-screen="inventory">▤ <span>Инвентарь</span></button>
+      <button class="menu-button" data-screen="construction">⌂ <span>Строительство</span></button>
+      <button class="menu-button" data-screen="map">◇ <span>Карта мира</span></button>
+      <button class="menu-button" data-screen="journal">▧ <span>Журнал</span></button>
+      <button class="menu-button" data-screen="clan">♧ <span>Семья и клан</span></button>
+      <button class="menu-button" data-screen="settings">⚙ <span>Настройки</span></button>
+    </aside>
+
+  </main>
+
+  <nav class="bottom-nav">
+    <button data-screen="skills">Навыки</button>
+    <button data-screen="professions">Профессии</button>
+    <button data-screen="collection">Коллекция Gu</button>
+    <button data-screen="battle">Сражения</button>
+    <button data-screen="shop">Магазин</button>
+    <button data-screen="npcs">Мир и NPC</button>
+    <button data-screen="travel">Путешествия</button>
+  </nav>
+
+  <script src="app.js"></script>
 </body>
 </html>
