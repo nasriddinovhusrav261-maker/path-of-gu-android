@@ -560,3 +560,141 @@ button {
     font-size: 8px;
   }
 }
+
+/* ===== PATH OF GU — START MENU ===== */
+
+#game-app[hidden] {
+  display: none !important;
+}
+
+.start-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-image: url("assets/main_menu_bg.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  animation: startMenuAppear 0.8s ease both;
+}
+
+.start-menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 13, 16, 0.94) 0%,
+    rgba(12, 13, 16, 0.78) 30%,
+    rgba(12, 13, 16, 0.25) 58%,
+    rgba(12, 13, 16, 0.03) 100%
+  );
+  pointer-events: none;
+}
+
+.start-menu-content {
+  position: relative;
+  z-index: 1;
+  width: min(36%, 390px);
+  min-width: 250px;
+  margin-left: clamp(22px, 5vw, 76px);
+  padding: 18px 0;
+}
+
+.start-menu-content h1 {
+  margin: 0 0 24px;
+  color: #e8d2a2;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 43px);
+  letter-spacing: 0.12em;
+  text-shadow: 0 3px 14px #000;
+}
+
+.start-menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.start-menu-buttons button {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 1px solid rgba(184, 153, 99, 0.65);
+  border-radius: 3px;
+  background: rgba(18, 19, 21, 0.78);
+  color: #ded2b8;
+  font-family: Georgia, serif;
+  font-size: clamp(13px, 1.5vw, 16px);
+  letter-spacing: 0.04em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.start-menu-buttons button:first-child {
+  border-color: #d7b66f;
+  color: #f2dba8;
+  background: rgba(75, 57, 30, 0.82);
+}
+
+.start-menu-buttons button:active {
+  background: rgba(112, 85, 43, 0.85);
+  border-color: #e7c77e;
+}
+
+@keyframes startMenuAppear {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (max-width: 650px) {
+  .start-menu-content {
+    width: 42%;
+    min-width: 220px;
+    margin-left: 20px;
+  }
+
+  .start-menu-buttons {
+    gap: 7px;
+  }
+
+  .start-menu-buttons button {
+    min-height: 36px;
+    padding: 7px 11px;
+  }
+}
+
+@media (max-height: 420px) {
+  .start-menu-content {
+    padding: 8px 0;
+  }
+
+  .start-menu-content h1 {
+    margin-bottom: 12px;
+    font-size: 25px;
+  }
+
+  .start-menu-buttons {
+    gap: 5px;
+  }
+
+  .start-menu-buttons button {
+    min-height: 30px;
+    padding: 5px 10px;
+    font-size: 12px;
+  }
+}
+
+/* ===== END START MENU ===== */
+
+
+.start-menu[hidden] {
+  display: none !important;
+}

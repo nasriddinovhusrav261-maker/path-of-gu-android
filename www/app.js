@@ -258,3 +258,24 @@ document.querySelectorAll("[data-screen]").forEach(button => {
 });
 
 setScreen("home");
+
+const startMenu = document.getElementById("start-menu");
+const gameApp = document.getElementById("game-app");
+
+document.querySelectorAll("[data-menu-action]").forEach(button => {
+  button.addEventListener("click", () => {
+    const action = button.dataset.menuAction;
+
+    if (action === "continue") {
+      startMenu.hidden = true;
+      gameApp.hidden = false;
+      setScreen("home");
+    }
+
+    if (action === "settings") {
+      startMenu.hidden = true;
+      gameApp.hidden = false;
+      setScreen("settings");
+    }
+  });
+});

@@ -8,6 +8,21 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <section class="start-menu" id="start-menu">
+    <div class="start-menu-content">
+      <h1>PATH OF GU</h1>
+      <nav class="start-menu-buttons">
+        <button data-menu-action="continue">Продолжить</button>
+        <button data-menu-action="new-game">Новая игра</button>
+        <button data-menu-action="load-game">Загрузить игру</button>
+        <button data-menu-action="settings">Настройки</button>
+        <button data-menu-action="exit">Выход</button>
+      </nav>
+    </div>
+  </section>
+
+  <div class="game-app" id="game-app" hidden>
+
 
   <header class="topbar">
     <div class="brand">
@@ -119,6 +134,8 @@
     <button data-screen="npcs">Мир и NPC</button>
     <button data-screen="travel">Путешествия</button>
   </nav>
+
+  </div>
 
   <script src="app.js"></script>
 </body>
