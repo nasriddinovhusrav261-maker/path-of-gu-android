@@ -51,35 +51,24 @@
   </header>
 
   <main class="game-layout">
-
-    <aside class="left-panel">
-      <div class="panel-heading">Положение</div>
-      <div class="location-name">Восточные равнины</div>
-      <div class="location-detail">Рынок трёх дорог</div>
-
-      <div class="panel-divider"></div>
-
-      <div class="panel-heading">События мира</div>
-      <div class="notice">
-        <span class="notice-mark">◆</span>
-        <div>
-          <b>Новый день</b>
-          <p>Торговцы открывают лавки.</p>
+    <section class="world-status" aria-label="Состояние мира">
+      <div class="location-card">
+        <div class="panel-heading">ТЕКУЩЕЕ МЕСТО</div>
+        <div class="location-name">Восточные равнины</div>
+        <div class="location-detail">Рынок трёх дорог</div>
+      </div>
+      <div class="world-events">
+        <div class="panel-heading">СОБЫТИЯ МИРА</div>
+        <div class="event-chips">
+          <div class="notice"><span class="notice-mark">◆</span><div><b>Новый день</b><p>Торговцы открывают лавки.</p></div></div>
+          <div class="notice"><span class="notice-mark">◆</span><div><b>Рынок</b><p>Доступны торговые ряды.</p></div></div>
         </div>
       </div>
-      <div class="notice">
-        <span class="notice-mark">◆</span>
-        <div>
-          <b>Рынок</b>
-          <p>Доступны торговые ряды.</p>
-        </div>
+      <div class="activity-card">
+        <div class="panel-heading">АКТИВНОСТЬ</div>
+        <p class="small-text" id="activity-text">Мир продолжает жить своей жизнью.</p>
       </div>
-
-      <div class="panel-divider"></div>
-
-      <div class="panel-heading">Активность</div>
-      <p class="small-text" id="activity-text">Мир продолжает жить своей жизнью.</p>
-    </aside>
+    </section>
 
     <section class="world-area">
       <div class="world-art">
@@ -108,33 +97,27 @@
         <span id="log-message">Вы находитесь на рынке трёх дорог.</span>
       </div>
     </section>
-
-    <aside class="right-panel">
-      <div class="panel-heading">Путь развития</div>
-      <button class="menu-button active" data-screen="home">⌂ <span>Главная</span></button>
-      <button class="menu-button" data-screen="character">◉ <span>Персонаж</span></button>
-      <button class="menu-button" data-screen="cultivation">✧ <span>Культивация</span></button>
-      <button class="menu-button" data-screen="gu">❖ <span>Управление Gu</span></button>
-      <button class="menu-button" data-screen="inventory">▤ <span>Инвентарь</span></button>
-      <button class="menu-button" data-screen="construction">⌂ <span>Строительство</span></button>
-      <button class="menu-button" data-screen="map">◇ <span>Карта мира</span></button>
-      <button class="menu-button" data-screen="journal">▧ <span>Журнал</span></button>
-      <button class="menu-button" data-screen="clan">♧ <span>Семья и клан</span></button>
-      <button class="menu-button" data-screen="settings">⚙ <span>Настройки</span></button>
-    </aside>
-
   </main>
 
-  <nav class="bottom-nav">
-    <button data-screen="skills">Навыки</button>
-    <button data-screen="professions">Профессии</button>
-    <button data-screen="collection">Коллекция Gu</button>
-    <button data-screen="battle">Сражения</button>
-    <button data-screen="shop">Магазин</button>
-    <button data-screen="npcs">Мир и NPC</button>
-    <button data-screen="travel">Путешествия</button>
+  <nav class="bottom-nav" aria-label="Разделы игры">
+    <button class="menu-button active" data-screen="home">⌂ Главная</button>
+    <button class="menu-button" data-screen="character">◉ Персонаж</button>
+    <button class="menu-button" data-screen="cultivation">✧ Культивация</button>
+    <button class="menu-button" data-screen="gu">❖ Гу</button>
+    <button class="menu-button" data-screen="inventory">▤ Предметы</button>
+    <button class="menu-button" data-screen="collection">Коллекция</button>
+    <button class="menu-button" data-screen="map">◇ Локации</button>
+    <button class="menu-button" data-screen="battle">⚔ Сражения</button>
+    <button class="menu-button" data-screen="professions">Профессии</button>
+    <button class="menu-button" data-screen="clan">♧ Семья и клан</button>
+    <button class="menu-button" data-screen="journal">▧ Журнал</button>
+    <button class="menu-button" data-screen="npcs">Мир и NPC</button>
+    <button class="menu-button" data-screen="travel">Путешествия</button>
+    <button class="menu-button" data-screen="skills">Навыки</button>
+    <button class="menu-button" data-screen="construction">Строительство</button>
+    <button class="menu-button" data-screen="shop">Торговля</button>
+    <button class="menu-button" data-screen="settings">⚙ Настройки</button>
   </nav>
-
   </div>
 
   <script src="app.js"></script>
