@@ -11,3 +11,6 @@ android/**/build/
 *.keystore
 google-services.json
 .DS_Store
+
+# Allow only the sanitized CI demo database.
+!ci-demo/path_of_gu.db

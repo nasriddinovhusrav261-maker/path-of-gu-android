@@ -39,6 +39,39 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Build Path of Gu engine
+        run: npm run build
+
+      - name: Install sanitized demo database
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "${GITHUB_ACTIONS:-}" != "true" ]]; then
+            echo "Demo database installation is only allowed on GitHub Actions." >&2
+            exit 1
+          fi
+          expected="eff2527a5d049cf9ce01ec2d59202232aa851b3e0fcdc1ad90c2f91963936ea1"
+          demo_source="ci-demo/path_of_gu.db"
+          target="www/assets/databases/path_of_gu.db"
+          if [[ ! -f "$demo_source" || -L "$demo_source" ]]; then
+            echo "Missing or unsafe CI demo database: $demo_source" >&2
+            exit 1
+          fi
+          echo "$expected  $demo_source" | sha256sum --check -
+          for dir in www www/assets www/assets/databases; do
+            if [[ -L "$dir" ]]; then
+              echo "Refusing to use symlinked directory: $dir" >&2
+              exit 1
+            fi
+          done
+          if [[ -e "$target" || -L "$target" ]]; then
+            echo "Refusing to overwrite existing database: $target" >&2
+            exit 1
+          fi
+          mkdir -p "$(dirname "$target")"
+          install -m 0644 "$demo_source" "$target"
+          echo "$expected  $target" | sha256sum --check -
+
       - name: Sync Capacitor
         run: npx cap sync android
 
