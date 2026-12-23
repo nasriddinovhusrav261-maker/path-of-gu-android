@@ -11,7 +11,11 @@ function text(selector, value) {
   if (element) element.textContent = String(value);
 }
 
-function showLog(message) {
+function showLog(message, silent = false) {
+  if (typeof window.addChronicleEntry === 'function') {
+    window.addChronicleEntry(message, silent);
+    return;
+  }
   const element = document.getElementById('log-message');
   if (!element) return;
 
@@ -164,10 +168,16 @@ function refreshScreen() {
       `Активных путешествий NPC: ${statistics.activeTrips}`
     );
   }
+
+  window.__PATH_OF_GU_STATE__ = state;
+  if (typeof window.renderRichView === 'function') {
+    window.renderRichView(document.body.dataset.currentScreen || screen, state, null);
+  }
 }
 
 async function reloadState() {
   state = await Game.loadGameState(database.query);
+  window.__PATH_OF_GU_STATE__ = state;
   refreshTopbar();
   refreshScreen();
 }
@@ -316,25 +326,56 @@ function onDocumentClick(event) {
     }
   }
 
+  const engineBtn = target.closest('[data-engine-action]');
+  if (engineBtn) {
+    const engineAction = engineBtn.dataset.engineAction;
+    let action = null;
+
+    if (engineAction === 'cultivate') {
+      action = async () => {
+        const result = await Game.cultivate(database);
+        return result.message;
+      };
+    } else if (engineAction === 'travel') {
+      action = async () => {
+        const result = await Game.travel(database);
+        const date = result.calendar;
+        return (
+          `Ты прибыл в ${result.destination}.\n` +
+          `День ${result.day} · год ${date.year} · ${date.season}.`
+        );
+      };
+    } else if (engineAction === 'profile') {
+      action = async () => Game.getCharacterProfile(state.player);
+    } else if (engineAction === 'inventory') {
+      action = async () =>
+        `Первобытные камни: ${state.player.stones}\n` +
+        `Травы: ${state.player.herbs}\n` +
+        `Мясо: ${state.player.meat}`;
+    }
+
+    if (action) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      void runAction(engineBtn, action);
+    }
+    return;
+  }
+
   const button = target.closest(
     '#scene-actions .action-button'
   );
 
-  if (!button) return;
+  if (!button || button.dataset.subscreen) return;
 
   const label = button.textContent.trim();
 
-  if (label === 'Вернуться на главную') return;
+  if (label === 'Вернуться на главную' || label === 'К списку раздела') return;
 
   const screen = currentScreen();
   let action = null;
 
-  if (screen === 'cultivation') {
-    action = async () => {
-      const result = await Game.cultivate(database);
-      return result.message;
-    };
-  } else if (screen === 'travel') {
+  if (screen === 'travel') {
     action = async () => {
       const result = await Game.travel(database);
       const date = result.calendar;
@@ -356,19 +397,6 @@ function onDocumentClick(event) {
         `Наступил день ${result.day}.`
       );
     };
-  } else if (screen === 'character') {
-    action = async () => Game.getCharacterProfile(state.player);
-  } else if (screen === 'inventory') {
-    action = async () =>
-      `Первобытные камни: ${state.player.stones}\n` +
-      `Травы: ${state.player.herbs}\n` +
-      `Мясо: ${state.player.meat}`;
-  } else if (screen === 'npcs' || screen === 'map') {
-    action = async () =>
-      `Живых NPC: ${state.statistics.alive}\n` +
-      `Семей: ${state.statistics.families}\n` +
-      `Родственных связей: ${state.statistics.relations}\n` +
-      `Активных путешествий: ${state.statistics.activeTrips}`;
   }
 
   if (!action) return;

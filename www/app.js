@@ -205,8 +205,10 @@ const actionResponses = {
   "Изучить маршруты": "Маршруты и путешествия будут связаны с картой и симуляцией мира."
 };
 
-function showLog(message) {
-  if (elements.log) elements.log.textContent = message;
+function showLog(message, silent = false) {
+  if (typeof window.addChronicleEntry === "function") {
+    window.addChronicleEntry(message, silent);
+  }
 }
 
 function addSceneButton(label, primary = false) {
@@ -218,7 +220,7 @@ function addSceneButton(label, primary = false) {
 }
 
 function gameAction(action) {
-  showLog(actionResponses[action] || "Это действие пока не подключено к игровой системе.");
+  showLog(actionResponses[action] || "Это действие пока не подключено к игровой системе.", false);
 }
 
 // Обработка действий всех динамически создаваемых кнопок.
@@ -753,6 +755,15 @@ function renderScreen(screenId) {
 
   elements.actions.replaceChildren();
 
+  const sidebarLabel = document.getElementById("sidebar-label");
+  if (sidebarLabel) {
+    sidebarLabel.textContent = screenId === "home"
+      ? "ДЕЙСТВИЯ"
+      : node
+        ? "КАТЕГОРИИ"
+        : "ПОДРАЗДЕЛЫ";
+  }
+
   const children = node ? node.children : navigationTree[screenId];
 
   if (children && children.length) {
@@ -767,6 +778,17 @@ function renderScreen(screenId) {
     screen.actions.forEach(([label, style]) => {
       addSceneButton(label, style === "primary");
     });
+  } else {
+    // Leaf subsection: offer quick return button inside sidebar for convenience
+    const backBtn = document.createElement("button");
+    backBtn.className = "action-button";
+    backBtn.textContent = "К списку раздела";
+    backBtn.addEventListener("click", goBack);
+    elements.actions.appendChild(backBtn);
+  }
+
+  if (typeof window.renderRichView === "function") {
+    window.renderRichView(screenId, window.__PATH_OF_GU_STATE__ || null, node);
   }
 
   document.querySelectorAll("[data-screen]").forEach(button => {
@@ -777,9 +799,12 @@ function renderScreen(screenId) {
     }
   });
 
-  showLog(screenId === "home"
-    ? "Вы находитесь на рынке трёх дорог."
-    : `Открыт раздел: ${node ? node.title : screen.title}.`);
+  showLog(
+    screenId === "home"
+      ? "Вы находитесь на рынке трёх дорог."
+      : `Открыт раздел: ${node ? node.title : screen.title}.`,
+    true
+  );
 }
 
 function setScreen(screenId) {
