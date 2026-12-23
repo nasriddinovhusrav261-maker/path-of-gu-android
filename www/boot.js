@@ -303,9 +303,15 @@ function onDocumentClick(event) {
     if (menuAction === 'exit') {
       event.preventDefault();
       event.stopImmediatePropagation();
-      window.alert(
-        'Для выхода используй системную кнопку «Назад» Android.'
-      );
+
+      if (Capacitor?.getPlatform?.() === 'android' && App?.exitApp) {
+        void App.exitApp().catch((error) => {
+          console.error('[Path of Gu] Не удалось закрыть приложение:', error);
+          window.alert('Не удалось закрыть приложение.');
+        });
+      } else {
+        window.alert('Выход доступен в Android-приложении.');
+      }
       return;
     }
   }
@@ -372,9 +378,37 @@ function onDocumentClick(event) {
   void runAction(button, action);
 }
 
-export function startPathOfGuClient() {
+export function startPathOfGuClient(App, Capacitor) {
   if (installed) return;
   installed = true;
+
+  if (Capacitor?.getPlatform?.() === 'android' && App?.addListener) {
+    void App.addListener('backButton', () => {
+      const startMenu = document.getElementById('start-menu');
+
+      if (startMenu && !startMenu.hidden) {
+        void App.exitApp().catch((error) => {
+          console.error('[Path of Gu] Не удалось закрыть приложение:', error);
+        });
+        return;
+      }
+
+      const screen = document.body.dataset.currentScreen || 'home';
+
+      if (screen !== 'home') {
+        if (typeof window.goBack === 'function') {
+          window.goBack();
+        }
+        return;
+      }
+
+      void App.exitApp().catch((error) => {
+        console.error('[Path of Gu] Не удалось закрыть приложение:', error);
+      });
+    }).catch((error) => {
+      console.error('[Path of Gu] Не удалось подключить Android Back:', error);
+    });
+  }
 
   document.addEventListener('click', onDocumentClick, true);
 
