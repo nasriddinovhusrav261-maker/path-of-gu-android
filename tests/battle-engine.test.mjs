@@ -8,7 +8,9 @@ import {
   finishBattle,
   beginParticipantTurn,
   endParticipantTurn,
-  setParticipantOperationalStatus
+  setParticipantOperationalStatus,
+  evaluateBattleAction,
+  resolveBattleAction
 } from '../www/battle/engine.mjs';
 
 const participants = [
