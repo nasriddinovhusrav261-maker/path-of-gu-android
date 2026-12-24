@@ -1646,11 +1646,49 @@ const GU = [
 ];
 
 function freezeRecord(record) {
+  if (record.host) {
+    const dossier = Object.freeze({
+      classification: `Гу ранга 1; качество ${record.qualityRange || "не указано"}; редкость: ${record.rarity}.`,
+      foodType: "Тип корма пока не утверждён; требуется отдельная таблица рационов для каждого Гу.",
+      foodAmount: "Количество корма за одно кормление не утверждено.",
+      feedingInterval: "Интервал кормления не утверждён.",
+      storageTime: "Срок безопасного хранения без кормления не утверждён; нельзя считать Гу обычным предметом.",
+      synthesis: "Рецепт синтеза и условия слияния не утверждены.",
+      upkeep: "Постоянные затраты на содержание не рассчитаны.",
+      activation: record.activation,
+      compatibility: `Естественная связь с видом ${record.host}; совместимость с человеком и другими существами требует отдельной проверки.`,
+      usesByHumans: "Возможное применение человеком — после проверки совместимости, контроля и стоимости активации.",
+      usesByAnimals: "Применение животными возможно только при естественной или искусственно сформированной совместимости.",
+      usesByMonsters: "Основной подтверждённый носитель указан в поле host; перенос на другие виды не гарантирован.",
+      limitations: "Не даёт постоянного эффекта; пределы силы, длительность и побочные эффекты требуют балансового тестирования.",
+      origin: record.origin
+    });
+    return Object.freeze({ ...record, dossier });
+  }
+
+  const dossier = Object.freeze({
+    anatomy: `Анатомия описывается через видовые признаки: ${record.biology} Покровы, органы движения и чувств приспособлены к биому: ${record.habitat.join(", ")}.`,
+    characteristics: `Ранг вида 1; аспекты: ${record.aspects.join(", ")}. ${record.biology}`,
+    cultivation: "Ранг вида не равен стадии отдельной особи. Рост и изменение качеств зависят от возраста, питания, среды и редких наследуемых особенностей; повышение ранга не гарантировано.",
+    qualityAndRarity: `Качество экземпляра: ${record.qualityRange}. Редкость вида: ${record.speciesRarity}. Индивидуальная редкость определяется отдельно при генерации особи и не выводится автоматически из редкости вида.`,
+    resistances: `Предполагаемая частичная адаптация к аспектам: ${record.aspects.join(", ")}. Это не иммунитет; точные величины сопротивлений не утверждены.`,
+    weaknesses: "Точные видовые слабости требуют наблюдений и тестов. Общие факторы риска: неподходящая среда, истощение, потеря укрытия и нарушение привычного режима питания.",
+    innateAbilities: record.combatBehavior,
+    combatAI: record.combatBehavior,
+    ecology: `Среда: ${record.habitat.join(", ")}. Рацион: ${record.diet} Экологическая роль зависит от численности популяции и доступности пищи.`,
+    reproduction: record.reproductionAndSocial,
+    socialStructure: record.reproductionAndSocial,
+    taming: "Приручение требует изучения поведения, подходящего корма, постепенного привыкания и безопасного обращения. Успех не гарантирован; отдельные особи могут не поддаваться приручению.",
+    evolution: "Возможные наследуемые варианты и эволюционные ветви пока не утверждены. Изменение качества не означает автоматического повышения ранга.",
+    worldEvents: "Возможные события: миграция при нехватке пищи, изменение численности, конкуренция за территорию и редкие наблюдения жителей. Глобальные события не назначаются только по рангу 1.",
+    gameplayRole: `Игровая роль определяется биомом, поведением и материалами: ${record.drops.join(", ")}. Запись каталога сама по себе не создаёт экземпляра в мире.`
+  });
   return Object.freeze({ ...record,
     aspects: record.aspects ? Object.freeze([...record.aspects]) : undefined,
     habitat: record.habitat ? Object.freeze([...record.habitat]) : undefined,
     drops: record.drops ? Object.freeze([...record.drops]) : undefined,
-    guIds: record.guIds ? Object.freeze([...record.guIds]) : undefined
+    guIds: record.guIds ? Object.freeze([...record.guIds]) : undefined,
+    dossier
   });
 }
 
