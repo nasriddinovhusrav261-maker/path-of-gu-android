@@ -5,7 +5,7 @@
  * It does not calculate damage, costs, initiative, AI decisions, or database writes.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.6.0';
+export const BATTLE_ENGINE_VERSION = '0.7.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -28,7 +28,8 @@ const cloneState = state => ({
     aperture: participant.aperture ? { ...participant.aperture } : undefined,
     knowledge: participant.knowledge ? { ...participant.knowledge } : undefined,
     resources: participant.resources ? { ...participant.resources } : undefined,
-    gu: participant.gu ? [...participant.gu] : undefined
+    gu: participant.gu ? [...participant.gu] : undefined,
+    guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {}
   })),
   environment: { ...state.environment },
   events: state.events.map(event => ({ ...event })),
@@ -59,6 +60,14 @@ function validateParticipant(participant, index) {
   }
   if (participant.gu && new Set(participant.gu).size !== participant.gu.length) {
     throw new TypeError(`participants[${index}].gu must not contain duplicate Gu ids`);
+  }
+  if (participant.guAvailability != null && !isRecord(participant.guAvailability)) {
+    throw new TypeError(`participants[${index}].guAvailability must be an object`);
+  }
+  for (const [guId, status] of Object.entries(participant.guAvailability ?? {})) {
+    if (!participant.gu?.includes(guId) || !['available', 'temporarily_unavailable'].includes(status)) {
+      throw new TypeError(`participants[${index}].guAvailability contains an invalid Gu id or status`);
+    }
   }
   if (participant.resources) {
     for (const [resource, amount] of Object.entries(participant.resources)) {
@@ -122,7 +131,8 @@ export function createBattleState({
       aperture: participant.aperture ? { ...participant.aperture } : undefined,
       knowledge: participant.knowledge ? { ...participant.knowledge } : undefined,
       resources: participant.resources ? { ...participant.resources } : undefined,
-      gu: participant.gu ? [...participant.gu] : undefined
+      gu: participant.gu ? [...participant.gu] : undefined,
+      guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {}
     })),
     environment: cloneRecord(environment, 'environment'),
     events: [],
@@ -589,9 +599,12 @@ export function evaluateGuActivation(state, { actorId, guId } = {}, definition =
   const actor = state.participants.find(item => item.id === actorId);
   const costs = definition.activationCosts ?? {};
   if (!isRecord(costs)) return { status: 'invalid', reason: 'activation_costs_must_be_object', checks: [] };
+  const guOwned = Array.isArray(actor.gu) && actor.gu.includes(guId);
+  const guStatus = actor.guAvailability?.[guId] ?? 'available';
   const checks = [
     { requirement: 'actor_active', passed: actor.operationalStatus === 'active' },
-    { requirement: 'gu_owned', passed: Array.isArray(actor.gu) && actor.gu.includes(guId) }
+    { requirement: 'gu_owned', passed: guOwned },
+    { requirement: 'gu_available', passed: guOwned && guStatus === 'available' }
   ];
   for (const [resource, amount] of Object.entries(costs)) {
     if (!resource.trim() || !Number.isFinite(amount) || amount < 0) {
@@ -608,6 +621,39 @@ export function evaluateGuActivation(state, { actorId, guId } = {}, definition =
     return { status: 'failed', reason: `requirement_failed:${failed.requirement}`, checks, costs: { ...costs } };
   }
   return { status: 'ready', reason: null, checks, costs: { ...costs } };
+}
+
+/**
+ * Set an owned Gu's availability explicitly.
+ * No automatic timer or recovery rule is inferred; callers decide when it becomes available again.
+ */
+export function setGuAvailability(state, participantId, guId, status, reason = null, timestamp = Date.now()) {
+  if (!isRecord(state) || state.status !== 'active') throw new Error('Only an active battle can change Gu availability');
+  if (!['available', 'temporarily_unavailable'].includes(status)) {
+    throw new TypeError('Gu status must be available or temporarily_unavailable');
+  }
+  if (typeof participantId !== 'string' || !participantId.trim()) throw new TypeError('participantId is required');
+  if (typeof guId !== 'string' || !guId.trim()) throw new TypeError('guId is required');
+  if (reason != null && (typeof reason !== 'string' || !reason.trim())) throw new TypeError('reason must be a non-empty string or null');
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+  const source = state.participants.find(item => item.id === participantId);
+  if (!source) throw new Error('Participant is not in this battle');
+  if (!Array.isArray(source.gu) || !source.gu.includes(guId)) throw new Error('Participant does not own this Gu');
+
+  const next = cloneState(state);
+  const participant = next.participants.find(item => item.id === participantId);
+  participant.guAvailability = { ...(participant.guAvailability ?? {}), [guId]: status };
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'gu_availability_changed',
+    participantId,
+    guId,
+    status,
+    reason,
+    timestamp
+  });
+  next.updatedAt = timestamp;
+  return next;
 }
 
 /** Finish a battle with an explicit result; the engine does not infer victory. */
