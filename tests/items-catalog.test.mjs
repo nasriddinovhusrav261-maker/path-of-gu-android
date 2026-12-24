@@ -22,7 +22,7 @@ test("every item has valid metadata and a complete dossier", () => {
     assert.match(item.id, /^(MAT|PLT|CRE|PRC|CON|TLS|WPN|ARM|ACC|ART|SCR)-\d{3}$/);
     assert.ok(rarities.has(item.rarity), item.id);
     assert.ok(Number.isInteger(item.rank) && item.rank >= 1 && item.rank <= 9, item.id);
-    assert.equal(item.qualityMin, 1); assert.equal(item.qualityMax, 6);
+    assert.equal(item.qualityMin, 1, item.id); assert.equal(item.qualityMax, 7, item.id);
     assert.ok(item.categoryLabel && item.description.length > 20 && item.locations.length && item.uses.length && item.property.length > 10, item.id);
     assert.equal(item.status, "catalog_only");
     for (const field of fields) assert.ok(typeof item.dossier?.[field] === "string" && item.dossier[field].length > 10, item.id + " dossier." + field);
