@@ -15,7 +15,8 @@ import {
   commitActionCosts,
   releaseActionCosts,
   validateBattleEffects,
-  applyBattleEffects
+  applyBattleEffects,
+  evaluateGuActivation
 } from '../www/battle/engine.mjs';
 
 const participants = [
@@ -45,7 +46,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.5.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.6.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -346,4 +347,43 @@ test('rejects unsupported effect fields, sections, targets, and non-finite value
   assert.equal(validateBattleEffects(state, [{ type: 'set_participant_field', participantId: 'missing', section: 'body', field: 'value', value: 1 }]).reason, 'effect_participant_not_found');
   assert.equal(validateBattleEffects(state, [{ type: 'set_environment_field', field: 'bad-field', value: 1 }]).reason, 'invalid_effect_field');
   assert.equal(validateBattleEffects(state, [{ type: 'set_environment_field', field: 'weather', value: Infinity }]).reason, 'invalid_effect_value');
+});
+
+test('evaluates Gu activation using ownership and available resources without spending them', () => {
+  const guParticipants = [
+    { ...participants[0], gu: ['gu_test'], resources: { essence: 10 } },
+    participants[1]
+  ];
+  const state = createBattleState({ id: 'gu-activation-test', participants: guParticipants });
+  const definition = { id: 'gu_test', activationCosts: { essence: 4 } };
+  const ready = evaluateGuActivation(state, { actorId: 'player', guId: 'gu_test' }, definition);
+  assert.equal(ready.status, 'ready');
+  assert.deepEqual(ready.costs, { essence: 4 });
+  assert.equal(state.participants[0].resources.essence, 10);
+  assert.equal(state.reservations.length, 0);
+
+  const missing = evaluateGuActivation(state, { actorId: 'player', guId: 'not_owned' }, { id: 'not_owned' });
+  assert.equal(missing.status, 'failed');
+  assert.equal(missing.reason, 'requirement_failed:gu_owned');
+
+  const reserved = reserveActionCosts(state, 'other-action', 'player', { essence: 8 }, 2);
+  const unavailable = evaluateGuActivation(reserved, { actorId: 'player', guId: 'gu_test' }, definition);
+  assert.equal(unavailable.status, 'failed');
+  assert.equal(unavailable.reason, 'requirement_failed:resource_available:essence');
+  assert.equal(reserved.participants[0].resources.essence, 10);
+});
+
+test('rejects malformed Gu activation definitions and invalid ownership data', () => {
+  assert.throws(() => createBattleState({
+    id: 'bad-gu-inventory',
+    participants: [{ ...participants[0], gu: ['gu_a', 'gu_a'] }, participants[1]]
+  }), /duplicate Gu ids/);
+  const state = createBattleState({
+    id: 'bad-gu-costs',
+    participants: [{ ...participants[0], gu: ['gu_test'] }, participants[1]]
+  });
+  assert.equal(
+    evaluateGuActivation(state, { actorId: 'player', guId: 'gu_test' }, { activationCosts: { essence: -1 } }).reason,
+    'invalid_activation_costs'
+  );
 });
