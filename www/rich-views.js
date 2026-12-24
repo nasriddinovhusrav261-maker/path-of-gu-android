@@ -590,19 +590,23 @@
 
     if (has(key, "расходные")) {
       return `
-        ${heading("Расходные предметы")}
+        ${heading("Еда, лекарства и расходники")}
         <div class="card-grid wide">
           ${metricCard("Травы", `${herbs}`, "Текущее значение из сохранения")}
           ${metricCard("Мясо", `${meat}`, "Текущее значение из сохранения")}
         </div>
-        ${infoCard("Каталог расходников", "Лекарства, пища и средства восстановления будут добавлены отдельной частью каталога из 400 предметов.", [["Следующий этап", "gold"]])}
+        ${selected ? renderCatalogItemDetails(selected) : ""}
+        <div class="catalog-grid">${(catalog?.getItems({ category: "consumable" }) ?? []).map(renderCatalogItem).join("")}</div>
+        <p class="muted">Каталог не выдаёт эти предметы персонажу автоматически. Игровые эффекты и рецепты утверждаются отдельно.</p>
       `;
     }
 
     if (has(key, "особые")) {
+      const specialItems = (catalog?.getItems({ category: "artifact" }) ?? []).concat(catalog?.getItems({ category: "scroll" }) ?? []);
       return `
-        ${heading("Особые предметы")}
-        ${infoCard("Особые предметы ещё не добавлены", "Артефакты, реликвии, свитки и талисманы появятся в следующих частях каталога.", [["В разработке", "gold"]])}
+        ${heading("Артефакты, реликвии, свитки и талисманы")}
+        ${selected ? renderCatalogItemDetails(selected) : ""}
+        <div class="catalog-grid">${specialItems.map(renderCatalogItem).join("")}</div>
       `;
     }
 
