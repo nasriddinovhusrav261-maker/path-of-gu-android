@@ -1,15 +1,15 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.7.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.8.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
- * declarative effects, and Gu activation availability checks.
+ * declarative effects, Gu activation availability, and target-range evaluation.
  *
  * It does not define damage formulas, initiative, AI decisions,
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.7.0';
+export const BATTLE_ENGINE_VERSION = '0.8.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -207,6 +207,54 @@ export function recordBattleAction(state, action, timestamp = Date.now()) {
 
 
 
+/**
+ * Evaluate geometric distance using caller-supplied coordinates and range.
+ * Coordinates are abstract world units; no game scale or combat range is assumed.
+ */
+export function evaluateTargetRange(state, actorId, targetId, rangeDefinition = {}) {
+  if (!isRecord(state) || state.status !== 'active') {
+    return { status: 'invalid', reason: 'battle_not_active' };
+  }
+  if (typeof actorId !== 'string' || !actorId.trim() ||
+      typeof targetId !== 'string' || !targetId.trim()) {
+    return { status: 'invalid', reason: 'actor_and_target_required' };
+  }
+  if (!isRecord(rangeDefinition) ||
+      !Number.isFinite(rangeDefinition.maxDistance) ||
+      rangeDefinition.maxDistance < 0) {
+    return { status: 'invalid', reason: 'invalid_max_distance' };
+  }
+  const dimensions = rangeDefinition.dimensions ?? ['x', 'y'];
+  const allowedDimensions = new Set(['x', 'y', 'elevation']);
+  if (!Array.isArray(dimensions) || dimensions.length < 2 ||
+      new Set(dimensions).size !== dimensions.length ||
+      dimensions.some(axis => !allowedDimensions.has(axis))) {
+    return { status: 'invalid', reason: 'invalid_distance_dimensions' };
+  }
+  const actor = state.participants.find(item => item.id === actorId);
+  const target = state.participants.find(item => item.id === targetId);
+  if (!actor || !target) return { status: 'invalid', reason: 'participant_not_in_battle' };
+  if (!actor.position || !target.position) {
+    return { status: 'invalid', reason: 'position_required' };
+  }
+  for (const axis of dimensions) {
+    if (!Number.isFinite(actor.position[axis]) || !Number.isFinite(target.position[axis])) {
+      return { status: 'invalid', reason: 'position_coordinate_required' };
+    }
+  }
+  const distance = Math.sqrt(dimensions.reduce(
+    (sum, axis) => sum + (target.position[axis] - actor.position[axis]) ** 2,
+    0
+  ));
+  return {
+    status: distance <= rangeDefinition.maxDistance ? 'ready' : 'failed',
+    reason: distance <= rangeDefinition.maxDistance ? null : 'target_out_of_range',
+    distance,
+    maxDistance: rangeDefinition.maxDistance,
+    dimensions: [...dimensions]
+  };
+}
+
 const ACTION_REQUIREMENTS = new Set([
   'actor_active',
   'target_exists',
@@ -249,6 +297,15 @@ export function evaluateBattleAction(state, action, definition = {}) {
     return { status: 'invalid', reason: 'target_not_in_battle', checks: [] };
   }
 
+  let rangeCheck = null;
+  if (definition.range != null) {
+    if (!targetId) return { status: 'invalid', reason: 'range_requires_target', checks: [] };
+    rangeCheck = evaluateTargetRange(state, action.actorId, targetId, definition.range);
+    if (rangeCheck.status !== 'ready') {
+      return { status: rangeCheck.status, reason: rangeCheck.reason, checks: [], range: rangeCheck };
+    }
+  }
+
   const requirements = definition.requirements ?? [];
   if (!Array.isArray(requirements) ||
       requirements.some(requirement => typeof requirement !== 'string')) {
@@ -276,7 +333,7 @@ export function evaluateBattleAction(state, action, definition = {}) {
       checks
     };
   }
-  return { status: 'ready', reason: null, checks };
+  return { status: 'ready', reason: null, checks, ...(rangeCheck ? { range: rangeCheck } : {}) };
 }
 
 
