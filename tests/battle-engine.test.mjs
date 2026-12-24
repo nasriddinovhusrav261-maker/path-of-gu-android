@@ -6,7 +6,7 @@ import {
   validateBattleAction,
   recordBattleAction,
   finishBattle,
-  beginParticipantTurn,
+  evaluateInitiativeOrder,\n  beginParticipantTurn,
   endParticipantTurn,
   setParticipantOperationalStatus,
   evaluateBattleAction,
@@ -53,7 +53,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.11.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.12.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -655,3 +655,48 @@ test('action definitions can require clear line of sight', () => {
   assert.equal(blocked.reason, 'line_of_sight_blocked');
 });
 
+
+test('orders active participants by explicit initiative and preserves input order on ties', () => {
+  const state = createBattleState({ id: 'initiative-order-test', participants });
+  const result = evaluateInitiativeOrder(state, { player: 5, enemy: 8 });
+  assert.equal(result.status, 'ready');
+  assert.deepEqual(result.order, [
+    { position: 1, participantId: 'enemy', initiative: 8 },
+    { position: 2, participantId: 'player', initiative: 5 }
+  ]);
+  const tied = evaluateInitiativeOrder(state, { player: 7, enemy: 7 });
+  assert.deepEqual(tied.order.map(item => item.participantId), ['player', 'enemy']);
+});
+
+test('initiative ordering excludes incapacitated and withdrawn participants', () => {
+  const state = createBattleState({
+    id: 'initiative-status-test',
+    participants: [
+      participants[0],
+      { ...participants[1], operationalStatus: 'incapacitated' },
+      { id: 'ally', name: 'Союзник', team: 'player', operationalStatus: 'withdrawn' }
+    ]
+  });
+  const result = evaluateInitiativeOrder(state, { player: 3 });
+  assert.equal(result.status, 'ready');
+  assert.deepEqual(result.order.map(item => item.participantId), ['player']);
+});
+
+test('initiative ordering rejects missing, unknown, and non-finite values', () => {
+  const state = createBattleState({ id: 'invalid-initiative-test', participants });
+  assert.equal(evaluateInitiativeOrder(state, { player: 1 }).reason, 'initiative_value_required');
+  assert.equal(evaluateInitiativeOrder(state, { player: 1, enemy: 2, missing: 3 }).reason,
+    'initiative_for_unknown_participant');
+  assert.equal(evaluateInitiativeOrder(state, { player: 1, enemy: Infinity }).reason,
+    'initiative_value_must_be_finite');
+  assert.equal(evaluateInitiativeOrder(state, []).reason, 'initiative_values_must_be_object');
+});
+
+test('initiative ordering does not mutate battle state or begin a turn', () => {
+  const state = createBattleState({ id: 'initiative-readonly-test', participants });
+  const result = evaluateInitiativeOrder(state, { player: 4, enemy: 9 });
+  assert.equal(result.status, 'ready');
+  assert.equal(state.activeParticipantId, null);
+  assert.equal(state.events.length, 0);
+  assert.equal(state.turn, 1);
+});
