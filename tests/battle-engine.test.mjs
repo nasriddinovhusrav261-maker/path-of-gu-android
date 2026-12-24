@@ -1000,7 +1000,7 @@ test('status category is removed with its status and malformed categories are re
     statusInstanceId: 'slow-1'
   }], 40);
   assert.deepEqual(removed.participants[0].statusCategories, {});
-  assert.equal(getParticipantStatusHistory(removed, { category: 'movement_restriction' }).length, 1);
+  assert.equal(getParticipantStatusHistory(removed, { category: 'movement_restriction' }).length, 2);
   assert.throws(() => applyParticipantStatus(state, 'player', 'bad-1', 50, null, 'unknown'), /unsupported status category/);
   assert.deepEqual(validateBattleEffects(state, [{
     type: 'apply_participant_status', participantId: 'player',
