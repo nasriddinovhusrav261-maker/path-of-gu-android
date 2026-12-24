@@ -168,7 +168,7 @@ export function createBattleState({
     turn: 1,
     activeParticipantId: null,
     participants: participants.map(participant => ({
-      ...participant,
+      ...cloneData(participant),
       operationalStatus: participant.operationalStatus ?? 'active',
       position: participant.position ? { ...participant.position } : undefined,
       body: participant.body ? { ...participant.body } : undefined,
