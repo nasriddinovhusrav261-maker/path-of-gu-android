@@ -4,7 +4,7 @@ This registry distinguishes historical prototypes, design records, and code pres
 
 ## Unified engine
 
-Versions v0.1.0 through v0.11.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
+Versions v0.1.0 through v0.12.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -16,7 +16,7 @@ Versions v0.1.0 through v0.11.0 are successive stages of one evolving engine on 
 | v0.6.0 | Gu inventory IDs and read-only activation eligibility checks using ownership and available declared resources | Implemented; CI passed |
 | v0.7.0 | Explicit Gu availability states; activation rejects temporarily unavailable Gu; explicit reactivation | Implemented; CI passed |
 | v0.8.0 | Coordinate-based target distance and optional action-range enforcement using caller-supplied dimensions and maximum distance | Implemented; CI passed |\n| v0.9.0 | Explicit participant movement, caller-supplied distance limits, optional field bounds, immutable position updates and movement events | Implemented; CI passed |
-| v0.10.0 | Multi-point movement routes, total segment-distance checks, caller-supplied rectangular obstacles, route-blockage detection and immutable path application | Implemented; CI passed |\n| v0.11.0 | Straight-line 2D line-of-sight evaluation against caller-supplied rectangular obstacles; optional action eligibility requirement | Implemented; CI passed |
+| v0.10.0 | Multi-point movement routes, total segment-distance checks, caller-supplied rectangular obstacles, route-blockage detection and immutable path application | Implemented; CI passed |\n| v0.11.0 | Straight-line 2D line-of-sight evaluation against caller-supplied rectangular obstacles; optional action eligibility requirement | Implemented; CI passed |\n| v0.12.0 | Deterministic initiative ordering from caller-supplied values; stable original participant order for ties | Implemented; CI pending |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -63,13 +63,13 @@ Versions v0.1.0 through v0.11.0 are successive stages of one evolving engine on 
 - Action definitions may include `lineOfSight` to require a clear view before an action is eligible.
 - Missing positions and malformed obstacle definitions are rejected. Elevation, obstacle height, transparency, partial cover, vision range, and visibility rules are not inferred.
 
-## Current effect-model boundaries
+## v0.12.0 — Initiative ordering\n\n- `evaluateInitiativeOrder` accepts an explicit numeric initiative value for each active participant.\n- Higher values sort first. Equal values retain the original participant order, giving deterministic tie handling without hidden bonuses or randomness.\n- Incapacitated and withdrawn participants are excluded; unknown IDs, missing values, and non-finite values are rejected.\n- Evaluation is read-only. It does not generate initiative values, start or advance turns, calculate speed, or define simultaneous actions. The caller selects the next participant through the existing explicit turn API.\n\n## Current effect-model boundaries
 
 - Supported effects are `set_participant_field` for the `body`, `soul`, `aperture`, and `knowledge` records, and `set_environment_field` for environment data.
 - Effect values are finite numbers, strings, booleans, or null. Effects are declarative data, not executable callbacks.
 - The full effect batch is validated before application. Unsupported types, unknown participants, and malformed fields reject the batch without partial application.
 - Only successful action outcomes apply supported effects; failed outcomes apply none.
-- The engine still does not define damage, health formulas, Gu power formulas, status durations, numeric balance, initiative, AI, or database persistence.
+- The engine still does not define damage, health formulas, Gu power formulas, status durations, numeric balance, initiative-stat generation, AI, or database persistence.
 
 ## Historical prototype lineage
 
@@ -94,6 +94,6 @@ The following entries describe work previously reported in project conversations
 3. Do not assign final numeric combat statistics until the game design explicitly approves them.
 4. Keep quality and rarity independent; keep mutation as a category or trait rather than a quality tier.
 5. Keep body, soul, and aperture distinct. Soul is not a second health bar.
-6. Turn selection is currently explicit; initiative and turn ordering remain future work.
+6. Turn selection remains explicit; v0.12.0 provides ordering only from caller-supplied initiative values.
 7. Import or port old prototypes only after their source files and behavior are inspected.
 8. Promote changes from this integration branch to `main` only after review and tests.
