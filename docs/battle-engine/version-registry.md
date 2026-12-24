@@ -4,7 +4,7 @@ This registry distinguishes historical prototypes, design records, and code pres
 
 ## Unified engine
 
-Versions v0.1.0 through v0.18.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
+Versions v0.1.0 through v0.19.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -26,6 +26,7 @@ Versions v0.1.0 through v0.18.0 are successive stages of one evolving engine on 
 | v0.16.0 | Validated item-effect application and item consumption in one immutable resolution operation | Implemented; CI passed (64 tests and Android web-bundle build) |
 | v0.17.0 | Opaque participant status-instance IDs, validation, read-only apply/remove evaluation, and explicit immutable status application/removal with events | Implemented; CI passed (GitHub Actions push and pull-request checks; tests and Android web-bundle build) |
 | v0.18.0 | Declarative apply/remove participant-status effects, sequential batch validation, and integration with action/item effect resolution | Implemented; CI passed (70 tests and Android web-bundle build) |
+| v0.19.0 | Status-source metadata, validation, immutable cloning, and source-matched status removal in direct and declarative flows | Implemented; CI pending |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -78,6 +79,14 @@ Versions v0.1.0 through v0.18.0 are successive stages of one evolving engine on 
 - Higher values sort first. Equal values retain the original participant order, giving deterministic tie handling without hidden bonuses or randomness.
 - Incapacitated and withdrawn participants are excluded; unknown IDs, missing values, and non-finite values are rejected.
 - Evaluation is read-only. It does not generate initiative values, start or advance turns, calculate speed, or define simultaneous actions. The caller selects the next participant through the existing explicit turn API.
+
+## v0.19.0 — Status source tracking
+
+- Status instance IDs remain unchanged; participants may additionally carry `statusSources` records linking a status instance to a source type and source ID.
+- Supported source types are `gu`, `item`, `battle_action`, `environment`, and `other`.
+- Source metadata is validated against existing status instances, cloned immutably, and recorded in status-change events.
+- Direct status removal and declarative removal can require an exact source match. Legacy statuses without source metadata remain removable by ID without a source constraint.
+- This version does not define source gameplay effects, durations, or automatic expiration.
 
 ## v0.18.0 — Status effects in declarative resolution
 
