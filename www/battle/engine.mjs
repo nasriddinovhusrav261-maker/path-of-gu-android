@@ -1,7 +1,7 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.17.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.18.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
  * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, unified turn-action evaluation, and basic item inventory and use.
  *
@@ -9,7 +9,7 @@
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.17.0';
+export const BATTLE_ENGINE_VERSION = '0.18.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -705,10 +705,16 @@ export function evaluateBattleAction(state, action, definition = {}) {
 
 
 const EFFECT_PARTICIPANT_FIELDS = new Set(['body', 'soul', 'aperture', 'knowledge']);
-const EFFECT_TYPES = new Set(['set_participant_field', 'set_environment_field']);
+const EFFECT_TYPES = new Set(['set_participant_field', 'set_environment_field', 'apply_participant_status', 'remove_participant_status']);
 
 function validateEffect(effect, state) {
   if (!isRecord(effect) || !EFFECT_TYPES.has(effect.type)) return 'unsupported_effect';
+  if (effect.type === 'apply_participant_status' || effect.type === 'remove_participant_status') {
+    if (typeof effect.participantId !== 'string' ||
+        !state.participants.some(item => item.id === effect.participantId)) return 'effect_participant_not_found';
+    if (typeof effect.statusInstanceId !== 'string' || !effect.statusInstanceId.trim()) return 'invalid_status_instance_id';
+    return null;
+  }
   if (typeof effect.field !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(effect.field)) return 'invalid_effect_field';
   if (effect.value !== null &&
       !['string', 'boolean', 'number'].includes(typeof effect.value)) return 'invalid_effect_value';
@@ -725,9 +731,25 @@ function validateEffect(effect, state) {
 export function validateBattleEffects(state, effects) {
   if (!isRecord(state) || state.status !== 'active') return { valid: false, reason: 'battle_not_active' };
   if (!Array.isArray(effects)) return { valid: false, reason: 'effects_must_be_array' };
+  const statusSnapshot = new Map(state.participants.map(participant => [
+    participant.id, [...(participant.statuses ?? [])]
+  ]));
   for (let index = 0; index < effects.length; index += 1) {
-    const reason = validateEffect(effects[index], state);
+    const effect = effects[index];
+    const reason = validateEffect(effect, state);
     if (reason) return { valid: false, reason, index };
+    if (effect.type === 'apply_participant_status' || effect.type === 'remove_participant_status') {
+      const statuses = statusSnapshot.get(effect.participantId);
+      const present = statuses.includes(effect.statusInstanceId);
+      if (effect.type === 'apply_participant_status' && present) {
+        return { valid: false, reason: 'status_instance_already_present', index };
+      }
+      if (effect.type === 'remove_participant_status' && !present) {
+        return { valid: false, reason: 'status_instance_not_present', index };
+      }
+      if (effect.type === 'apply_participant_status') statuses.push(effect.statusInstanceId);
+      else statusSnapshot.set(effect.participantId, statuses.filter(id => id !== effect.statusInstanceId));
+    }
   }
   return { valid: true, reason: null };
 }
@@ -748,6 +770,13 @@ export function applyBattleEffects(state, effects) {
       participant[effect.section] = { ...(participant[effect.section] ?? {}), [effect.field]: effect.value };
     } else if (effect.type === 'set_environment_field') {
       next.environment[effect.field] = effect.value;
+    } else if (effect.type === 'apply_participant_status') {
+      const participant = next.participants.find(item => item.id === effect.participantId);
+      participant.statuses ??= [];
+      participant.statuses.push(effect.statusInstanceId);
+    } else if (effect.type === 'remove_participant_status') {
+      const participant = next.participants.find(item => item.id === effect.participantId);
+      participant.statuses = (participant.statuses ?? []).filter(id => id !== effect.statusInstanceId);
     }
   }
   return next;
