@@ -6,7 +6,7 @@ This registry separates historical prototypes, design documents, and code curren
 
 | Version | Scope | Repository status |
 |---|---|---|
-| v0.1.0 | Battle state foundation, participant records, action-envelope validation, event recording, explicit battle completion | Added on `battle-engine/integration`; isolated module and automated tests |
+| v0.1.0 | Battle state foundation, participant records, action-envelope validation, event recording, explicit battle completion | Superseded by v0.2.0 implementation on `battle-engine/integration` |\n| v0.2.0 | Participant operational status, explicit turn start/end, active participant validation, immutable lifecycle events | Added on `battle-engine/integration`; automated tests |
 
 The v0.1.0 module intentionally does **not** calculate damage, costs, Gu effects, initiative, AI, or database persistence. It does not invent health, soul, aperture, or monster statistics. It records action envelopes only; later versions will define and test their effects.
 
