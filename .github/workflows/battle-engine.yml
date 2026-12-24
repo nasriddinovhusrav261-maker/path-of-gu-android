@@ -37,3 +37,5 @@ jobs:
         run: npm ci
       - name: Run Battle Engine tests
         run: npm test
+      - name: Build existing Android web bundle
+        run: npm run build
