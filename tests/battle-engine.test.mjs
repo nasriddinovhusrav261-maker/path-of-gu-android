@@ -64,7 +64,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.18.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.19.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -967,6 +967,87 @@ test('status change evaluation rejects invalid targets and duplicate or missing 
   assert.equal(evaluateStatusChange(state, 'player', '', 'apply').reason, 'status_instance_id_required');
   assert.equal(evaluateStatusChange(state, 'player', 's1', 'expire').reason, 'unsupported_status_operation');
   assert.throws(() => applyParticipantStatus(state, 'player', 's1', Number.NaN), /timestamp must be finite/);
+});
+
+test('status sources are recorded, cloned, and can be matched when removing a status', () => {
+  const state = createBattleState({ id: 'status-source', participants });
+  const applied = applyParticipantStatus(state, 'player', 'burn-source-1', 10, {
+    type: 'gu', id: 'fire-worm'
+  });
+  assert.deepEqual(applied.participants[0].statuses, ['burn-source-1']);
+  assert.deepEqual(applied.participants[0].statusSources, [{
+    statusInstanceId: 'burn-source-1', type: 'gu', id: 'fire-worm'
+  }]);
+  assert.deepEqual(state.participants[0].statusSources, []);
+  assert.throws(() => removeParticipantStatus(applied, 'player', 'burn-source-1', 20, {
+    type: 'item', id: 'herb'
+  }), error => error.code === 'status_source_mismatch');
+  const removed = removeParticipantStatus(applied, 'player', 'burn-source-1', 30, {
+    type: 'gu', id: 'fire-worm'
+  });
+  assert.deepEqual(removed.participants[0].statuses, []);
+  assert.deepEqual(removed.participants[0].statusSources, []);
+  assert.deepEqual(applied.participants[0].statusSources, [{
+    statusInstanceId: 'burn-source-1', type: 'gu', id: 'fire-worm'
+  }]);
+});
+
+test('status source metadata rejects malformed, duplicate, and orphan records', () => {
+  assert.throws(() => createBattleState({ id: 'bad-source-type', participants: [
+    { ...participants[0], statuses: ['s1'], statusSources: [{ statusInstanceId: 's1', type: 'unknown', id: 'x' }] },
+    participants[1]
+  ] }), /statusSources entries require/);
+  assert.throws(() => createBattleState({ id: 'orphan-source', participants: [
+    { ...participants[0], statusSources: [{ statusInstanceId: 's1', type: 'gu', id: 'x' }] },
+    participants[1]
+  ] }), /must reference an existing status instance/);
+  assert.throws(() => createBattleState({ id: 'duplicate-source', participants: [
+    { ...participants[0], statuses: ['s1'], statusSources: [
+      { statusInstanceId: 's1', type: 'gu', id: 'a' },
+      { statusInstanceId: 's1', type: 'item', id: 'b' }
+    ] }, participants[1]
+  ] }), /must not contain duplicate status instance ids/);
+});
+
+test('declarative status effects preserve source and require a matching source on explicit removal', () => {
+  const state = createBattleState({ id: 'status-effect-source', participants });
+  const source = { type: 'battle_action', id: 'strike' };
+  const applied = applyBattleEffects(state, [{
+    type: 'apply_participant_status', participantId: 'enemy',
+    statusInstanceId: 'stagger-1', source
+  }]);
+  assert.deepEqual(applied.participants[1].statusSources, [{
+    statusInstanceId: 'stagger-1', type: 'battle_action', id: 'strike'
+  }]);
+  const mismatch = validateBattleEffects(applied, [{
+    type: 'remove_participant_status', participantId: 'enemy',
+    statusInstanceId: 'stagger-1', source: { type: 'item', id: 'net' }
+  }]);
+  assert.deepEqual(mismatch, { valid: false, reason: 'status_source_mismatch', index: 0 });
+  const removed = applyBattleEffects(applied, [{
+    type: 'remove_participant_status', participantId: 'enemy',
+    statusInstanceId: 'stagger-1', source
+  }]);
+  assert.deepEqual(removed.participants[1].statuses, []);
+  assert.deepEqual(removed.participants[1].statusSources, []);
+});
+
+test('status effect batches validate source transitions in order', () => {
+  const state = createBattleState({ id: 'status-source-sequence', participants });
+  const valid = validateBattleEffects(state, [
+    { type: 'apply_participant_status', participantId: 'player', statusInstanceId: 's1',
+      source: { type: 'environment', id: 'toxic-fog' } },
+    { type: 'remove_participant_status', participantId: 'player', statusInstanceId: 's1',
+      source: { type: 'environment', id: 'toxic-fog' } }
+  ]);
+  assert.deepEqual(valid, { valid: true, reason: null });
+  const invalid = validateBattleEffects(state, [
+    { type: 'apply_participant_status', participantId: 'player', statusInstanceId: 's1',
+      source: { type: 'environment', id: 'toxic-fog' } },
+    { type: 'remove_participant_status', participantId: 'player', statusInstanceId: 's1',
+      source: { type: 'gu', id: 'other-gu' } }
+  ]);
+  assert.deepEqual(invalid, { valid: false, reason: 'status_source_mismatch', index: 1 });
 });
 
 test('status effects validate and apply atomically through the declarative effect system', () => {
