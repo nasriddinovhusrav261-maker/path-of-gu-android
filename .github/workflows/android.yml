@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - "battle-engine/integration"
   workflow_dispatch:
 
 permissions:
