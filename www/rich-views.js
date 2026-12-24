@@ -555,16 +555,29 @@
           <p class="card-desc"><b>Питание:</b> ${escapeHtml(selected.diet)}</p>
           <p class="card-desc"><b>Размножение и социальная структура:</b> ${escapeHtml(selected.reproductionAndSocial)}</p>
           <p class="card-desc"><b>Поведение в бою:</b> ${escapeHtml(selected.combatBehavior)}</p>
-          <p class="card-desc"><b>Сопротивления и слабости:</b> Не утверждены; будут определяться отдельно для вида и экземпляра после боевого баланса.</p>
+          <p class="card-desc"><b>Качество и редкость:</b> ${escapeHtml(selected.dossier.qualityAndRarity)}</p>
+          <p class="card-desc"><b>Анатомия:</b> ${escapeHtml(selected.dossier.anatomy)}</p>
+          <p class="card-desc"><b>Характеристики:</b> ${escapeHtml(selected.dossier.characteristics)}</p>
+          <p class="card-desc"><b>Культивация:</b> ${escapeHtml(selected.dossier.cultivation)}</p>
+          <p class="card-desc"><b>Врождённые способности:</b> ${escapeHtml(selected.dossier.innateAbilities)}</p>
+          <p class="card-desc"><b>Сопротивления:</b> ${escapeHtml(selected.dossier.resistances)}</p>
+          <p class="card-desc"><b>Слабости:</b> ${escapeHtml(selected.dossier.weaknesses)}</p>
+          <p class="card-desc"><b>Экология:</b> ${escapeHtml(selected.dossier.ecology)}</p>
+          <p class="card-desc"><b>Размножение:</b> ${escapeHtml(selected.dossier.reproduction)}</p>
+          <p class="card-desc"><b>Социальная структура:</b> ${escapeHtml(selected.dossier.socialStructure)}</p>
+          <p class="card-desc"><b>Боевой ИИ:</b> ${escapeHtml(selected.dossier.combatAI)}</p>
           <p class="card-desc"><b>Добыча:</b> ${escapeHtml(selected.drops.join("; "))}</p>
-          <p class="card-desc"><b>Приручение и эволюция:</b> Правила требуют отдельного утверждения; автоматическое приручение не предполагается.</p>
-          <p class="card-desc"><b>Статус:</b> Каталожное досье. Боевые числа и баланс не утверждены.</p>
+          <p class="card-desc"><b>Приручение:</b> ${escapeHtml(selected.dossier.taming)}</p>
+          <p class="card-desc"><b>Эволюция:</b> ${escapeHtml(selected.dossier.evolution)}</p>
+          <p class="card-desc"><b>События мира:</b> ${escapeHtml(selected.dossier.worldEvents)}</p>
+          <p class="card-desc"><b>Роль в игре:</b> ${escapeHtml(selected.dossier.gameplayRole)}</p>
+          <p class="card-desc"><b>Статус:</b> Каталожное досье; боевые числа и баланс не утверждены.</p>
         </div>
         ${heading("Связанные Гу")}
         <div class="card-grid wide">
           ${guForSelected.map((gu) => infoCard(
             `${gu.id} · ${gu.name}`,
-            `${gu.function} Питание: ${gu.feeding} Активация: ${gu.activation}`,
+            `Эффект: ${gu.function} Классификация: ${gu.dossier.classification} Питание: ${gu.dossier.foodType} Количество: ${gu.dossier.foodAmount} Интервал: ${gu.dossier.feedingInterval} Хранение: ${gu.dossier.storageTime} Синтез: ${gu.dossier.synthesis} Содержание: ${gu.dossier.upkeep} Активация: ${gu.dossier.activation} Совместимость: ${gu.dossier.compatibility} Использование человеком: ${gu.dossier.usesByHumans} Животными: ${gu.dossier.usesByAnimals} Другими монстрами: ${gu.dossier.usesByMonsters} Ограничения: ${gu.dossier.limitations}`,
             [[`Связанный вид: ${selected.id}`, "gold"], [gu.rarity, ""]]
           )).join("")}
         </div>
