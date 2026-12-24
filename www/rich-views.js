@@ -533,8 +533,8 @@
     const matchedKey = Object.keys(sections).find((k) => has(key, k));
     if (matchedKey === "существа") {
       const bestiary = window.__PATH_OF_GU_BESTIARY__;
-      const monsters = bestiary?.RANK_ONE_MONSTERS || [];
-      const guEntries = bestiary?.RANK_ONE_GU || [];
+      const monsters = bestiary?.ALL_MONSTERS || [];
+      const guEntries = bestiary?.ALL_GU || [];
       const selected = monsters.find((entry) => entry.id === selectedMonsterId) || null;
       const guForSelected = selected
         ? guEntries.filter((entry) => selected.guIds.includes(entry.id))
@@ -542,7 +542,7 @@
       const list = monsters.map((entry) => `
         <button class="panel-card" type="button" data-monster-id="${escapeHtml(entry.id)}" style="text-align:left;width:100%;cursor:pointer">
           <div class="card-title">${escapeHtml(entry.id)} · ${escapeHtml(entry.name)}</div>
-          <div class="card-desc">Ранг 1 · ${escapeHtml(entry.speciesRarity)} · ${escapeHtml(entry.aspects.join(", "))}</div>
+          <div class="card-desc">Ранг ${entry.rank} · ${escapeHtml(entry.speciesRarity)} · ${escapeHtml(entry.aspects.join(", "))}</div>
           <div class="card-meta"><span class="tag">${escapeHtml(entry.habitat[0] || "Среда не указана")}</span><span class="tag">${entry.guIds.length} связанных Гу</span></div>
         </button>`).join("");
       const detail = selected ? `
@@ -584,10 +584,10 @@
         <div class="engine-strip"><button class="engine-btn secondary" type="button" data-clear-monster>← К списку существ</button></div>
       ` : "";
       return `
-        ${heading("Бестиарий первой горы · Ранг 1")}
+        ${heading("Бестиарий первой горы · Ранги I–II")}
         <div class="card-grid">
-          ${metricCard("Виды существ", String(monsters.length), "Каталог BST-001–BST-030", null, "gold", true)}
-          ${metricCard("Связанные Гу", String(guEntries.length), "Каталог GU-001–GU-060")}
+          ${metricCard("Виды существ", String(monsters.length), "Каталог BST-001–BST-055", null, "gold", true)}
+          ${metricCard("Связанные Гу", String(guEntries.length), "Каталог GU-001–GU-098")}
           ${metricCard("Баланс", "Черновой", "Числа и активация не утверждены")}
         </div>
         ${detail}
