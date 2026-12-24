@@ -13,7 +13,9 @@ import {
   resolveBattleAction,
   reserveActionCosts,
   commitActionCosts,
-  releaseActionCosts
+  releaseActionCosts,
+  validateBattleEffects,
+  applyBattleEffects
 } from '../www/battle/engine.mjs';
 
 const participants = [
@@ -43,7 +45,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.4.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.5.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -286,4 +288,61 @@ test('validates resource balances and rejects negative or non-finite costs', () 
   });
   assert.throws(() => reserveActionCosts(state, 'r1', 'player', { essence: -1 }), /non-negative/);
   assert.throws(() => reserveActionCosts(state, 'r1', 'player', { essence: Infinity }), /non-negative/);
+});
+
+
+test('validates and atomically applies declared participant and environment effects', () => {
+  const state = createBattleState({ id: 'effects-test', participants, environment: { weather: 'clear' } });
+  const effects = [
+    { type: 'set_participant_field', participantId: 'player', section: 'body', field: 'condition', value: 'strained' },
+    { type: 'set_participant_field', participantId: 'player', section: 'soul', field: 'clarity', value: 'unknown' },
+    { type: 'set_environment_field', field: 'weather', value: 'rain' }
+  ];
+  assert.deepEqual(validateBattleEffects(state, effects), { valid: true, reason: null });
+  const next = applyBattleEffects(state, effects);
+  assert.equal(next.participants[0].body.condition, 'strained');
+  assert.equal(next.participants[0].soul.clarity, 'unknown');
+  assert.equal(next.environment.weather, 'rain');
+  assert.equal(state.participants[0].body.condition, 'unspecified');
+  assert.equal(state.environment.weather, 'clear');
+});
+
+test('rejects an invalid effect batch without partially applying earlier effects', () => {
+  const state = createBattleState({ id: 'atomic-effects-test', participants });
+  const effects = [
+    { type: 'set_environment_field', field: 'weather', value: 'rain' },
+    { type: 'damage', participantId: 'enemy', amount: 10 }
+  ];
+  assert.equal(validateBattleEffects(state, effects).reason, 'unsupported_effect');
+  assert.throws(() => applyBattleEffects(state, effects), /unsupported_effect/);
+  assert.equal(state.environment.weather, undefined);
+});
+
+test('successful action resolution applies supported effects; failure applies none', () => {
+  const state = createBattleState({ id: 'resolve-effects-test', participants, createdAt: 1 });
+  const action = { type: 'observe', actorId: 'player', targetId: 'enemy' };
+  const success = resolveBattleAction(
+    state, action,
+    { status: 'success', effects: [{ type: 'set_participant_field', participantId: 'player', section: 'knowledge', field: 'enemy', value: 'observed' }] },
+    { targetPolicy: 'required' }, 2
+  );
+  assert.equal(success.participants[0].knowledge.enemy, 'observed');
+  assert.equal(success.events[0].effects.length, 1);
+  assert.equal(state.participants[0].knowledge.enemy, 'unknown');
+
+  const failure = resolveBattleAction(
+    state, action,
+    { status: 'failure', reason: 'not_observed' },
+    { targetPolicy: 'required' }, 3
+  );
+  assert.equal(failure.participants[0].knowledge.enemy, 'unknown');
+  assert.deepEqual(failure.events[0].effects, []);
+});
+
+test('rejects unsupported effect fields, sections, targets, and non-finite values', () => {
+  const state = createBattleState({ id: 'bad-effects-test', participants });
+  assert.equal(validateBattleEffects(state, [{ type: 'set_participant_field', participantId: 'player', section: 'health', field: 'value', value: 1 }]).reason, 'invalid_participant_section');
+  assert.equal(validateBattleEffects(state, [{ type: 'set_participant_field', participantId: 'missing', section: 'body', field: 'value', value: 1 }]).reason, 'effect_participant_not_found');
+  assert.equal(validateBattleEffects(state, [{ type: 'set_environment_field', field: 'bad-field', value: 1 }]).reason, 'invalid_effect_field');
+  assert.equal(validateBattleEffects(state, [{ type: 'set_environment_field', field: 'weather', value: Infinity }]).reason, 'invalid_effect_value');
 });
