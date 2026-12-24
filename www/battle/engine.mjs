@@ -845,12 +845,14 @@ export function applyBattleEffects(state, effects, timestamp = Date.now()) {
       next.events.push({
         id: next.events.length + 1, type: 'participant_status_applied',
         participantId: effect.participantId, statusInstanceId: effect.statusInstanceId,
-        source: effect.source ? { ...effect.source } : null, timestamp
+        source: effect.source ? { ...effect.source } : null,
+        category: effect.category ?? null, timestamp
       });
     } else if (effect.type === 'remove_participant_status') {
       const participant = next.participants.find(item => item.id === effect.participantId);
       const recordedSource = (participant.statusSources ?? [])
         .find(source => source.statusInstanceId === effect.statusInstanceId);
+      const recordedCategory = participant.statusCategories?.[effect.statusInstanceId] ?? null;
       participant.statuses = (participant.statuses ?? []).filter(id => id !== effect.statusInstanceId);
       participant.statusSources = (participant.statusSources ?? [])
         .filter(source => source.statusInstanceId !== effect.statusInstanceId);
@@ -858,7 +860,8 @@ export function applyBattleEffects(state, effects, timestamp = Date.now()) {
       next.events.push({
         id: next.events.length + 1, type: 'participant_status_removed',
         participantId: effect.participantId, statusInstanceId: effect.statusInstanceId,
-        source: recordedSource ? { type: recordedSource.type, id: recordedSource.id } : null, timestamp
+        source: recordedSource ? { type: recordedSource.type, id: recordedSource.id } : null,
+        category: recordedCategory, timestamp
       });
     }
   }
@@ -1536,6 +1539,7 @@ function changeParticipantStatus(state, participantId, statusInstanceId, operati
   const next = cloneState(state);
   const participant = next.participants.find(item => item.id === participantId);
   participant.statuses ??= [];
+  const previousCategory = participant.statusCategories?.[statusInstanceId] ?? null;
   if (operation === 'apply') {
     participant.statuses.push(statusInstanceId);
     if (category) {
@@ -1563,7 +1567,7 @@ function changeParticipantStatus(state, participantId, statusInstanceId, operati
     participantId,
     statusInstanceId,
     source: normalizedSource,
-    category: operation === 'apply' ? (category ?? null) : null,
+    category: operation === 'apply' ? (category ?? null) : previousCategory,
     timestamp
   });
   next.phase = operation === 'apply' ? 'status_applied' : 'status_removed';
