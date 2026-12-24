@@ -3,9 +3,9 @@
  *
  * This module contains the accumulated v0.1.0–v0.12.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
- * declarative effects, Gu activation availability, target-range evaluation, explicit movement, and obstacle-aware multi-point routes, and line-of-sight checks.
+ * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, and initiative ordering.
  *
- * It does not define damage formulas, initiative, AI decisions,
+ * It does not define damage formulas, initiative values, AI decisions,
  * Gu-specific power formulas, or database persistence.
  */
 
