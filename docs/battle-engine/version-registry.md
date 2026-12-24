@@ -25,7 +25,7 @@ Versions v0.1.0 through v0.18.0 are successive stages of one evolving engine on 
 | v0.15.0 | Participant item stacks, ownership/quantity checks, unified item-use eligibility, and explicit immutable item consumption | Implemented; CI passed |
 | v0.16.0 | Validated item-effect application and item consumption in one immutable resolution operation | Implemented; CI passed (64 tests and Android web-bundle build) |
 | v0.17.0 | Opaque participant status-instance IDs, validation, read-only apply/remove evaluation, and explicit immutable status application/removal with events | Implemented; CI passed (GitHub Actions push and pull-request checks; tests and Android web-bundle build) |
-| v0.18.0 | Declarative apply/remove participant-status effects, sequential batch validation, and integration with action/item effect resolution | Implemented; CI pending |
+| v0.18.0 | Declarative apply/remove participant-status effects, sequential batch validation, and integration with action/item effect resolution | Implemented; CI passed (70 tests and Android web-bundle build) |
 
 ## v0.6.0 — Gu activation eligibility
 
