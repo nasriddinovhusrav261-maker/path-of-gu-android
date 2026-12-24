@@ -19,10 +19,11 @@ Versions v0.1.0 through v0.16.0 are successive stages of one evolving engine on 
 | v0.9.0 | Explicit participant movement, caller-supplied distance limits, optional field bounds, immutable position updates and movement events | Implemented; CI passed |
 | v0.10.0 | Multi-point movement routes, total segment-distance checks, caller-supplied rectangular obstacles, route-blockage detection and immutable path application | Implemented; CI passed |
 | v0.11.0 | Straight-line 2D line-of-sight evaluation against caller-supplied rectangular obstacles; optional action eligibility requirement | Implemented; CI passed |
-| v0.12.0 | Deterministic initiative ordering from caller-supplied values; stable original participant order for ties | Implemented; CI passed |\n| v0.13.0 | Round-based turn queue, explicit queued turn start/end, inactive participant skipping | Implemented; CI passed |
+| v0.12.0 | Deterministic initiative ordering from caller-supplied values; stable original participant order for ties | Implemented; CI passed |
+| v0.13.0 | Round-based turn queue, explicit queued turn start/end, inactive participant skipping | Implemented; CI passed |
 | v0.14.0 | Unified turn-owned evaluation for standard actions, movement, routes, Gu activation, and queued turn completion | Implemented; CI passed (53 tests and Android web-bundle build) |
 | v0.15.0 | Participant item stacks, ownership/quantity checks, unified item-use eligibility, and explicit immutable item consumption | Implemented; CI passed |
-| v0.16.0 | Validated item-effect application and item consumption in one immutable resolution operation | Implemented; CI pending |
+| v0.16.0 | Validated item-effect application and item consumption in one immutable resolution operation | Implemented; CI passed (64 tests and Android web-bundle build) |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -99,7 +100,15 @@ Versions v0.1.0 through v0.16.0 are successive stages of one evolving engine on 
 - Item use is explicitly rejected for now because the engine has no item inventory or consumption model. No item ownership or consumption behavior is invented.
 - No damage formulas, turn action limits, action-point costs, or automatic action sequencing are introduced.
 
-## v0.13.0 — Round-based turn queue\n\n- `createTurnQueue` snapshots the active roster in the initiative order.\n- `beginNextQueuedTurn` starts the next available participant; participants who become incapacitated or withdrawn before their turn are skipped.\n- `endQueuedParticipantTurn` ends the active queued turn and marks that participant complete for the round.\n- Once the roster has completed its turns, the next start begins a new round. The queue is separate from battle state and both are returned immutably.\n- This does not define initiative-stat generation, speed, extra turns, reactions, simultaneous actions, or AI. Participants omitted from the initial active roster do not automatically join the queue later.\n\n## Current effect-model boundaries
+## v0.13.0 — Round-based turn queue
+
+- `createTurnQueue` snapshots the active roster in the initiative order.
+- `beginNextQueuedTurn` starts the next available participant; participants who become incapacitated or withdrawn before their turn are skipped.
+- `endQueuedParticipantTurn` ends the active queued turn and marks that participant complete for the round.
+- Once the roster has completed its turns, the next start begins a new round. The queue is separate from battle state and both are returned immutably.
+- This does not define initiative-stat generation, speed, extra turns, reactions, simultaneous actions, or AI. Participants omitted from the initial active roster do not automatically join the queue later.
+
+## Current effect-model boundaries
 
 - Supported effects are `set_participant_field` for the `body`, `soul`, `aperture`, and `knowledge` records, and `set_environment_field` for environment data.
 - Effect values are finite numbers, strings, booleans, or null. Effects are declarative data, not executable callbacks.
