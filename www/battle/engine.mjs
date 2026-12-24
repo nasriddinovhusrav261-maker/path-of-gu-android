@@ -1,7 +1,7 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.11.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.12.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
  * declarative effects, Gu activation availability, target-range evaluation, explicit movement, and obstacle-aware multi-point routes, and line-of-sight checks.
  *
@@ -9,7 +9,7 @@
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.11.0';
+export const BATTLE_ENGINE_VERSION = '0.12.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -887,6 +887,50 @@ export function releaseActionCosts(state, reservationId, reason = 'cancelled', t
   });
   next.updatedAt = timestamp;
   return next;
+}
+
+/**
+ * Build a deterministic initiative order from caller-supplied values.
+ * Higher values act first; equal values retain their original participant order.
+ * No initiative stats, bonuses, random rolls, or automatic turn progression are inferred.
+ */
+export function evaluateInitiativeOrder(state, initiativeByParticipant = {}) {
+  if (!isRecord(state) || state.status !== 'active') {
+    return { status: 'invalid', reason: 'battle_not_active' };
+  }
+  if (!isRecord(initiativeByParticipant)) {
+    return { status: 'invalid', reason: 'initiative_values_must_be_object' };
+  }
+  const participantIds = new Set(state.participants.map(item => item.id));
+  for (const id of Object.keys(initiativeByParticipant)) {
+    if (!participantIds.has(id)) {
+      return { status: 'invalid', reason: 'initiative_for_unknown_participant' };
+    }
+    if (!Number.isFinite(initiativeByParticipant[id])) {
+      return { status: 'invalid', reason: 'initiative_value_must_be_finite' };
+    }
+  }
+  const eligible = state.participants
+    .map((participant, originalIndex) => ({ participant, originalIndex }))
+    .filter(({ participant }) => participant.operationalStatus === 'active');
+  for (const { participant } of eligible) {
+    if (!Object.hasOwn(initiativeByParticipant, participant.id)) {
+      return { status: 'invalid', reason: 'initiative_value_required' };
+    }
+  }
+  const order = eligible
+    .map(({ participant, originalIndex }) => ({
+      participantId: participant.id,
+      initiative: initiativeByParticipant[participant.id],
+      originalIndex
+    }))
+    .sort((a, b) => b.initiative - a.initiative || a.originalIndex - b.originalIndex)
+    .map(({ participantId, initiative }, index) => ({
+      position: index + 1,
+      participantId,
+      initiative
+    }));
+  return { status: 'ready', order };
 }
 
 /**
