@@ -740,8 +740,9 @@ test('queued turns skip participants who become inactive before their turn', () 
   const endedEnemy = endQueuedParticipantTurn(enemyTurn.state, enemyTurn.queue, 'enemy', 21);
   const unavailable = setParticipantOperationalStatus(endedEnemy.state, 'player', 'incapacitated', 22);
   const next = beginNextQueuedTurn(unavailable, endedEnemy.queue, 23);
-  assert.equal(next.status, 'complete');
-  assert.equal(next.reason, 'no_active_participants');
+  assert.equal(next.status, 'ready');
+  assert.equal(next.participantId, 'enemy');
+  assert.equal(next.queue.round, 2);
 });
 
 test('queued turn helpers reject invalid queue use and do not mutate inputs', () => {
