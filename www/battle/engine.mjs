@@ -1,15 +1,15 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.12.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.13.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
- * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, and initiative ordering.
+ * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues.
  *
  * It does not define damage formulas, initiative values, AI decisions,
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.12.0';
+export const BATTLE_ENGINE_VERSION = '0.13.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -931,6 +931,96 @@ export function evaluateInitiativeOrder(state, initiativeByParticipant = {}) {
       initiative
     }));
   return { status: 'ready', order };
+}
+
+/**
+ * Create a round-based queue from the initiative order.
+ * The initial roster is a snapshot: participants not active at creation are omitted.
+ */
+export function createTurnQueue(state, initiativeByParticipant = {}) {
+  const evaluated = evaluateInitiativeOrder(state, initiativeByParticipant);
+  if (evaluated.status !== 'ready') return evaluated;
+  return {
+    status: 'ready',
+    queue: {
+      round: 1,
+      order: evaluated.order.map(item => item.participantId),
+      completed: [],
+      activeParticipantId: null
+    }
+  };
+}
+
+/**
+ * Start the next queued participant. Inactive participants are skipped.
+ * When every active roster member has acted, the queue rolls into the next round.
+ */
+export function beginNextQueuedTurn(state, queue, timestamp = Date.now()) {
+  if (!isRecord(state) || state.status !== 'active') {
+    return { status: 'invalid', reason: 'battle_not_active' };
+  }
+  if (!isRecord(queue) || !Number.isInteger(queue.round) || queue.round < 1 ||
+      !Array.isArray(queue.order) || !Array.isArray(queue.completed) ||
+      !(queue.activeParticipantId === null || typeof queue.activeParticipantId === 'string')) {
+    return { status: 'invalid', reason: 'invalid_turn_queue' };
+  }
+  if (!Number.isFinite(timestamp)) return { status: 'invalid', reason: 'invalid_timestamp' };
+  if (state.activeParticipantId !== null || queue.activeParticipantId !== null) {
+    return { status: 'invalid', reason: 'previous_turn_not_ended' };
+  }
+  const knownIds = new Set(state.participants.map(item => item.id));
+  if (queue.order.some(id => typeof id !== 'string' || !knownIds.has(id)) ||
+      new Set(queue.order).size !== queue.order.length ||
+      queue.completed.some(id => !queue.order.includes(id)) ||
+      new Set(queue.completed).size !== queue.completed.length) {
+    return { status: 'invalid', reason: 'invalid_turn_queue_members' };
+  }
+  const roster = queue.order.map(id => state.participants.find(item => item.id === id));
+  if (!roster.some(item => item.operationalStatus === 'active')) {
+    return { status: 'complete', reason: 'no_active_participants', queue: { ...queue } };
+  }
+  let nextQueue = { ...queue, order: [...queue.order], completed: [...queue.completed] };
+  if (nextQueue.completed.length === nextQueue.order.length) {
+    nextQueue.round += 1;
+    nextQueue.completed = [];
+  }
+  for (const id of nextQueue.order) {
+    if (nextQueue.completed.includes(id)) continue;
+    const participant = state.participants.find(item => item.id === id);
+    if (participant.operationalStatus !== 'active') {
+      nextQueue.completed.push(id);
+      continue;
+    }
+    const nextState = beginParticipantTurn(state, id, timestamp);
+    nextQueue.activeParticipantId = id;
+    return { status: 'ready', participantId: id, state: nextState, queue: nextQueue };
+  }
+  if (!roster.some(item => item.operationalStatus === 'active')) {
+    return { status: 'complete', reason: 'no_active_participants', queue: nextQueue };
+  }
+  // All remaining active participants already acted: begin a fresh round.
+  nextQueue.round += 1;
+  nextQueue.completed = [];
+  return beginNextQueuedTurn(state, nextQueue, timestamp);
+}
+
+/** End the active queued turn and mark that participant complete for this round. */
+export function endQueuedParticipantTurn(state, queue, participantId, timestamp = Date.now()) {
+  if (!isRecord(queue) || queue.activeParticipantId !== participantId ||
+      !Array.isArray(queue.order) || !Array.isArray(queue.completed) ||
+      !queue.order.includes(participantId) || queue.completed.includes(participantId)) {
+    return { status: 'invalid', reason: 'participant_does_not_own_queued_turn' };
+  }
+  if (state.activeParticipantId !== participantId) {
+    return { status: 'invalid', reason: 'participant_does_not_own_active_turn' };
+  }
+  const nextState = endParticipantTurn(state, participantId, timestamp);
+  const nextQueue = {
+    ...queue,
+    completed: [...queue.completed, participantId],
+    activeParticipantId: null
+  };
+  return { status: 'ready', state: nextState, queue: nextQueue };
 }
 
 /**
