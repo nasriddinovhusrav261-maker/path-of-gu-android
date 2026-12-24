@@ -4,7 +4,7 @@ This registry distinguishes historical prototypes, design records, and code pres
 
 ## Unified engine
 
-Versions v0.1.0 through v0.12.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
+Versions v0.1.0 through v0.14.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -20,6 +20,7 @@ Versions v0.1.0 through v0.12.0 are successive stages of one evolving engine on 
 | v0.10.0 | Multi-point movement routes, total segment-distance checks, caller-supplied rectangular obstacles, route-blockage detection and immutable path application | Implemented; CI passed |
 | v0.11.0 | Straight-line 2D line-of-sight evaluation against caller-supplied rectangular obstacles; optional action eligibility requirement | Implemented; CI passed |
 | v0.12.0 | Deterministic initiative ordering from caller-supplied values; stable original participant order for ties | Implemented; CI passed |\n| v0.13.0 | Round-based turn queue, explicit queued turn start/end, inactive participant skipping | Implemented; CI passed |
+| v0.14.0 | Unified turn-owned evaluation for standard actions, movement, routes, Gu activation, and queued turn completion; item use explicitly deferred | Implemented; CI pending |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -72,6 +73,14 @@ Versions v0.1.0 through v0.12.0 are successive stages of one evolving engine on 
 - Higher values sort first. Equal values retain the original participant order, giving deterministic tie handling without hidden bonuses or randomness.
 - Incapacitated and withdrawn participants are excluded; unknown IDs, missing values, and non-finite values are rejected.
 - Evaluation is read-only. It does not generate initiative values, start or advance turns, calculate speed, or define simultaneous actions. The caller selects the next participant through the existing explicit turn API.
+
+## v0.14.0 — Unified turn-action evaluation
+
+- `evaluateTurnAction` provides one entry point for turn-owned battle actions, movement, movement paths, Gu activation checks, and queued turn completion.
+- Every dispatched action requires the participant to own the active turn; actions without an active turn or from another participant are rejected.
+- The dispatcher delegates to existing evaluators and returns their result in a consistent wrapper. It does not spend resources, apply action effects, move participants, or end the turn by itself.
+- Item use is explicitly rejected for now because the engine has no item inventory or consumption model. No item ownership or consumption behavior is invented.
+- No damage formulas, turn action limits, action-point costs, or automatic action sequencing are introduced.
 
 ## v0.13.0 — Round-based turn queue\n\n- `createTurnQueue` snapshots the active roster in the initiative order.\n- `beginNextQueuedTurn` starts the next available participant; participants who become incapacitated or withdrawn before their turn are skipped.\n- `endQueuedParticipantTurn` ends the active queued turn and marks that participant complete for the round.\n- Once the roster has completed its turns, the next start begins a new round. The queue is separate from battle state and both are returned immutably.\n- This does not define initiative-stat generation, speed, extra turns, reactions, simultaneous actions, or AI. Participants omitted from the initial active roster do not automatically join the queue later.\n\n## Current effect-model boundaries
 

@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BATTLE_ENGINE_VERSION,
+  evaluateTurnAction,
   createBattleState,
   validateBattleAction,
   recordBattleAction,
@@ -57,7 +58,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.13.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.14.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -757,4 +758,78 @@ test('queued turn helpers reject invalid queue use and do not mutate inputs', ()
     'previous_turn_not_ended');
   assert.equal(beginNextQueuedTurn(state, { round: 0, order: [], completed: [], activeParticipantId: null }).reason,
     'invalid_turn_queue');
+});
+
+
+test('unified turn action dispatcher requires the active participant', () => {
+  const state = createBattleState({ id: 'turn-dispatch-owner', participants });
+  assert.equal(evaluateTurnAction(state, { kind: 'battle_action', actorId: 'player', action: { type: 'strike', actorId: 'player' } }).reason, 'no_active_turn');
+  const active = beginParticipantTurn(state, 'player', 1);
+  assert.equal(evaluateTurnAction(active, { kind: 'battle_action', actorId: 'enemy', action: { type: 'strike', actorId: 'enemy' } }).reason, 'not_active_participant');
+});
+
+test('unified turn action dispatcher evaluates a standard battle action', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'turn-dispatch-standard', participants }), 'player', 1);
+  const result = evaluateTurnAction(state, {
+    kind: 'battle_action',
+    actorId: 'player',
+    action: { type: 'strike', actorId: 'player', targetId: 'enemy' }
+  }, { battleAction: { targetPolicy: 'required', requirements: ['target_is_opponent'] } });
+  assert.equal(result.status, 'ready');
+  assert.equal(result.evaluation.checks[0].passed, true);
+});
+
+test('unified turn action dispatcher evaluates movement and routes', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'turn-dispatch-move', participants }), 'player', 1);
+  const movement = evaluateTurnAction(state, {
+    kind: 'movement', actorId: 'player', destination: { x: 1, y: 0 }
+  }, { movement: { maxDistance: 2 } });
+  assert.equal(movement.status, 'ready');
+  const path = evaluateTurnAction(state, {
+    kind: 'movement_path', actorId: 'player', waypoints: [{ x: 1, y: 0 }, { x: 1, y: 1 }]
+  }, { movement: { maxDistance: 3 } });
+  assert.equal(path.status, 'ready');
+});
+
+test('unified turn action dispatcher evaluates owned Gu activation', () => {
+  const withGu = createBattleState({
+    id: 'turn-dispatch-gu',
+    participants: [
+      { ...participants[0], gu: ['gu-test'], resources: { essence: 5 } },
+      participants[1]
+    ]
+  });
+  const state = beginParticipantTurn(withGu, 'player', 1);
+  const result = evaluateTurnAction(state, {
+    kind: 'gu_activation', actorId: 'player', guId: 'gu-test'
+  }, { guActivation: { id: 'gu-test', activationCosts: { essence: 2 } } });
+  assert.equal(result.status, 'ready');
+  assert.deepEqual(result.evaluation.costs, { essence: 2 });
+});
+
+test('unified turn action dispatcher validates queued turn completion', () => {
+  const state = createBattleState({ id: 'turn-dispatch-end', participants });
+  const created = createTurnQueue(state, { player: 9, enemy: 2 });
+  const started = beginNextQueuedTurn(state, created.queue, 1);
+  const result = evaluateTurnAction(started.state, {
+    kind: 'end_turn', actorId: 'player', queue: started.queue
+  });
+  assert.equal(result.status, 'ready');
+  assert.equal(result.evaluation.round, 1);
+  assert.equal(evaluateTurnAction(started.state, {
+    kind: 'end_turn', actorId: 'enemy', queue: started.queue
+  }).reason, 'not_active_participant');
+});
+
+test('unified turn action dispatcher explicitly rejects unsupported item use', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'turn-dispatch-item', participants }), 'player', 1);
+  assert.equal(evaluateTurnAction(state, {
+    kind: 'item_use', actorId: 'player', itemId: 'unknown-item'
+  }).reason, 'item_use_not_implemented');
+});
+
+test('unified turn action dispatcher rejects malformed and unknown action kinds', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'turn-dispatch-invalid', participants }), 'player', 1);
+  assert.equal(evaluateTurnAction(state, { kind: 'battle_action', actorId: 'player', action: { type: 'strike', actorId: 'enemy' } }).reason, 'battle_action_actor_mismatch');
+  assert.equal(evaluateTurnAction(state, { kind: 'teleport', actorId: 'player' }).reason, 'unsupported_turn_action_kind');
 });

@@ -1,15 +1,15 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.13.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.14.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
- * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues.
+ * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, and unified turn-action evaluation.
  *
  * It does not define damage formulas, initiative values, AI decisions,
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.13.0';
+export const BATTLE_ENGINE_VERSION = '0.14.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -1191,6 +1191,89 @@ export function setGuAvailability(state, participantId, guId, status, reason = n
   });
   next.updatedAt = timestamp;
   return next;
+}
+
+
+/**
+ * Evaluate one supported command through a single turn-owned entry point.
+ * This is an eligibility dispatcher only: it does not spend costs, apply effects,
+ * move participants, or end turns. Call the corresponding existing resolver
+ * after the caller accepts the ready result.
+ *
+ * action.kind: battle_action | movement | movement_path | gu_activation | end_turn.
+ * Item use is intentionally rejected until an item inventory/consumption model exists.
+ */
+export function evaluateTurnAction(state, action, definitions = {}) {
+  if (!isRecord(state) || state.status !== 'active') {
+    return { status: 'invalid', reason: 'battle_not_active' };
+  }
+  if (!isRecord(action)) return { status: 'invalid', reason: 'action_must_be_object' };
+  if (!isRecord(definitions)) return { status: 'invalid', reason: 'definitions_must_be_object' };
+  if (typeof action.actorId !== 'string' || !action.actorId.trim()) {
+    return { status: 'invalid', reason: 'actor_id_required' };
+  }
+  if (typeof action.kind !== 'string' || !action.kind.trim()) {
+    return { status: 'invalid', reason: 'turn_action_kind_required' };
+  }
+  if (!state.activeParticipantId) {
+    return { status: 'failed', reason: 'no_active_turn', kind: action.kind, actorId: action.actorId };
+  }
+  if (state.activeParticipantId !== action.actorId) {
+    return { status: 'failed', reason: 'not_active_participant', kind: action.kind, actorId: action.actorId };
+  }
+  const actor = state.participants.find(item => item.id === action.actorId);
+  if (!actor) return { status: 'invalid', reason: 'actor_not_in_battle' };
+  if (actor.operationalStatus !== 'active') {
+    return { status: 'failed', reason: 'actor_not_active', kind: action.kind, actorId: action.actorId };
+  }
+
+  let evaluation;
+  switch (action.kind) {
+    case 'battle_action': {
+      if (!isRecord(action.action) || action.action.actorId !== action.actorId) {
+        return { status: 'invalid', reason: 'battle_action_actor_mismatch', kind: action.kind, actorId: action.actorId };
+      }
+      evaluation = evaluateBattleAction(state, action.action, definitions.battleAction ?? {});
+      break;
+    }
+    case 'movement':
+      evaluation = evaluateParticipantMovement(
+        state, action.actorId, action.destination, definitions.movement ?? {}
+      );
+      break;
+    case 'movement_path':
+      evaluation = evaluateMovementPath(
+        state, action.actorId, action.waypoints, definitions.movement ?? {}
+      );
+      break;
+    case 'gu_activation':
+      evaluation = evaluateGuActivation(
+        state, { actorId: action.actorId, guId: action.guId }, definitions.guActivation ?? {}
+      );
+      break;
+    case 'end_turn': {
+      const queue = action.queue;
+      if (!isRecord(queue) || queue.activeParticipantId !== action.actorId ||
+          !Array.isArray(queue.order) || !queue.order.includes(action.actorId) ||
+          !Array.isArray(queue.completed) || queue.completed.includes(action.actorId)) {
+        return { status: 'invalid', reason: 'invalid_queued_turn_ownership', kind: action.kind, actorId: action.actorId };
+      }
+      evaluation = { status: 'ready', reason: null, round: queue.round };
+      break;
+    }
+    case 'item_use':
+      return { status: 'invalid', reason: 'item_use_not_implemented', kind: action.kind, actorId: action.actorId };
+    default:
+      return { status: 'invalid', reason: 'unsupported_turn_action_kind', kind: action.kind, actorId: action.actorId };
+  }
+
+  return {
+    status: evaluation.status,
+    reason: evaluation.reason ?? null,
+    kind: action.kind,
+    actorId: action.actorId,
+    evaluation
+  };
 }
 
 /** Finish a battle with an explicit result; the engine does not infer victory. */
