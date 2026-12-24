@@ -19,7 +19,7 @@ test("every item has valid metadata and a complete dossier", () => {
   const rarities = new Set(["Обычная","Необычная","Редкая","Эпическая","Легендарная","Мифическая"]);
   const fields = ["appearance","origin","acquisition","processing","recipes","usage","properties","limitations","storage","economy","maintenance","linked","firstMountainRole","recipeStatus"];
   for (const item of ITEMS) {
-    assert.match(item.id, /^(MAT|PLT|CRE|PRC|CON|TLS|WPN|ARM|ACC|ART|SCR)-\\d{3}$/);
+    assert.match(item.id, /^(MAT|PLT|CRE|PRC|CON|TLS|WPN|ARM|ACC|ART|SCR)-\d{3}$/);
     assert.ok(rarities.has(item.rarity), item.id);
     assert.ok(Number.isInteger(item.rank) && item.rank >= 1 && item.rank <= 9, item.id);
     assert.equal(item.qualityMin, 1); assert.equal(item.qualityMax, 6);
