@@ -20,7 +20,9 @@ import {
   setGuAvailability,
   evaluateTargetRange,
   evaluateParticipantMovement,
-  moveParticipant
+  moveParticipant,
+  evaluateMovementPath,
+  moveParticipantAlongPath
 } from '../www/battle/engine.mjs';
 
 const participants = [
@@ -50,7 +52,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.9.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.10.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -555,3 +557,58 @@ test('movement respects the explicitly selected participant turn', () => {
     'ready'
   );
 });
+
+
+test('evaluates a multi-point route and totals each segment distance', () => {
+  const state = createBattleState({ id: 'path-test', participants });
+  const result = evaluateMovementPath(
+    state, 'player', [{ x: 1, y: 0, elevation: 0 }, { x: 1, y: 2, elevation: 0 }],
+    { maxDistance: 3 }
+  );
+  assert.equal(result.status, 'ready');
+  assert.equal(result.distance, 3);
+  assert.deepEqual(result.endPosition, { x: 1, y: 2, elevation: 0 });
+  assert.equal(state.participants[0].position.x, 0);
+});
+
+test('detects an obstacle crossed between route waypoints', () => {
+  const state = createBattleState({ id: 'blocked-path-test', participants });
+  const result = evaluateMovementPath(
+    state, 'player', [{ x: 4, y: 0, elevation: 0 }],
+    { maxDistance: 5, obstacles: [{ id: 'rock-wall', minX: 1, maxX: 2, minY: -1, maxY: 1 }] }
+  );
+  assert.equal(result.status, 'failed');
+  assert.equal(result.reason, 'path_blocked');
+  assert.equal(result.obstacleId, 'rock-wall');
+});
+
+test('rejects invalid route data, obstacle shapes, and paths exceeding distance', () => {
+  const state = createBattleState({ id: 'bad-path-test', participants });
+  assert.equal(evaluateMovementPath(state, 'player', [], { maxDistance: 5 }).reason,
+    'waypoints_must_be_non_empty_object_array');
+  assert.equal(evaluateMovementPath(state, 'player', [{ x: 1, y: 1 }], {
+    maxDistance: 5, obstacles: [{ minX: 3, maxX: 1, minY: 0, maxY: 1 }]
+  }).reason, 'invalid_obstacle_bounds');
+  assert.equal(evaluateMovementPath(state, 'player', [{ x: 4, y: 0, elevation: 0 }], {
+    maxDistance: 3
+  }).reason, 'movement_out_of_range');
+});
+
+test('applies a clear multi-point route immutably and records its path', () => {
+  const state = createBattleState({ id: 'apply-path-test', participants, createdAt: 1 });
+  const next = moveParticipantAlongPath(
+    state, 'player', [{ x: 1, y: 0, elevation: 0 }, { x: 1, y: 1, elevation: 0 }],
+    { maxDistance: 3 }, 2
+  );
+  assert.deepEqual(next.participants[0].position, { x: 1, y: 1, elevation: 0 });
+  assert.deepEqual(state.participants[0].position, { x: 0, y: 0, elevation: 0 });
+  assert.equal(next.events[0].type, 'participant_moved_along_path');
+  assert.equal(next.events[0].waypoints.length, 2);
+  assert.equal(next.events[0].distance, 2);
+  assert.equal(next.events[0].timestamp, 2);
+  assert.throws(() => moveParticipantAlongPath(
+    state, 'player', [{ x: 4, y: 0, elevation: 0 }],
+    { maxDistance: 5, obstacles: [{ minX: 1, maxX: 2, minY: -1, maxY: 1 }] }
+  ), /path_blocked/);
+});
+
