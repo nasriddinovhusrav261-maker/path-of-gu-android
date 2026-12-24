@@ -1,7 +1,7 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.19.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.20.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
  * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, unified turn-action evaluation, and basic item inventory and use.
  *
@@ -9,7 +9,7 @@
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.19.0';
+export const BATTLE_ENGINE_VERSION = '0.20.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -794,7 +794,8 @@ export function validateBattleEffects(state, effects) {
 }
 
 /** Apply a validated effect batch atomically to a new state; no combat formulas or stats are inferred. */
-export function applyBattleEffects(state, effects) {
+export function applyBattleEffects(state, effects, timestamp = Date.now()) {
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
   const validation = validateBattleEffects(state, effects);
   if (!validation.valid) {
     const error = new Error(`Invalid battle effects: ${validation.reason}`);
@@ -819,11 +820,23 @@ export function applyBattleEffects(state, effects) {
           statusInstanceId: effect.statusInstanceId, type: effect.source.type, id: effect.source.id
         });
       }
+      next.events.push({
+        id: next.events.length + 1, type: 'participant_status_applied',
+        participantId: effect.participantId, statusInstanceId: effect.statusInstanceId,
+        source: effect.source ? { ...effect.source } : null, timestamp
+      });
     } else if (effect.type === 'remove_participant_status') {
       const participant = next.participants.find(item => item.id === effect.participantId);
+      const recordedSource = (participant.statusSources ?? [])
+        .find(source => source.statusInstanceId === effect.statusInstanceId);
       participant.statuses = (participant.statuses ?? []).filter(id => id !== effect.statusInstanceId);
       participant.statusSources = (participant.statusSources ?? [])
         .filter(source => source.statusInstanceId !== effect.statusInstanceId);
+      next.events.push({
+        id: next.events.length + 1, type: 'participant_status_removed',
+        participantId: effect.participantId, statusInstanceId: effect.statusInstanceId,
+        source: recordedSource ? { type: recordedSource.type, id: recordedSource.id } : null, timestamp
+      });
     }
   }
   return next;
@@ -859,7 +872,7 @@ export function resolveBattleAction(
     throw new TypeError('outcome.effects must be an array');
   }
   const effects = outcome.status === 'success' ? (outcome.effects ?? []) : [];
-  const next = applyBattleEffects(state, effects);
+  const next = applyBattleEffects(state, effects, timestamp);
   next.events.push({
     id: next.events.length + 1,
     type: 'action_resolved',
@@ -1401,7 +1414,7 @@ export function resolveBattleItemUse(
     throw error;
   }
 
-  const effected = applyBattleEffects(state, effects);
+  const effected = applyBattleEffects(state, effects, timestamp);
   const consumed = consumeBattleItem(
     effected,
     action.actorId,
@@ -1422,6 +1435,27 @@ export function resolveBattleItemUse(
   consumed.updatedAt = timestamp;
   return consumed;
 }
+/** Return a read-only copy of recorded status lifecycle events, optionally filtered. */
+export function getParticipantStatusHistory(state, filters = {}) {
+  if (!isRecord(state) || !Array.isArray(state.events)) {
+    throw new TypeError('state must contain an events array');
+  }
+  if (!isRecord(filters)) throw new TypeError('filters must be an object');
+  for (const field of ['participantId', 'statusInstanceId']) {
+    if (filters[field] != null &&
+        (typeof filters[field] !== 'string' || !filters[field].trim())) {
+      throw new TypeError(`filters.${field} must be a non-empty string`);
+    }
+  }
+  return state.events
+    .filter(event =>
+      ['participant_status_applied', 'participant_status_removed'].includes(event.type) &&
+      (filters.participantId == null || event.participantId === filters.participantId) &&
+      (filters.statusInstanceId == null || event.statusInstanceId === filters.statusInstanceId)
+    )
+    .map(event => ({ ...event, source: event.source ? { ...event.source } : null }));
+}
+
 
 /**
  * Read-only check for adding or removing an opaque status instance.
