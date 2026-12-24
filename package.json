@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "node --test tests/battle-engine.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "build": "esbuild www/core/entry.js --bundle --platform=browser --format=iife --target=es2020 --outfile=www/engine.bundle.js"
   },
   "keywords": [],

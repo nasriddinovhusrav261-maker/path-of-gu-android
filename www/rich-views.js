@@ -18,6 +18,7 @@
   let toastTimer = null;
   // In-memory training encounter only; never written to the game database.
   let trainingBattleState = null;
+  let selectedCatalogItemId = null;
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -556,18 +557,23 @@
   // ── 8. INVENTORY ──────────────────────────────────────────────────────────
   function buildInventoryView(state, key) {
     const p = state?.player;
-    const stones = p?.stones ?? 500;
+    const stones = p?.stones ?? 0;
     const herbs = p?.herbs ?? 0;
     const meat = p?.meat ?? 0;
+    const catalog = window.__PATH_OF_GU_ITEM_CATALOG__;
+    const allItems = catalog?.ITEMS ?? [];
+    const category = has(key, "минералы") ? "mineral" : null;
+    const items = category ? (catalog?.getItems({ category }) ?? []) : allItems;
+    const selected = catalog?.getItemById(selectedCatalogItemId) ?? null;
 
     if (has(key, "хранилище")) {
       return `
         ${heading("Личное хранилище")}
         <div class="card-grid">
-          ${metricCard("Свободные ячейки", "12 / 20", "Дорожная сумка путника", 60, "gold", true)}
-          ${metricCard("Общий вес", "Лёгкий", "Скорость передвижения не снижена", 25)}
+          ${metricCard("Свободные ячейки", "Не подключено", "Вместимость хранилища ещё не утверждена")}
+          ${metricCard("Предметы в сохранении", "Не подключено", "Каталог не добавляет вещи персонажу автоматически")}
         </div>
-        ${infoCard("Сортировка", "Храни редкие материалы отдельно от расходников для быстрого доступа в бою.", [["Удобство", ""]])}
+        ${infoCard("Безопасность сохранения", "Каталог описывает виды предметов. Фактические запасы персонажа будут подключены отдельно после проектирования инвентарной базы.", [["Сохранение не изменяется", "gold"]])}
       `;
     }
 
@@ -575,24 +581,93 @@
       return `
         ${heading("Расходные предметы")}
         <div class="card-grid wide">
-          ${metricCard("Травы", `${herbs}`, "Используются для лечения ран и алхимии", null, "accent")}
-          ${metricCard("Мясо", `${meat}`, "Восстанавливает силы и кормит плотоядных Гу")}
+          ${metricCard("Травы", `${herbs}`, "Текущее значение из сохранения")}
+          ${metricCard("Мясо", `${meat}`, "Текущее значение из сохранения")}
+        </div>
+        ${infoCard("Каталог расходников", "Лекарства, пища и средства восстановления будут добавлены отдельной частью каталога из 400 предметов.", [["Следующий этап", "gold"]])}
+      `;
+    }
+
+    if (has(key, "особые")) {
+      return `
+        ${heading("Особые предметы")}
+        ${infoCard("Особые предметы ещё не добавлены", "Артефакты, реликвии, свитки и талисманы появятся в следующих частях каталога.", [["В разработке", "gold"]])}
+      `;
+    }
+
+    if (has(key, "материалы") && !has(key, "все предметы")) {
+      return `
+        ${heading("Минералы и материалы первой горы")}
+        <div class="catalog-summary">
+          <span>Записей в этой категории: ${items.length}</span>
+          <span>Общий план: ${catalog?.ITEM_CATALOG_TARGET ?? 400}</span>
+        </div>
+        ${selected ? renderCatalogItemDetails(selected) : ""}
+        <div class="catalog-grid">
+          ${items.map(renderCatalogItem).join("")}
         </div>
       `;
     }
 
     return `
-      ${heading("Личные запасы")}
+      ${heading("Каталог предметов первой горы")}
       <div class="card-grid">
-        ${metricCard("Первобытные камни", `${stones}`, "Основная валюта и источник эссенции", null, "gold", true)}
-        ${metricCard("Травы", `${herbs}`, "Для лечения и алхимии")}
-        ${metricCard("Мясо", `${meat}`, "Питание в дороге и для Гу")}
-        ${metricCard("Свободные ячейки", "12 / 20", "Место в дорожной сумке", 60)}
+        ${metricCard("Добавлено в каталог", String(allItems.length), "Первая категория: минералы", null, "gold", true)}
+        ${metricCard("Цель каталога", String(catalog?.ITEM_CATALOG_TARGET ?? 400), "Предметы и снаряжение")}
+        ${metricCard("Предметы у персонажа", "Не подключено", "Каталог не выдаёт предметы в инвентарь")}
       </div>
-      ${heading("Быстрое действие")}
-      <div class="engine-strip">
-        <button class="engine-btn secondary" type="button" data-engine-action="inventory">▧ Сверить запасы</button>
+      <div class="catalog-summary">
+        <span>Редкость · ранг · качество</span>
+        <span>Качество предметного экземпляра: 1–6</span>
       </div>
+      ${selected ? renderCatalogItemDetails(selected) : ""}
+      <div class="catalog-grid">
+        ${allItems.map(renderCatalogItem).join("")}
+      </div>
+      <p class="muted">Пока добавлены 40 минеральных материалов. Остальные 360 предметов будут внесены отдельными проверяемыми категориями.</p>
+    `;
+  }
+
+  function renderCatalogItem(item) {
+    const rarityClass = ({
+      "Обычная": "",
+      "Необычная": "green",
+      "Редкая": "blue",
+      "Эпическая": "purple",
+      "Легендарная": "gold",
+      "Мифическая": "red"
+    })[item.rarity] ?? "";
+    return `
+      <button class="catalog-item" type="button" data-item-id="${escapeHtml(item.id)}">
+        <span class="catalog-item-id">${escapeHtml(item.id)}</span>
+        <strong>${escapeHtml(item.name)}</strong>
+        <span class="catalog-tags">
+          <span class="tag ${rarityClass}">${escapeHtml(item.rarity)}</span>
+          <span class="tag">Ранг ${item.rank}</span>
+          <span class="tag">Качество 1–6</span>
+        </span>
+      </button>
+    `;
+  }
+
+  function renderCatalogItemDetails(item) {
+    return `
+      <article class="catalog-detail">
+        <div class="catalog-detail-head">
+          <div><span class="catalog-item-id">${escapeHtml(item.id)}</span><h3>${escapeHtml(item.name)}</h3></div>
+          <button class="engine-btn secondary" type="button" data-close-item>Закрыть</button>
+        </div>
+        <p>${escapeHtml(item.description)}</p>
+        <div class="catalog-tags">
+          <span class="tag gold">${escapeHtml(item.rarity)} редкость</span>
+          <span class="tag">Ранг ${item.rank}</span>
+          <span class="tag">Качество 1–6</span>
+        </div>
+        <p><b>Места обнаружения:</b> ${item.locations.map(escapeHtml).join(", ")}</p>
+        <p><b>Использование:</b> ${item.uses.map(escapeHtml).join(", ")}</p>
+        <p><b>Особенность:</b> ${escapeHtml(item.property)}</p>
+        <p class="muted">Это запись каталога. Предмет не добавлен в личные запасы персонажа.</p>
+      </article>
     `;
   }
 
@@ -929,6 +1004,19 @@
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
+
+    const itemBtn = target.closest("[data-item-id]");
+    if (itemBtn) {
+      selectedCatalogItemId = itemBtn.dataset.itemId;
+      renderRichView(document.body.dataset.currentScreen || "inventory", window.__PATH_OF_GU_STATE__ || null);
+      return;
+    }
+
+    if (target.closest("[data-close-item]")) {
+      selectedCatalogItemId = null;
+      renderRichView(document.body.dataset.currentScreen || "inventory", window.__PATH_OF_GU_STATE__ || null);
+      return;
+    }
 
     const jumpBtn = target.closest("[data-jump-screen]");
     if (jumpBtn && typeof window.setScreen === "function") {

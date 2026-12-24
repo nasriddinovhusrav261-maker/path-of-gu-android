@@ -1,6 +1,7 @@
 import { initDatabase } from './core/db.js';
 import * as Game from './core/game.js';
 import * as BattleEngine from './battle/engine.mjs';
+import * as ItemCatalog from './data/items.catalog.mjs';
 
 let database = null;
 let state = null;
@@ -10,6 +11,7 @@ let installed = false;
 // Expose the isolated battle core to the existing rich-view layer.
 // This connects the module to the APK bundle without touching save data.
 window.__PATH_OF_GU_BATTLE_ENGINE__ = BattleEngine;
+window.__PATH_OF_GU_ITEM_CATALOG__ = ItemCatalog;
 
 function text(selector, value) {
   const element = document.querySelector(selector);
