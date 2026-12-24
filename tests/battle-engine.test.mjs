@@ -61,12 +61,23 @@ const participants = [
 
 test('immutable battle transitions isolate nested event payloads and outcomes', () => {
   const actionPayload = { report: { details: { value: 'original' } } };
+  const customMetadata = { nested: { label: 'source' } };
+  const weather = { wind: { direction: 'east' } };
   const state = createBattleState({
     id: 'deep-copy-test',
-    participants,
-    environment: { weather: { wind: { direction: 'east' } } },
+    participants: [{ ...participants[0], customMetadata }, participants[1]],
+    environment: { weather },
     createdAt: 1
   });
+
+  state.participants[0].customMetadata.nested.label = 'changed in state';
+  state.environment.weather.wind.direction = 'west';
+  assert.equal(customMetadata.nested.label, 'source');
+  assert.equal(weather.wind.direction, 'east');
+  customMetadata.nested.label = 'changed in input';
+  weather.wind.direction = 'north';
+  assert.equal(state.participants[0].customMetadata.nested.label, 'changed in state');
+  assert.equal(state.environment.weather.wind.direction, 'west');
 
   const recorded = recordBattleAction(state, {
     type: 'observe',
