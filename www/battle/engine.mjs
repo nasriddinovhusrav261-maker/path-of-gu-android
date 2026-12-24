@@ -194,7 +194,9 @@ export function beginParticipantTurn(state, participantId, timestamp = Date.now(
   const next = cloneState(state);
   next.activeParticipantId = participantId;
   next.phase = 'awaiting_action';
-  next.turn += 1;
+  if (next.events.some(event => event.type === 'participant_turn_ended')) {
+    next.turn += 1;
+  }
   next.updatedAt = timestamp;
   next.events.push({
     id: next.events.length + 1,
