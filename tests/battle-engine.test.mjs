@@ -5,6 +5,7 @@ import {
   evaluateItemUse,
   consumeBattleItem,
   evaluateStatusChange,
+  getParticipantStatusHistory,
   applyParticipantStatus,
   removeParticipantStatus,
   resolveBattleItemUse,
@@ -64,7 +65,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.19.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.20.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -967,6 +968,62 @@ test('status change evaluation rejects invalid targets and duplicate or missing 
   assert.equal(evaluateStatusChange(state, 'player', '', 'apply').reason, 'status_instance_id_required');
   assert.equal(evaluateStatusChange(state, 'player', 's1', 'expire').reason, 'unsupported_status_operation');
   assert.throws(() => applyParticipantStatus(state, 'player', 's1', Number.NaN), /timestamp must be finite/);
+});
+
+
+test('status history records direct and effect-driven lifecycle changes with timestamps and sources', () => {
+  const state = createBattleState({ id: 'status-history', participants });
+  const direct = applyParticipantStatus(state, 'player', 'burn-history-1', 100, {
+    type: 'gu', id: 'fire-worm'
+  });
+  const removed = removeParticipantStatus(direct, 'player', 'burn-history-1', 125, {
+    type: 'gu', id: 'fire-worm'
+  });
+  const effected = applyBattleEffects(removed, [{
+    type: 'apply_participant_status', participantId: 'enemy',
+    statusInstanceId: 'sealed-history-1', source: { type: 'item', id: 'binding-seal' }
+  }], 150);
+  const history = getParticipantStatusHistory(effected);
+  assert.deepEqual(history.map(event => [event.type, event.participantId, event.statusInstanceId, event.timestamp]), [
+    ['participant_status_applied', 'player', 'burn-history-1', 100],
+    ['participant_status_removed', 'player', 'burn-history-1', 125],
+    ['participant_status_applied', 'enemy', 'sealed-history-1', 150]
+  ]);
+  assert.deepEqual(getParticipantStatusHistory(effected, { participantId: 'enemy' }).map(event => event.source), [
+    { type: 'item', id: 'binding-seal' }
+  ]);
+  assert.deepEqual(getParticipantStatusHistory(effected, { statusInstanceId: 'burn-history-1' }).length, 2);
+  history[0].source.id = 'tampered';
+  assert.equal(getParticipantStatusHistory(effected)[0].source.id, 'fire-worm');
+  assert.deepEqual(getParticipantStatusHistory(state), []);
+});
+
+test('status history includes status effects resolved through battle actions and item use', () => {
+  const state = createBattleState({ id: 'status-history-pipelines', participants: [
+    { ...participants[0], items: [{ id: 'seal', quantity: 1 }] }, participants[1]
+  ] });
+  const actionReady = beginParticipantTurn(state, 'player', 1);
+  const actionResult = resolveBattleAction(actionReady, {
+    actorId: 'player', type: 'bind', targetId: 'enemy'
+  }, {
+    status: 'success',
+    effects: [{ type: 'apply_participant_status', participantId: 'enemy',
+      statusInstanceId: 'bound-1', source: { type: 'battle_action', id: 'bind' } }]
+  }, {}, 200);
+  const itemResult = resolveBattleItemUse(actionReady, { actorId: 'player', itemId: 'seal' }, {
+    effects: [{ type: 'apply_participant_status', participantId: 'player',
+      statusInstanceId: 'ward-1', source: { type: 'item', id: 'seal' } }]
+  }, 250);
+  assert.equal(getParticipantStatusHistory(actionResult)[0].timestamp, 200);
+  assert.equal(getParticipantStatusHistory(actionResult)[0].source.type, 'battle_action');
+  assert.equal(getParticipantStatusHistory(itemResult)[0].timestamp, 250);
+  assert.equal(getParticipantStatusHistory(itemResult)[0].source.type, 'item');
+});
+
+test('status history filters reject malformed filters', () => {
+  const state = createBattleState({ id: 'status-history-filters', participants });
+  assert.throws(() => getParticipantStatusHistory(state, null), /filters must be an object/);
+  assert.throws(() => getParticipantStatusHistory(state, { participantId: ' ' }), /non-empty string/);
 });
 
 test('status sources are recorded, cloned, and can be matched when removing a status', () => {
