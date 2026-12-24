@@ -30,6 +30,7 @@ Versions v0.1.0 through v0.22.0 are successive stages of one evolving engine on 
 | v0.20.0 | Unified read-only status lifecycle history, timestamped status events from direct/effect/action/item flows, and participant/status filters | Implemented; CI passed (77 tests and Android web-bundle build) |
 | v0.21.0 | Optional status categories, category validation and cleanup, and category-filtered history | Implemented; CI passed (80 tests and Android web-bundle build) |
 | v0.22.0 | Read-only active-status snapshots and category summaries, including `uncategorized` legacy statuses | Implemented; CI passed (82 tests and Android web-bundle build; push and PR checks) |
+| v0.23.0 | Recursive cloning of nested battle-state data, participant metadata, environment, event payloads, and outcomes to preserve immutable transitions | Implemented; CI passed (push and PR checks; tests and Android web-bundle build) |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -82,6 +83,13 @@ Versions v0.1.0 through v0.22.0 are successive stages of one evolving engine on 
 - Higher values sort first. Equal values retain the original participant order, giving deterministic tie handling without hidden bonuses or randomness.
 - Incapacitated and withdrawn participants are excluded; unknown IDs, missing values, and non-finite values are rejected.
 - Evaluation is read-only. It does not generate initiative values, start or advance turns, calculate speed, or define simultaneous actions. The caller selects the next participant through the existing explicit turn API.
+
+## v0.23.0 — Deep-cloned immutable state data
+
+- Added recursive cloning for plain structured data used by battle state.
+- Battle creation isolates nested participant metadata and environment data from caller-owned input.
+- Immutable transitions isolate nested event payloads and battle outcomes from prior state snapshots and caller-owned objects.
+- This protects the engine's immutable-transition contract against accidental nested-reference sharing. The engine remains intended for plain JSON-like data; it does not add database persistence or combat formulas.
 
 ## v0.22.0 — Active status summaries
 
