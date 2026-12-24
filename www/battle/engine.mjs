@@ -5,7 +5,7 @@
  * It does not calculate damage, costs, initiative, AI decisions, or database writes.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.5.0';
+export const BATTLE_ENGINE_VERSION = '0.6.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -27,7 +27,8 @@ const cloneState = state => ({
     soul: participant.soul ? { ...participant.soul } : undefined,
     aperture: participant.aperture ? { ...participant.aperture } : undefined,
     knowledge: participant.knowledge ? { ...participant.knowledge } : undefined,
-    resources: participant.resources ? { ...participant.resources } : undefined
+    resources: participant.resources ? { ...participant.resources } : undefined,
+    gu: participant.gu ? [...participant.gu] : undefined
   })),
   environment: { ...state.environment },
   events: state.events.map(event => ({ ...event })),
@@ -52,6 +53,12 @@ function validateParticipant(participant, index) {
     if (participant[field] != null && !isRecord(participant[field])) {
       throw new TypeError(`participants[${index}].${field} must be an object`);
     }
+  }
+  if (participant.gu != null && (!Array.isArray(participant.gu) || participant.gu.some(id => typeof id !== 'string' || !id.trim()))) {
+    throw new TypeError(`participants[${index}].gu must be an array of non-empty Gu ids`);
+  }
+  if (participant.gu && new Set(participant.gu).size !== participant.gu.length) {
+    throw new TypeError(`participants[${index}].gu must not contain duplicate Gu ids`);
   }
   if (participant.resources) {
     for (const [resource, amount] of Object.entries(participant.resources)) {
@@ -114,7 +121,8 @@ export function createBattleState({
       soul: participant.soul ? { ...participant.soul } : undefined,
       aperture: participant.aperture ? { ...participant.aperture } : undefined,
       knowledge: participant.knowledge ? { ...participant.knowledge } : undefined,
-      resources: participant.resources ? { ...participant.resources } : undefined
+      resources: participant.resources ? { ...participant.resources } : undefined,
+      gu: participant.gu ? [...participant.gu] : undefined
     })),
     environment: cloneRecord(environment, 'environment'),
     events: [],
@@ -563,6 +571,43 @@ export function setParticipantOperationalStatus(
   });
   next.updatedAt = timestamp;
   return next;
+}
+
+/**
+ * Check whether a Gu activation may proceed.
+ * Gu ownership is read from the actor's Gu-id inventory. Costs are checked against
+ * balances minus active reservations, but are not reserved or spent here.
+ * The caller may pass the returned costs to reserveActionCosts after confirmation.
+ */
+export function evaluateGuActivation(state, { actorId, guId } = {}, definition = {}) {
+  const base = validateBattleAction(state, { type: 'activate_gu', actorId });
+  if (!base.valid) return { status: 'invalid', reason: base.reason, checks: [] };
+  if (!isRecord(definition)) return { status: 'invalid', reason: 'definition_must_be_object', checks: [] };
+  if (typeof guId !== 'string' || !guId.trim()) return { status: 'invalid', reason: 'gu_id_required', checks: [] };
+  if (definition.id != null && definition.id !== guId) return { status: 'invalid', reason: 'gu_definition_mismatch', checks: [] };
+
+  const actor = state.participants.find(item => item.id === actorId);
+  const costs = definition.activationCosts ?? {};
+  if (!isRecord(costs)) return { status: 'invalid', reason: 'activation_costs_must_be_object', checks: [] };
+  const checks = [
+    { requirement: 'actor_active', passed: actor.operationalStatus === 'active' },
+    { requirement: 'gu_owned', passed: Array.isArray(actor.gu) && actor.gu.includes(guId) }
+  ];
+  for (const [resource, amount] of Object.entries(costs)) {
+    if (!resource.trim() || !Number.isFinite(amount) || amount < 0) {
+      return { status: 'invalid', reason: 'invalid_activation_costs', checks };
+    }
+    const reserved = (state.reservations ?? [])
+      .filter(item => item.actorId === actorId && item.status === 'reserved')
+      .reduce((sum, item) => sum + (item.costs[resource] ?? 0), 0);
+    const balance = actor.resources?.[resource] ?? 0;
+    checks.push({ requirement: `resource_available:${resource}`, passed: balance - reserved >= amount });
+  }
+  const failed = checks.find(check => !check.passed);
+  if (failed) {
+    return { status: 'failed', reason: `requirement_failed:${failed.requirement}`, checks, costs: { ...costs } };
+  }
+  return { status: 'ready', reason: null, checks, costs: { ...costs } };
 }
 
 /** Finish a battle with an explicit result; the engine does not infer victory. */
