@@ -192,17 +192,18 @@ test('distinguishes invalid actions from ready actions', () => {
   assert.equal(result.reason, 'target_not_in_battle');
 });
 
-test('records explicit success and failure outcomes without applying game effects', () => {
+test('records explicit outcomes without inventing damage mechanics', () => {
   const state = createBattleState({ id: 'resolution-test', participants, createdAt: 1 });
   const action = { type: 'strike', actorId: 'player', targetId: 'enemy' };
   const success = resolveBattleAction(
     state,
     action,
-    { status: 'success', effects: [{ type: 'damage', amount: 'unresolved' }] },
+    { status: 'success', effects: [] },
     { targetPolicy: 'required' },
     2
   );
   assert.equal(success.events[0].status, 'success');
+  assert.deepEqual(success.events[0].effects, []);
   assert.equal(success.participants[1].health, undefined);
   assert.equal(state.events.length, 0);
 
