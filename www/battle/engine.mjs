@@ -36,7 +36,8 @@ const cloneState = state => ({
     items: participant.items ? participant.items.map(item => ({ ...item })) : [],
     guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {},
     statuses: participant.statuses ? [...participant.statuses] : [],
-    statusSources: participant.statusSources ? participant.statusSources.map(source => ({ ...source })) : []
+    statusSources: participant.statusSources ? participant.statusSources.map(source => ({ ...source })) : [],
+    statusCategories: participant.statusCategories ? { ...participant.statusCategories } : {}
   })),
   environment: { ...state.environment },
   events: state.events.map(event => ({ ...event })),
