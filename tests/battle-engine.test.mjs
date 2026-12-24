@@ -18,7 +18,9 @@ import {
   applyBattleEffects,
   evaluateGuActivation,
   setGuAvailability,
-  evaluateTargetRange
+  evaluateTargetRange,
+  evaluateParticipantMovement,
+  moveParticipant
 } from '../www/battle/engine.mjs';
 
 const participants = [
@@ -48,7 +50,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.8.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.9.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -469,4 +471,87 @@ test('Gu availability rejects unknown Gu ids and invalid statuses', () => {
   });
   assert.throws(() => setGuAvailability(state, 'player', 'missing', 'available'), /does not own/);
   assert.throws(() => setGuAvailability(state, 'player', 'gu_test', 'cooldown'), /must be available/);
+});
+
+
+test('evaluates participant movement using explicit distance limits and field bounds', () => {
+  const state = createBattleState({ id: 'movement-test', participants });
+  const ready = evaluateParticipantMovement(
+    state, 'player', { x: 2, y: 1, elevation: 0 },
+    { maxDistance: 3, bounds: {
+      x: { min: -5, max: 5 },
+      y: { min: -5, max: 5 }
+    } }
+  );
+  assert.equal(ready.status, 'ready');
+  assert.equal(ready.distance, Math.sqrt(5));
+  assert.deepEqual(ready.startPosition, { x: 0, y: 0, elevation: 0 });
+  assert.deepEqual(ready.endPosition, { x: 2, y: 1, elevation: 0 });
+
+  const tooFar = evaluateParticipantMovement(
+    state, 'player', { x: 4, y: 0 },
+    { maxDistance: 3 }
+  );
+  assert.equal(tooFar.status, 'failed');
+  assert.equal(tooFar.reason, 'movement_out_of_range');
+
+  const outside = evaluateParticipantMovement(
+    state, 'player', { x: 6, y: 0 },
+    { maxDistance: 10, bounds: { x: { min: -5, max: 5 }, y: { min: -5, max: 5 } } }
+  );
+  assert.equal(outside.status, 'failed');
+  assert.equal(outside.reason, 'destination_outside_field');
+});
+
+test('moves participants immutably and records movement events', () => {
+  const state = createBattleState({ id: 'movement-event-test', participants, createdAt: 1 });
+  const next = moveParticipant(
+    state, 'player', { x: 1, y: 2, elevation: 0 },
+    { maxDistance: 3 }, 2
+  );
+  assert.deepEqual(next.participants[0].position, { x: 1, y: 2, elevation: 0 });
+  assert.deepEqual(state.participants[0].position, { x: 0, y: 0, elevation: 0 });
+  assert.equal(next.events[0].type, 'participant_moved');
+  assert.deepEqual(next.events[0].startPosition, { x: 0, y: 0, elevation: 0 });
+  assert.deepEqual(next.events[0].endPosition, { x: 1, y: 2, elevation: 0 });
+  assert.equal(next.events[0].distance, Math.sqrt(5));
+  assert.equal(next.events[0].timestamp, 2);
+});
+
+test('rejects malformed movement definitions, missing coordinates, and inactive actors', () => {
+  const state = createBattleState({ id: 'invalid-movement-test', participants });
+  assert.equal(
+    evaluateParticipantMovement(state, 'player', { x: 1, y: 1 }, { maxDistance: -1 }).reason,
+    'invalid_max_distance'
+  );
+  assert.equal(
+    evaluateParticipantMovement(state, 'player', { x: 1, y: 1 }, { maxDistance: 2, dimensions: ['x', 'x'] }).reason,
+    'invalid_movement_dimensions'
+  );
+  assert.equal(
+    evaluateParticipantMovement(state, 'player', { x: 1 }, { maxDistance: 2 }).reason,
+    'position_coordinate_required'
+  );
+  const inactive = setParticipantOperationalStatus(state, 'player', 'withdrawn', 2);
+  assert.equal(
+    evaluateParticipantMovement(inactive, 'player', { x: 1, y: 1 }, { maxDistance: 2 }).reason,
+    'participant_not_active'
+  );
+  assert.throws(
+    () => moveParticipant(state, 'player', { x: 10, y: 10 }, { maxDistance: 1 }),
+    /movement_out_of_range/
+  );
+});
+
+test('movement respects the explicitly selected participant turn', () => {
+  const state = createBattleState({ id: 'movement-turn-test', participants });
+  const active = beginParticipantTurn(state, 'player', 1);
+  assert.equal(
+    evaluateParticipantMovement(active, 'enemy', { x: 4, y: 0 }, { maxDistance: 2 }).reason,
+    'not_active_participant'
+  );
+  assert.equal(
+    evaluateParticipantMovement(active, 'player', { x: 1, y: 0 }, { maxDistance: 2 }).status,
+    'ready'
+  );
 });
