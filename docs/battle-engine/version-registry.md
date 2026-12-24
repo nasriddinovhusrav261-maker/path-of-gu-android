@@ -27,7 +27,9 @@ Versions v0.1.0 through v0.22.0 are successive stages of one evolving engine on 
 | v0.17.0 | Opaque participant status-instance IDs, validation, read-only apply/remove evaluation, and explicit immutable status application/removal with events | Implemented; CI passed (GitHub Actions push and pull-request checks; tests and Android web-bundle build) |
 | v0.18.0 | Declarative apply/remove participant-status effects, sequential batch validation, and integration with action/item effect resolution | Implemented; CI passed (70 tests and Android web-bundle build) |
 | v0.19.0 | Status-source metadata, validation, immutable cloning, and source-matched status removal in direct and declarative flows | Implemented; CI passed (74 tests and Android web-bundle build) |
-| v0.20.0 | Unified read-only status lifecycle history, timestamped status events from direct/effect/action/item flows, and participant/status filters | Implemented; CI passed (77 tests and Android web-bundle build) |\n| v0.21.0 | Optional status categories, category validation and cleanup, and category-filtered history | Implemented; CI pending |
+| v0.20.0 | Unified read-only status lifecycle history, timestamped status events from direct/effect/action/item flows, and participant/status filters | Implemented; CI passed (77 tests and Android web-bundle build) |
+| v0.21.0 | Optional status categories, category validation and cleanup, and category-filtered history | Implemented; CI passed (80 tests and Android web-bundle build) |
+| v0.22.0 | Read-only active-status snapshots and category summaries, including `uncategorized` legacy statuses | Implemented; CI passed (82 tests and Android web-bundle build; push and PR checks) |
 
 ## v0.6.0 — Gu activation eligibility
 
