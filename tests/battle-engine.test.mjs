@@ -16,7 +16,8 @@ import {
   releaseActionCosts,
   validateBattleEffects,
   applyBattleEffects,
-  evaluateGuActivation
+  evaluateGuActivation,
+  setGuAvailability
 } from '../www/battle/engine.mjs';
 
 const participants = [
@@ -46,7 +47,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.6.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.7.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -386,4 +387,34 @@ test('rejects malformed Gu activation definitions and invalid ownership data', (
     evaluateGuActivation(state, { actorId: 'player', guId: 'gu_test' }, { activationCosts: { essence: -1 } }).reason,
     'invalid_activation_costs'
   );
+});
+
+test('Gu availability blocks activation until explicitly restored', () => {
+  const state = createBattleState({
+    id: 'gu-availability-test',
+    participants: [
+      { ...participants[0], gu: ['gu_test'], resources: { essence: 10 } },
+      participants[1]
+    ]
+  });
+  const definition = { id: 'gu_test', activationCosts: { essence: 2 } };
+  const unavailable = setGuAvailability(state, 'player', 'gu_test', 'temporarily_unavailable', 'awaiting_recovery', 2);
+  assert.equal(unavailable.participants[0].guAvailability.gu_test, 'temporarily_unavailable');
+  assert.equal(unavailable.events.at(-1).type, 'gu_availability_changed');
+  assert.equal(evaluateGuActivation(unavailable, { actorId: 'player', guId: 'gu_test' }, definition).reason,
+    'requirement_failed:gu_available');
+
+  const restored = setGuAvailability(unavailable, 'player', 'gu_test', 'available', null, 3);
+  assert.equal(evaluateGuActivation(restored, { actorId: 'player', guId: 'gu_test' }, definition).status, 'ready');
+  assert.equal(state.participants[0].guAvailability.gu_test, undefined);
+  assert.equal(unavailable.participants[0].guAvailability.gu_test, 'temporarily_unavailable');
+});
+
+test('Gu availability rejects unknown Gu ids and invalid statuses', () => {
+  const state = createBattleState({
+    id: 'bad-gu-availability',
+    participants: [{ ...participants[0], gu: ['gu_test'] }, participants[1]]
+  });
+  assert.throws(() => setGuAvailability(state, 'player', 'missing', 'available'), /does not own/);
+  assert.throws(() => setGuAvailability(state, 'player', 'gu_test', 'cooldown'), /must be available/);
 });
