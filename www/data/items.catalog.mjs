@@ -4,6 +4,11 @@ import { EXPANSION_ITEMS } from "./items.expansion.mjs";
 // Catalog entries describe discoverable item types, not player-owned inventory.
 export const ITEM_CATALOG_VERSION = "0.2.0";
 export const ITEM_CATALOG_TARGET = 400;
+export const ITEM_CLASSIFICATION = Object.freeze({
+  rank: Object.freeze({ min: 1, max: 9 }),
+  quality: Object.freeze({ min: 1, max: 7, labels: Object.freeze(["Повреждённое", "Низкое", "Обычное", "Хорошее", "Отличное", "Превосходное", "Совершенное"]) }),
+  rarity: Object.freeze(["Обычная", "Необычная", "Редкая", "Эпическая", "Легендарная", "Мифическая"])
+});
 
 const rows = [
   ["MAT-001","Железная руда","Обычная",1,"Каменистые склоны; Каменная пещера","Базовая металлическая руда. После плавки становится железным слитком.","Железные слитки; оружие; инструменты; крепления брони.","Сырьё для обычной кузнечной обработки."],
@@ -54,7 +59,7 @@ const BASE_ITEMS = Object.freeze(rows.map((row) => Object.freeze({
   rarity: row[2],
   rank: row[3],
   qualityMin: 1,
-  qualityMax: 6,
+  qualityMax: 7,
   category: "mineral",
   categoryLabel: "Руды, минералы и кристаллы",
   locations: row[4].split("; "),
@@ -141,9 +146,10 @@ const INDIVIDUAL_DOSSIERS = Object.freeze({
   "MAT-039": Object.freeze({"appearance":"пластинчатые металлические включения","origin":"скрытые жилы","acquisition":"Предполагаемое получение: добыча или находка; происхождение — скрытые жилы. Точное место и доступ требуют проверки.","processing":"Предполагаемая обработка: анализ. Требования не утверждены.","recipes":"Потенциальные направления: уникальные пластины. Точные рецепты не утверждены.","usage":"уникальные пластины","properties":"Каталожные особенности: пластинчатые металлические включения. Дополнительные эффекты требуют исследования.","limitations":"Совместимость и доступ к обработке требуют отдельной проверки; неизвестные свойства не подтверждены.","storage":"Раздельное хранение сырья с защитой от повреждений и загрязнения; особые условия не утверждены.","economy":"Предполагаемые покупатели: кузнецы. Цена и спрос не утверждены.","maintenance":"Ремонт природного сырья неприменим; очистка или повторная обработка зависят от состояния.","linked":"уникальные пластины; профессии: кузнецы.","firstMountainRole":"Источник сырья или исследования для направления: уникальные пластины.","recipeStatus":"Точные количества, выход, стоимость и эффекты не утверждены.","crafting":"Природное сырьё; изготовление неприменимо.","upgrade":"Повышение ранга обработкой не утверждено.","recycling":"Возможность возврата сырья требует проверки."}),
   "MAT-040": Object.freeze({"appearance":"крупное слоистое образование","origin":"скрытая глубинная полость","acquisition":"Предполагаемое получение: добыча или находка; происхождение — скрытая глубинная полость. Точное место и доступ требуют проверки.","processing":"Предполагаемая обработка: неразрушающее изучение. Требования не утверждены.","recipes":"Потенциальные направления: особые проекты. Точные рецепты не утверждены.","usage":"особые проекты","properties":"Каталожные особенности: крупное слоистое образование. Дополнительные эффекты требуют исследования.","limitations":"Совместимость и доступ к обработке требуют отдельной проверки; неизвестные свойства не подтверждены.","storage":"Раздельное хранение сырья с защитой от повреждений и загрязнения; особые условия не утверждены.","economy":"Предполагаемые покупатели: исследователи. Цена и спрос не утверждены.","maintenance":"Ремонт природного сырья неприменим; очистка или повторная обработка зависят от состояния.","linked":"особые проекты; профессии: исследователи.","firstMountainRole":"Источник сырья или исследования для направления: особые проекты.","recipeStatus":"Точные количества, выход, стоимость и эффекты не утверждены.","crafting":"Природное сырьё; изготовление неприменимо.","upgrade":"Повышение ранга обработкой не утверждено.","recycling":"Возможность возврата сырья требует проверки."})
 });
-export const ITEMS = Object.freeze([...BASE_ITEMS, ...EXPANSION_ITEMS].map(item =>
-  INDIVIDUAL_DOSSIERS[item.id] ? Object.freeze({...item, dossier: Object.freeze({...item.dossier, ...INDIVIDUAL_DOSSIERS[item.id]})}) : item
-));
+export const ITEMS = Object.freeze([...BASE_ITEMS, ...EXPANSION_ITEMS].map(item => {
+  const dossier = INDIVIDUAL_DOSSIERS[item.id] ? {...item.dossier, ...INDIVIDUAL_DOSSIERS[item.id]} : {...item.dossier};
+  return Object.freeze({...item, dossier: Object.freeze({...dossier, rank: item.rank, qualityRange: `${item.qualityMin}–${item.qualityMax}`, rarity: item.rarity})});
+}));
 
 export function getItems({ category = null, search = "" } = {}) {
   const term = String(search).trim().toLocaleLowerCase("ru");
