@@ -5,7 +5,7 @@
  * It does not calculate damage, costs, initiative, AI decisions, or database writes.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.4.0';
+export const BATTLE_ENGINE_VERSION = '0.5.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -257,6 +257,56 @@ export function evaluateBattleAction(state, action, definition = {}) {
   return { status: 'ready', reason: null, checks };
 }
 
+
+const EFFECT_PARTICIPANT_FIELDS = new Set(['body', 'soul', 'aperture', 'knowledge']);
+const EFFECT_TYPES = new Set(['set_participant_field', 'set_environment_field']);
+
+function validateEffect(effect, state) {
+  if (!isRecord(effect) || !EFFECT_TYPES.has(effect.type)) return 'unsupported_effect';
+  if (typeof effect.field !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(effect.field)) return 'invalid_effect_field';
+  if (effect.value !== null &&
+      !['string', 'boolean', 'number'].includes(typeof effect.value)) return 'invalid_effect_value';
+  if (typeof effect.value === 'number' && !Number.isFinite(effect.value)) return 'invalid_effect_value';
+  if (effect.type === 'set_participant_field') {
+    if (!EFFECT_PARTICIPANT_FIELDS.has(effect.section)) return 'invalid_participant_section';
+    if (typeof effect.participantId !== 'string' ||
+        !state.participants.some(item => item.id === effect.participantId)) return 'effect_participant_not_found';
+  }
+  return null;
+}
+
+/** Validate every effect before applying any of them. Effects are declarative data, never callbacks. */
+export function validateBattleEffects(state, effects) {
+  if (!isRecord(state) || state.status !== 'active') return { valid: false, reason: 'battle_not_active' };
+  if (!Array.isArray(effects)) return { valid: false, reason: 'effects_must_be_array' };
+  for (let index = 0; index < effects.length; index += 1) {
+    const reason = validateEffect(effects[index], state);
+    if (reason) return { valid: false, reason, index };
+  }
+  return { valid: true, reason: null };
+}
+
+/** Apply a validated effect batch atomically to a new state; no combat formulas or stats are inferred. */
+export function applyBattleEffects(state, effects) {
+  const validation = validateBattleEffects(state, effects);
+  if (!validation.valid) {
+    const error = new Error(`Invalid battle effects: ${validation.reason}`);
+    error.code = validation.reason;
+    error.index = validation.index;
+    throw error;
+  }
+  const next = cloneState(state);
+  for (const effect of effects) {
+    if (effect.type === 'set_participant_field') {
+      const participant = next.participants.find(item => item.id === effect.participantId);
+      participant[effect.section] = { ...(participant[effect.section] ?? {}), [effect.field]: effect.value };
+    } else if (effect.type === 'set_environment_field') {
+      next.environment[effect.field] = effect.value;
+    }
+  }
+  return next;
+}
+
 /**
  * Record an explicit action outcome after eligibility checks.
  * Effects are retained as unresolved data only; this function never applies them.
@@ -286,8 +336,8 @@ export function resolveBattleAction(
   if (outcome.effects != null && !Array.isArray(outcome.effects)) {
     throw new TypeError('outcome.effects must be an array');
   }
-
-  const next = cloneState(state);
+  const effects = outcome.status === 'success' ? (outcome.effects ?? []) : [];
+  const next = applyBattleEffects(state, effects);
   next.events.push({
     id: next.events.length + 1,
     type: 'action_resolved',
@@ -297,9 +347,7 @@ export function resolveBattleAction(
     status: outcome.status,
     reason: outcome.reason ?? null,
     checks: evaluation.checks,
-    effects: outcome.status === 'success' ? (outcome.effects ?? []).map(effect =>
-      isRecord(effect) ? { ...effect } : effect
-    ) : [],
+    effects: effects.map(effect => ({ ...effect })),
     timestamp
   });
   next.phase = 'action_resolved';
