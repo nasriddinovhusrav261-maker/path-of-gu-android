@@ -1,6 +1,8 @@
+import { EXPANSION_ITEMS } from "./items.expansion.mjs";
+
 // Path of Gu — first mountain material catalog
 // Catalog entries describe discoverable item types, not player-owned inventory.
-export const ITEM_CATALOG_VERSION = "0.1.0";
+export const ITEM_CATALOG_VERSION = "0.2.0";
 export const ITEM_CATALOG_TARGET = 400;
 
 const rows = [
@@ -46,7 +48,7 @@ const rows = [
   ["MAT-040","Сердце горы — кристаллический узел","Мифическая",3,"Глубинная скрытая полость; местоположение неизвестно","Крупное минеральное образование с плотными внутренними слоями.","Исследование; фундаментальные артефакты; особые проекты первой горы.","Уникальный объект; точные свойства и способы применения должны открываться исследованием."]
 ];
 
-export const ITEMS = Object.freeze(rows.map((row) => Object.freeze({
+const BASE_ITEMS = Object.freeze(rows.map((row) => Object.freeze({
   id: row[0],
   name: row[1],
   rarity: row[2],
@@ -59,8 +61,26 @@ export const ITEMS = Object.freeze(rows.map((row) => Object.freeze({
   description: row[5],
   uses: row[6].split("; "),
   property: row[7],
-  status: "catalog_only"
+  status: "catalog_only",
+  dossier: Object.freeze({
+    appearance: "Минеральный образец; форма и окраска зависят от породы.",
+    origin: "Природные жилы и отложения первой горы.",
+    acquisition: "Добыча в указанной локации, покупка или обмен.",
+    processing: "Очистка, сортировка, дробление или обработка в мастерской по типу минерала.",
+    recipes: "Связанные применения указаны в поле uses; точные рецепты требуют отдельного утверждения.",
+    usage: "Ремесло, строительство, алхимия или исследование согласно назначению конкретного минерала.",
+    properties: "Свойства описаны в поле property; гипотезы не считаются подтверждёнными эффектами.",
+    limitations: "Совместимость и особые эффекты проверяются по рецепту; неизвестные свойства остаются неизвестными.",
+    storage: "Хранить сухим и раздельно по типу; хрупкие кристаллы защищать от ударов.",
+    economy: "Продажа шахтёрам, кузнецам, ювелирам и исследователям по оценке качества и спроса.",
+    maintenance: "Для сырья ремонт не применяется; возможны очистка, сортировка и повторная обработка.",
+    linked: "Кузнечное дело, ювелирное дело, строительство, алхимия и исследование.",
+    firstMountainRole: "Ресурсная основа добычи и ремесла первой горы.",
+    recipeStatus: "Точные рецепты и числовые эффекты требуют отдельного утверждения."
+  })
 })));
+
+export const ITEMS = Object.freeze([...BASE_ITEMS, ...EXPANSION_ITEMS]);
 
 export function getItems({ category = null, search = "" } = {}) {
   const term = String(search).trim().toLocaleLowerCase("ru");
