@@ -1,8 +1,12 @@
 /**
- * Path of Gu — Battle Engine foundation.
+ * Path of Gu — Battle Engine.
  *
- * Version 0.1.0 deliberately owns only battle state and event recording.
- * It does not calculate damage, costs, initiative, AI decisions, or database writes.
+ * This module contains the accumulated v0.1.0–v0.7.0 foundation:
+ * battle state, explicit turns, action evaluation, resource reservations,
+ * declarative effects, and Gu activation availability checks.
+ *
+ * It does not define damage formulas, initiative, AI decisions,
+ * Gu-specific power formulas, or database persistence.
  */
 
 export const BATTLE_ENGINE_VERSION = '0.7.0';
@@ -143,7 +147,7 @@ export function createBattleState({
   };
 }
 
-/** Validate an action envelope. Action effects are intentionally not resolved in v0.1. */
+/** Validate an action envelope without applying combat effects. */
 export function validateBattleAction(state, action) {
   if (!isRecord(state) || state.status !== 'active') {
     return { valid: false, reason: 'battle_not_active' };
@@ -327,7 +331,7 @@ export function applyBattleEffects(state, effects) {
 
 /**
  * Record an explicit action outcome after eligibility checks.
- * Effects are retained as unresolved data only; this function never applies them.
+ * Supported effects are validated and applied atomically on success only.
  */
 export function resolveBattleAction(
   state,
