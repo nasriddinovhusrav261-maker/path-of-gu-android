@@ -633,7 +633,7 @@ test('rejects invalid line-of-sight inputs and obstacle definitions', () => {
     obstacles: [{ minX: 4, maxX: 1, minY: 0, maxY: 1 }]
   }).reason, 'invalid_obstacle_bounds');
   const noPosition = createBattleState({
-    id: 'no-los-position', participants: [{ id: 'a', name: 'A' }, { id: 'b', name: 'B' }]
+    id: 'no-los-position', participants: [{ id: 'a', name: 'A', team: 'player' }, { id: 'b', name: 'B', team: 'enemy' }]
   });
   assert.equal(evaluateLineOfSight(noPosition, 'a', 'b').reason, 'position_coordinate_required');
 });
