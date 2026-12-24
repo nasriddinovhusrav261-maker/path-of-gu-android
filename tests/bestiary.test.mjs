@@ -30,6 +30,9 @@ test("every species has two valid linked Gu and a dossier", () => {
     assert.ok(monster.diet);
     assert.ok(monster.reproductionAndSocial);
     assert.ok(monster.combatBehavior);
+    for (const field of ["anatomy","characteristics","cultivation","qualityAndRarity","resistances","weaknesses","innateAbilities","combatAI","ecology","reproduction","socialStructure","taming","evolution","worldEvents","gameplayRole"]) {
+      assert.ok(monster.dossier?.[field], `Missing ${field} dossier for ${monster.id}`);
+    }
     assert.ok(monster.habitat.length > 0);
     assert.ok(monster.drops.length > 0);
     for (const id of monster.guIds) {
@@ -46,6 +49,9 @@ test("Gu entries keep unapproved balance explicit", () => {
     assert.ok(gu.function);
     assert.ok(gu.feeding);
     assert.ok(gu.activation);
+    for (const field of ["classification","foodType","foodAmount","feedingInterval","storageTime","synthesis","upkeep","activation","compatibility","usesByHumans","usesByAnimals","usesByMonsters","limitations"]) {
+      assert.ok(gu.dossier?.[field], `Missing ${field} dossier for ${gu.id}`);
+    }
     assert.equal(gu.status, "draft");
   }
 });
