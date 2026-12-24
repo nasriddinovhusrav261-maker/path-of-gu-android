@@ -38,7 +38,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.2.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.3.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -148,4 +148,83 @@ test('prevents overlapping turns and ending another participant turn', () => {
   const active = beginParticipantTurn(state, 'player', 2);
   assert.throws(() => beginParticipantTurn(active, 'enemy', 3), /previous participant turn/);
   assert.throws(() => endParticipantTurn(active, 'enemy', 3), /does not own/);
+});
+
+test('evaluates target policies and declarative requirements', () => {
+  const state = createBattleState({ id: 'evaluation-test', participants });
+  const ready = evaluateBattleAction(
+    state,
+    { type: 'strike', actorId: 'player', targetId: 'enemy' },
+    { type: 'strike', targetPolicy: 'required', requirements: ['actor_active', 'target_exists', 'target_active', 'target_is_opponent'] }
+  );
+  assert.equal(ready.status, 'ready');
+  assert.equal(ready.checks.every(check => check.passed), true);
+
+  assert.equal(
+    evaluateBattleAction(state, { type: 'strike', actorId: 'player' }, { targetPolicy: 'required' }).reason,
+    'target_required'
+  );
+  assert.equal(
+    evaluateBattleAction(state, { type: 'wait', actorId: 'player', targetId: 'enemy' }, { targetPolicy: 'none' }).reason,
+    'target_not_allowed'
+  );
+  assert.equal(
+    evaluateBattleAction(state, { type: 'strike', actorId: 'player', targetId: 'player' }, { requirements: ['target_is_opponent'] }).reason,
+    'requirement_failed:target_is_opponent'
+  );
+});
+
+test('distinguishes invalid actions from ready actions', () => {
+  const state = createBattleState({ id: 'invalid-test', participants });
+  const result = evaluateBattleAction(
+    state,
+    { type: 'strike', actorId: 'player', targetId: 'missing' },
+    { targetPolicy: 'required' }
+  );
+  assert.equal(result.status, 'invalid');
+  assert.equal(result.reason, 'target_not_in_battle');
+});
+
+test('records explicit success and failure outcomes without applying game effects', () => {
+  const state = createBattleState({ id: 'resolution-test', participants, createdAt: 1 });
+  const action = { type: 'strike', actorId: 'player', targetId: 'enemy' };
+  const success = resolveBattleAction(
+    state,
+    action,
+    { status: 'success', effects: [{ type: 'damage', amount: 'unresolved' }] },
+    { targetPolicy: 'required' },
+    2
+  );
+  assert.equal(success.events[0].status, 'success');
+  assert.equal(success.participants[1].health, undefined);
+  assert.equal(state.events.length, 0);
+
+  const failure = resolveBattleAction(
+    state,
+    action,
+    { status: 'failure', reason: 'test outcome' },
+    { targetPolicy: 'required' },
+    3
+  );
+  assert.equal(failure.events[0].status, 'failure');
+  assert.equal(failure.events[0].reason, 'test outcome');
+  assert.throws(
+    () => resolveBattleAction(state, action, { status: 'failure', effects: [{ type: 'damage' }] }, { targetPolicy: 'required' }),
+    /failed actions cannot declare applied effects/
+  );
+  assert.throws(
+    () => resolveBattleAction(state, action, { status: 'unknown' }, { targetPolicy: 'required' }),
+    /must be success or failure/
+  );
+});
+
+test('rejects unknown declarative requirements rather than silently accepting them', () => {
+  const state = createBattleState({ id: 'requirement-test', participants });
+  const result = evaluateBattleAction(
+    state,
+    { type: 'wait', actorId: 'player' },
+    { requirements: ['invented_requirement'] }
+  );
+  assert.equal(result.status, 'invalid');
+  assert.equal(result.reason, 'unknown_requirement');
 });
