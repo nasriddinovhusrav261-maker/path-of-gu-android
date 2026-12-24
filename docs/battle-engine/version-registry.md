@@ -4,7 +4,7 @@ This registry distinguishes historical prototypes, design records, and code pres
 
 ## Unified engine
 
-Versions v0.1.0 through v0.15.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
+Versions v0.1.0 through v0.16.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -21,7 +21,8 @@ Versions v0.1.0 through v0.15.0 are successive stages of one evolving engine on 
 | v0.11.0 | Straight-line 2D line-of-sight evaluation against caller-supplied rectangular obstacles; optional action eligibility requirement | Implemented; CI passed |
 | v0.12.0 | Deterministic initiative ordering from caller-supplied values; stable original participant order for ties | Implemented; CI passed |\n| v0.13.0 | Round-based turn queue, explicit queued turn start/end, inactive participant skipping | Implemented; CI passed |
 | v0.14.0 | Unified turn-owned evaluation for standard actions, movement, routes, Gu activation, and queued turn completion | Implemented; CI passed (53 tests and Android web-bundle build) |
-| v0.15.0 | Participant item stacks, ownership/quantity checks, unified item-use eligibility, and explicit immutable item consumption | Implemented; CI pending |
+| v0.15.0 | Participant item stacks, ownership/quantity checks, unified item-use eligibility, and explicit immutable item consumption | Implemented; CI passed |
+| v0.16.0 | Validated item-effect application and item consumption in one immutable resolution operation | Implemented; CI pending |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -74,6 +75,13 @@ Versions v0.1.0 through v0.15.0 are successive stages of one evolving engine on 
 - Higher values sort first. Equal values retain the original participant order, giving deterministic tie handling without hidden bonuses or randomness.
 - Incapacitated and withdrawn participants are excluded; unknown IDs, missing values, and non-finite values are rejected.
 - Evaluation is read-only. It does not generate initiative values, start or advance turns, calculate speed, or define simultaneous actions. The caller selects the next participant through the existing explicit turn API.
+
+## v0.16.0 — Item-use resolution
+
+- `resolveBattleItemUse` validates ownership and quantity, validates the complete declared effect batch, applies only the existing allowlisted declarative effects, consumes the requested quantity, and records the resolution.
+- The operation returns a new state. If validation fails, the original state remains unchanged and no item is consumed.
+- An item definition may provide an explicit effects array; an empty array is allowed.
+- This version does not invent item-specific values, effect formulas, item categories, cooldowns, or failure-consumption behavior. Evaluation remains read-only; resolution is a separate explicit call.
 
 ## v0.15.0 — Basic battle item inventory and use
 

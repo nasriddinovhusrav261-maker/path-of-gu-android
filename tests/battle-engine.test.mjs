@@ -4,6 +4,7 @@ import {
   BATTLE_ENGINE_VERSION,
   evaluateItemUse,
   consumeBattleItem,
+  resolveBattleItemUse,
   evaluateTurnAction,
   createBattleState,
   validateBattleAction,
@@ -60,7 +61,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.15.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.16.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -901,4 +902,58 @@ test('item consumption requires the active participant turn', () => {
     { ...participants[0], items: [{ id: 'herb', quantity: 1 }] }, participants[1]
   ] });
   assert.throws(() => consumeBattleItem(state, 'player', 'herb'), /active participant/);
+});
+
+
+test('successful item resolution applies declared effects and consumes the stack atomically', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'item-resolve-success', participants: [
+    { ...participants[0], items: [{ id: 'healing-herb', quantity: 2 }], body: { condition: 'worn' } },
+    participants[1]
+  ] }), 'player', 1);
+  const next = resolveBattleItemUse(
+    state,
+    { actorId: 'player', itemId: 'healing-herb', quantity: 1 },
+    { id: 'healing-herb', effects: [
+      { type: 'set_participant_field', participantId: 'player', section: 'body', field: 'condition', value: 'steady' }
+    ] },
+    20
+  );
+  assert.equal(next.participants[0].body.condition, 'steady');
+  assert.deepEqual(next.participants[0].items, [{ id: 'healing-herb', quantity: 1 }]);
+  assert.equal(next.events.at(-1).type, 'battle_item_use_resolved');
+  assert.equal(next.events.at(-1).effects.length, 1);
+  assert.equal(state.participants[0].body.condition, 'worn');
+  assert.equal(state.participants[0].items[0].quantity, 2);
+});
+
+test('item resolution rejects invalid effects without consuming the item or mutating state', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'item-resolve-invalid', participants: [
+    { ...participants[0], items: [{ id: 'herb', quantity: 1 }] }, participants[1]
+  ] }), 'player', 1);
+  assert.throws(() => resolveBattleItemUse(state,
+    { actorId: 'player', itemId: 'herb' },
+    { effects: [{ type: 'execute_code', source: 'not-allowed' }] }), /Invalid item effects/);
+  assert.equal(state.participants[0].items[0].quantity, 1);
+  assert.equal(state.events.length, 0);
+});
+
+test('item resolution validates definition identity, effect shape, and ownership', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'item-resolve-invalid-definition', participants: [
+    { ...participants[0], items: [{ id: 'herb', quantity: 1 }] }, participants[1]
+  ] }), 'player', 1);
+  assert.throws(() => resolveBattleItemUse(state, { actorId: 'player', itemId: 'herb' },
+    { id: 'other', effects: [] }), /does not match/);
+  assert.throws(() => resolveBattleItemUse(state, { actorId: 'player', itemId: 'herb' },
+    { effects: {} }), /effects must be an array/);
+  assert.throws(() => resolveBattleItemUse(state, { actorId: 'player', itemId: 'missing' },
+    { effects: [] }), /not ready/);
+});
+
+test('item resolution can apply an explicitly empty effect list and still consume', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'item-resolve-empty', participants: [
+    { ...participants[0], items: [{ id: 'token', quantity: 1 }] }, participants[1]
+  ] }), 'player', 1);
+  const next = resolveBattleItemUse(state, { actorId: 'player', itemId: 'token' }, { effects: [] }, 30);
+  assert.deepEqual(next.participants[0].items, []);
+  assert.equal(next.events.at(-1).type, 'battle_item_use_resolved');
 });

@@ -1,7 +1,7 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.15.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.16.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
  * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, unified turn-action evaluation, and basic item inventory and use.
  *
@@ -9,7 +9,7 @@
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.15.0';
+export const BATTLE_ENGINE_VERSION = '0.16.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -1277,6 +1277,64 @@ export function consumeBattleItem(state, actorId, itemId, quantity = 1, timestam
   next.phase = 'item_consumed';
   next.updatedAt = timestamp;
   return next;
+}
+
+
+/**
+ * Resolve a confirmed item use atomically: validate its declared effects,
+ * apply those effects, consume the requested quantity, and record the result.
+ * This function defines no item-specific effects or failure-consumption rule.
+ */
+export function resolveBattleItemUse(
+  state,
+  action,
+  definition = {},
+  timestamp = Date.now()
+) {
+  const evaluation = evaluateItemUse(state, action);
+  if (evaluation.status !== 'ready') {
+    const error = new Error(`Item use is not ready: ${evaluation.reason}`);
+    error.code = evaluation.reason;
+    throw error;
+  }
+  if (!isRecord(definition)) throw new TypeError('item definition must be an object');
+  if (definition.id != null && definition.id !== action.itemId) {
+    throw new TypeError('item definition does not match item id');
+  }
+  if (!Array.isArray(definition.effects ?? [])) {
+    throw new TypeError('item effects must be an array');
+  }
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+
+  const effects = definition.effects ?? [];
+  const validation = validateBattleEffects(state, effects);
+  if (!validation.valid) {
+    const error = new Error(`Invalid item effects: ${validation.reason}`);
+    error.code = validation.reason;
+    error.index = validation.index;
+    throw error;
+  }
+
+  const effected = applyBattleEffects(state, effects);
+  const consumed = consumeBattleItem(
+    effected,
+    action.actorId,
+    action.itemId,
+    action.quantity ?? 1,
+    timestamp
+  );
+  consumed.events.push({
+    id: consumed.events.length + 1,
+    type: 'battle_item_use_resolved',
+    actorId: action.actorId,
+    itemId: action.itemId,
+    quantity: action.quantity ?? 1,
+    effects: effects.map(effect => ({ ...effect })),
+    timestamp
+  });
+  consumed.phase = 'item_use_resolved';
+  consumed.updatedAt = timestamp;
+  return consumed;
 }
 
 export function evaluateTurnAction(state, action, definitions = {}) {
