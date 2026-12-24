@@ -1,7 +1,7 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.21.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.22.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
  * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, unified turn-action evaluation, and basic item inventory and use.
  *
@@ -9,7 +9,7 @@
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.21.0';
+export const BATTLE_ENGINE_VERSION = '0.22.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
