@@ -4,7 +4,7 @@ This registry distinguishes historical prototypes, design records, and code pres
 
 ## Unified engine
 
-Versions v0.1.0 through v0.7.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
+Versions v0.1.0 through v0.8.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -15,6 +15,7 @@ Versions v0.1.0 through v0.7.0 are successive stages of one evolving engine on `
 | v0.5.0 | Allowlisted declarative effects; full-batch validation; atomic application on successful resolution | Implemented; CI passed |
 | v0.6.0 | Gu inventory IDs and read-only activation eligibility checks using ownership and available declared resources | Implemented; CI passed |
 | v0.7.0 | Explicit Gu availability states; activation rejects temporarily unavailable Gu; explicit reactivation | Implemented; CI passed |
+| v0.8.0 | Coordinate-based target distance and optional action-range enforcement using caller-supplied dimensions and maximum distance | Implemented; CI pending |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -29,6 +30,14 @@ Versions v0.1.0 through v0.7.0 are successive stages of one evolving engine on `
 - Activation evaluation rejects a temporarily unavailable Gu.
 - Availability changes are explicit immutable state updates recorded in the battle event log.
 - Reactivation is an explicit transition back to `available`. No timer, cooldown length, or automatic recovery rule is assumed.
+
+## v0.8.0 — Spatial target range
+
+- Participants may carry optional numeric coordinates `x`, `y`, and `elevation`.
+- `evaluateTargetRange` computes Euclidean distance across explicitly selected dimensions; default dimensions are `x` and `y`.
+- Action definitions may include an optional `range` object with a caller-supplied `maxDistance` and optional `dimensions`. When supplied, the target must be within that range.
+- Coordinates and range are abstract units. This version does not decide metres, tiles, map scale, movement cost, terrain, line of sight, cover, collision, or elevation penalties.
+- Missing coordinates and malformed range definitions are rejected instead of silently guessed.
 
 ## Current effect-model boundaries
 
