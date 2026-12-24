@@ -173,6 +173,129 @@ export function recordBattleAction(state, action, timestamp = Date.now()) {
 }
 
 
+
+const ACTION_REQUIREMENTS = new Set([
+  'actor_active',
+  'target_exists',
+  'target_active',
+  'target_is_opponent'
+]);
+
+/**
+ * Check whether an action is eligible to proceed.
+ * "ready" means checks passed; it does not mean combat effects were applied.
+ */
+export function evaluateBattleAction(state, action, definition = {}) {
+  const base = validateBattleAction(state, action);
+  if (!base.valid) return { status: 'invalid', reason: base.reason, checks: [] };
+  if (!isRecord(definition)) {
+    return { status: 'invalid', reason: 'definition_must_be_object', checks: [] };
+  }
+  if (definition.type != null &&
+      (typeof definition.type !== 'string' || definition.type !== action.type)) {
+    return { status: 'invalid', reason: 'action_type_mismatch', checks: [] };
+  }
+
+  const targetPolicy = definition.targetPolicy ?? 'optional';
+  if (!['none', 'optional', 'required'].includes(targetPolicy)) {
+    return { status: 'invalid', reason: 'invalid_target_policy', checks: [] };
+  }
+  const targetId = action.targetId ?? null;
+  if (targetPolicy === 'required' && !targetId) {
+    return { status: 'invalid', reason: 'target_required', checks: [] };
+  }
+  if (targetPolicy === 'none' && targetId) {
+    return { status: 'invalid', reason: 'target_not_allowed', checks: [] };
+  }
+
+  const actor = state.participants.find(item => item.id === action.actorId);
+  const target = targetId
+    ? state.participants.find(item => item.id === targetId)
+    : null;
+  if (targetId && !target) {
+    return { status: 'invalid', reason: 'target_not_in_battle', checks: [] };
+  }
+
+  const requirements = definition.requirements ?? [];
+  if (!Array.isArray(requirements) ||
+      requirements.some(requirement => typeof requirement !== 'string')) {
+    return { status: 'invalid', reason: 'requirements_must_be_string_array', checks: [] };
+  }
+
+  const checks = [];
+  for (const requirement of requirements) {
+    if (!ACTION_REQUIREMENTS.has(requirement)) {
+      return { status: 'invalid', reason: 'unknown_requirement', checks };
+    }
+    let passed = false;
+    if (requirement === 'actor_active') passed = actor.operationalStatus === 'active';
+    if (requirement === 'target_exists') passed = Boolean(target);
+    if (requirement === 'target_active') passed = Boolean(target && target.operationalStatus === 'active');
+    if (requirement === 'target_is_opponent') passed = Boolean(target && target.team !== actor.team);
+    checks.push({ requirement, passed });
+  }
+
+  const failed = checks.find(check => !check.passed);
+  if (failed) {
+    return {
+      status: 'failed',
+      reason: `requirement_failed:${failed.requirement}`,
+      checks
+    };
+  }
+  return { status: 'ready', reason: null, checks };
+}
+
+/**
+ * Record an explicit action outcome after eligibility checks.
+ * Effects are retained as unresolved data only; this function never applies them.
+ */
+export function resolveBattleAction(
+  state,
+  action,
+  outcome,
+  definition = {},
+  timestamp = Date.now()
+) {
+  const evaluation = evaluateBattleAction(state, action, definition);
+  if (evaluation.status !== 'ready') {
+    const error = new Error(`Battle action is not ready: ${evaluation.reason}`);
+    error.code = evaluation.reason;
+    throw error;
+  }
+  if (!isRecord(outcome) || !['success', 'failure'].includes(outcome.status)) {
+    throw new TypeError('outcome.status must be success or failure');
+  }
+  if (outcome.status === 'failure' && outcome.effects != null) {
+    throw new TypeError('failed actions cannot declare applied effects');
+  }
+  if (!Number.isFinite(timestamp)) {
+    throw new TypeError('timestamp must be a finite number');
+  }
+  if (outcome.effects != null && !Array.isArray(outcome.effects)) {
+    throw new TypeError('outcome.effects must be an array');
+  }
+
+  const next = cloneState(state);
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'action_resolved',
+    actorId: action.actorId,
+    actionType: action.type,
+    targetId: action.targetId ?? null,
+    status: outcome.status,
+    reason: outcome.reason ?? null,
+    checks: evaluation.checks,
+    effects: outcome.status === 'success' ? (outcome.effects ?? []).map(effect =>
+      isRecord(effect) ? { ...effect } : effect
+    ) : [],
+    timestamp
+  });
+  next.phase = 'action_resolved';
+  next.updatedAt = timestamp;
+  return next;
+}
+
 /**
  * Begin an explicitly selected participant's turn.
  * Selection is supplied by the caller; this version does not calculate initiative.
