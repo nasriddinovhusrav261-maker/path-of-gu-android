@@ -4,6 +4,9 @@ import {
   BATTLE_ENGINE_VERSION,
   evaluateItemUse,
   consumeBattleItem,
+  evaluateStatusChange,
+  applyParticipantStatus,
+  removeParticipantStatus,
   resolveBattleItemUse,
   evaluateTurnAction,
   createBattleState,
@@ -61,7 +64,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.16.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.17.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -924,6 +927,46 @@ test('successful item resolution applies declared effects and consumes the stack
   assert.equal(next.events.at(-1).effects.length, 1);
   assert.equal(state.participants[0].body.condition, 'worn');
   assert.equal(state.participants[0].items[0].quantity, 2);
+});
+
+
+test('status instances are stored as opaque unique ids without invented duration or effects', () => {
+  const state = createBattleState({ id: 'status-state', participants: [
+    { ...participants[0], statuses: ['poison-instance-a'] }, participants[1]
+  ] });
+  assert.deepEqual(state.participants[0].statuses, ['poison-instance-a']);
+  assert.deepEqual(state.participants[1].statuses, []);
+  assert.throws(() => createBattleState({ id: 'bad-status-list', participants: [
+    { ...participants[0], statuses: ['x', 'x'] }, participants[1]
+  ] }), /duplicate status instance ids/);
+  assert.throws(() => createBattleState({ id: 'bad-status-entry', participants: [
+    { ...participants[0], statuses: [''] }, participants[1]
+  ] }), /non-empty status instance ids/);
+});
+
+test('status application and removal are explicit immutable operations', () => {
+  const state = createBattleState({ id: 'status-change', participants });
+  const applied = applyParticipantStatus(state, 'player', 'burn-instance-1', 10);
+  assert.deepEqual(applied.participants[0].statuses, ['burn-instance-1']);
+  assert.equal(applied.events.at(-1).type, 'participant_status_applied');
+  assert.deepEqual(state.participants[0].statuses, []);
+  const removed = removeParticipantStatus(applied, 'player', 'burn-instance-1', 20);
+  assert.deepEqual(removed.participants[0].statuses, []);
+  assert.equal(removed.events.at(-1).type, 'participant_status_removed');
+  assert.deepEqual(applied.participants[0].statuses, ['burn-instance-1']);
+});
+
+test('status change evaluation rejects invalid targets and duplicate or missing instances', () => {
+  const state = createBattleState({ id: 'status-evaluation', participants });
+  assert.equal(evaluateStatusChange(state, 'player', 's1', 'apply').status, 'ready');
+  assert.equal(evaluateStatusChange(applyParticipantStatus(state, 'player', 's1'), 'player', 's1', 'apply').reason,
+    'status_instance_already_present');
+  assert.equal(evaluateStatusChange(state, 'player', 'missing', 'remove').reason,
+    'status_instance_not_present');
+  assert.equal(evaluateStatusChange(state, 'missing', 's1', 'apply').reason, 'participant_not_found');
+  assert.equal(evaluateStatusChange(state, 'player', '', 'apply').reason, 'status_instance_id_required');
+  assert.equal(evaluateStatusChange(state, 'player', 's1', 'expire').reason, 'unsupported_status_operation');
+  assert.throws(() => applyParticipantStatus(state, 'player', 's1', Number.NaN), /timestamp must be finite/);
 });
 
 test('item resolution rejects invalid effects without consuming the item or mutating state', () => {

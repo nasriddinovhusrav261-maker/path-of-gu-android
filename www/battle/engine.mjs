@@ -1,7 +1,7 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.16.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.17.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
  * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, unified turn-action evaluation, and basic item inventory and use.
  *
@@ -9,7 +9,7 @@
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.16.0';
+export const BATTLE_ENGINE_VERSION = '0.17.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -34,7 +34,8 @@ const cloneState = state => ({
     resources: participant.resources ? { ...participant.resources } : undefined,
     gu: participant.gu ? [...participant.gu] : undefined,
     items: participant.items ? participant.items.map(item => ({ ...item })) : [],
-    guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {}
+    guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {},
+    statuses: participant.statuses ? [...participant.statuses] : []
   })),
   environment: { ...state.environment },
   events: state.events.map(event => ({ ...event })),
@@ -78,6 +79,14 @@ function validateParticipant(participant, index) {
   });
   if (new Set(itemIds).size !== itemIds.length) {
     throw new TypeError(`participants[${index}].items must not contain duplicate item ids`);
+  }
+  if (participant.statuses != null &&
+      (!Array.isArray(participant.statuses) ||
+       participant.statuses.some(id => typeof id !== 'string' || !id.trim()))) {
+    throw new TypeError(`participants[${index}].statuses must be an array of non-empty status instance ids`);
+  }
+  if (participant.statuses && new Set(participant.statuses).size !== participant.statuses.length) {
+    throw new TypeError(`participants[${index}].statuses must not contain duplicate status instance ids`);
   }
   if (participant.guAvailability != null && !isRecord(participant.guAvailability)) {
     throw new TypeError(`participants[${index}].guAvailability must be an object`);
@@ -151,7 +160,8 @@ export function createBattleState({
       resources: participant.resources ? { ...participant.resources } : undefined,
       gu: participant.gu ? [...participant.gu] : undefined,
       items: participant.items ? participant.items.map(item => ({ ...item })) : [],
-      guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {}
+      guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {},
+      statuses: participant.statuses ? [...participant.statuses] : []
     })),
     environment: cloneRecord(environment, 'environment'),
     events: [],
@@ -1335,6 +1345,69 @@ export function resolveBattleItemUse(
   consumed.phase = 'item_use_resolved';
   consumed.updatedAt = timestamp;
   return consumed;
+}
+
+/**
+ * Read-only check for adding or removing an opaque status instance.
+ * Status IDs carry identity only; this layer assigns no duration or gameplay effect.
+ */
+export function evaluateStatusChange(state, participantId, statusInstanceId, operation) {
+  if (!isRecord(state) || state.status !== 'active') {
+    return { status: 'invalid', reason: 'battle_not_active' };
+  }
+  if (typeof participantId !== 'string' || !participantId.trim()) {
+    return { status: 'invalid', reason: 'participant_id_required' };
+  }
+  if (typeof statusInstanceId !== 'string' || !statusInstanceId.trim()) {
+    return { status: 'invalid', reason: 'status_instance_id_required' };
+  }
+  if (!['apply', 'remove'].includes(operation)) {
+    return { status: 'invalid', reason: 'unsupported_status_operation' };
+  }
+  const participant = state.participants.find(item => item.id === participantId);
+  if (!participant) return { status: 'invalid', reason: 'participant_not_found' };
+  const statuses = participant.statuses ?? [];
+  const present = statuses.includes(statusInstanceId);
+  if (operation === 'apply' && present) {
+    return { status: 'failed', reason: 'status_instance_already_present' };
+  }
+  if (operation === 'remove' && !present) {
+    return { status: 'failed', reason: 'status_instance_not_present' };
+  }
+  return { status: 'ready', participantId, statusInstanceId, operation };
+}
+
+function changeParticipantStatus(state, participantId, statusInstanceId, operation, timestamp) {
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+  const evaluation = evaluateStatusChange(state, participantId, statusInstanceId, operation);
+  if (evaluation.status !== 'ready') {
+    const error = new Error(`Status change is not ready: ${evaluation.reason}`);
+    error.code = evaluation.reason;
+    throw error;
+  }
+  const next = cloneState(state);
+  const participant = next.participants.find(item => item.id === participantId);
+  participant.statuses ??= [];
+  if (operation === 'apply') participant.statuses.push(statusInstanceId);
+  else participant.statuses = participant.statuses.filter(id => id !== statusInstanceId);
+  next.events.push({
+    id: next.events.length + 1,
+    type: operation === 'apply' ? 'participant_status_applied' : 'participant_status_removed',
+    participantId,
+    statusInstanceId,
+    timestamp
+  });
+  next.phase = operation === 'apply' ? 'status_applied' : 'status_removed';
+  next.updatedAt = timestamp;
+  return next;
+}
+
+export function applyParticipantStatus(state, participantId, statusInstanceId, timestamp = Date.now()) {
+  return changeParticipantStatus(state, participantId, statusInstanceId, 'apply', timestamp);
+}
+
+export function removeParticipantStatus(state, participantId, statusInstanceId, timestamp = Date.now()) {
+  return changeParticipantStatus(state, participantId, statusInstanceId, 'remove', timestamp);
 }
 
 export function evaluateTurnAction(state, action, definitions = {}) {
