@@ -1477,7 +1477,7 @@ export function getParticipantStatusHistory(state, filters = {}) {
     .filter(event =>
       ['participant_status_applied', 'participant_status_removed'].includes(event.type) &&
       (filters.participantId == null || event.participantId === filters.participantId) &&
-      (filters.statusInstanceId == null || event.statusInstanceId === filters.statusInstanceId),
+      (filters.statusInstanceId == null || event.statusInstanceId === filters.statusInstanceId) &&
       (filters.category == null || event.category === filters.category)
     )
     .map(event => ({ ...event, source: event.source ? { ...event.source } : null }));
