@@ -1462,6 +1462,50 @@ export function resolveBattleItemUse(
   consumed.updatedAt = timestamp;
   return consumed;
 }
+/** Return copied records for a participant's currently active status instances. */
+export function getParticipantStatuses(state, participantId) {
+  if (!isRecord(state) || !Array.isArray(state.participants)) {
+    throw new TypeError('state must contain a participants array');
+  }
+  if (typeof participantId !== 'string' || !participantId.trim()) {
+    throw new TypeError('participantId is required');
+  }
+  const participant = state.participants.find(item => item.id === participantId);
+  if (!participant) throw new RangeError('participant not found');
+  const sources = new Map((participant.statusSources ?? []).map(source => [
+    source.statusInstanceId, source
+  ]));
+  return (participant.statuses ?? []).map(statusInstanceId => {
+    const source = sources.get(statusInstanceId);
+    return {
+      statusInstanceId,
+      category: participant.statusCategories?.[statusInstanceId] ?? null,
+      source: source ? { type: source.type, id: source.id } : null
+    };
+  });
+}
+
+/** Summarize active statuses by descriptive category without changing battle state. */
+export function summarizeParticipantStatuses(state, participantId) {
+  const statuses = getParticipantStatuses(state, participantId);
+  const byCategory = {};
+  const groups = {};
+  for (const status of statuses) {
+    const category = status.category ?? 'uncategorized';
+    byCategory[category] = (byCategory[category] ?? 0) + 1;
+    (groups[category] ??= []).push({
+      ...status,
+      source: status.source ? { ...status.source } : null
+    });
+  }
+  return {
+    participantId,
+    total: statuses.length,
+    byCategory,
+    groups
+  };
+}
+
 /** Return a read-only copy of recorded status lifecycle events, optionally filtered. */
 export function getParticipantStatusHistory(state, filters = {}) {
   if (!isRecord(state) || !Array.isArray(state.events)) {
