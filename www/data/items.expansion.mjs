@@ -15095,5 +15095,5 @@ export const EXPANSION_ITEMS = Object.freeze([
   ...item,
   locations: Object.freeze(item.locations),
   uses: Object.freeze(item.uses),
-  dossier: Object.freeze(item.dossier)
+  dossier: Object.freeze({ ...item.dossier, acquisition: Array.isArray(item.dossier.acquisition) ? item.dossier.acquisition.join("; ") : item.dossier.acquisition })
 })));
