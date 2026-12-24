@@ -65,7 +65,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.20.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.21.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -970,6 +970,55 @@ test('status change evaluation rejects invalid targets and duplicate or missing 
   assert.throws(() => applyParticipantStatus(state, 'player', 's1', Number.NaN), /timestamp must be finite/);
 });
 
+
+
+test('status categories are optional metadata and can be queried through history', () => {
+  const state = createBattleState({ id: 'status-categories', participants });
+  const applied = applyParticipantStatus(state, 'player', 'injury-1', 10, null, 'injury');
+  assert.deepEqual(applied.participants[0].statusCategories, { 'injury-1': 'injury' });
+  const categorized = applyBattleEffects(applied, [{
+    type: 'apply_participant_status', participantId: 'enemy',
+    statusInstanceId: 'guard-1', category: 'protection',
+    source: { type: 'gu', id: 'iron-shell' }
+  }], 20);
+  const history = getParticipantStatusHistory(categorized, { category: 'protection' });
+  assert.equal(history.length, 1);
+  assert.equal(history[0].statusInstanceId, 'guard-1');
+  assert.equal(history[0].category, 'protection');
+  assert.equal(getParticipantStatusHistory(categorized, { category: 'injury' }).length, 1);
+  assert.deepEqual(state.participants[0].statusCategories, {});
+});
+
+test('status category is removed with its status and malformed categories are rejected', () => {
+  const state = createBattleState({ id: 'status-category-removal', participants });
+  const applied = applyBattleEffects(state, [{
+    type: 'apply_participant_status', participantId: 'player',
+    statusInstanceId: 'slow-1', category: 'movement_restriction'
+  }], 30);
+  const removed = applyBattleEffects(applied, [{
+    type: 'remove_participant_status', participantId: 'player',
+    statusInstanceId: 'slow-1'
+  }], 40);
+  assert.deepEqual(removed.participants[0].statusCategories, {});
+  assert.equal(getParticipantStatusHistory(removed, { category: 'movement_restriction' }).length, 1);
+  assert.throws(() => applyParticipantStatus(state, 'player', 'bad-1', 50, null, 'unknown'), /unsupported status category/);
+  assert.deepEqual(validateBattleEffects(state, [{
+    type: 'apply_participant_status', participantId: 'player',
+    statusInstanceId: 'bad-2', category: 'unknown'
+  }]), { valid: false, reason: 'invalid_status_category', index: 0 });
+  assert.throws(() => createBattleState({ id: 'bad-category-map', participants: [
+    { ...participants[0], statuses: ['s1'], statusCategories: { s1: 'unknown' } }, participants[1]
+  ] }), /statusCategories must map/);
+});
+
+test('legacy status instances without category metadata remain valid and category filters are checked', () => {
+  const state = createBattleState({ id: 'legacy-status-category', participants: [
+    { ...participants[0], statuses: ['legacy-1'] }, participants[1]
+  ] });
+  assert.deepEqual(state.participants[0].statusCategories, {});
+  assert.deepEqual(getParticipantStatusHistory(state, { category: 'other' }), []);
+  assert.throws(() => getParticipantStatusHistory(state, { category: 'not-a-category' }), /supported status category/);
+});
 
 test('status history records direct and effect-driven lifecycle changes with timestamps and sources', () => {
   const state = createBattleState({ id: 'status-history', participants });
