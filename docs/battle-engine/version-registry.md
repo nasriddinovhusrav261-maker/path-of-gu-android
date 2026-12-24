@@ -4,7 +4,7 @@ This registry distinguishes historical prototypes, design records, and code pres
 
 ## Unified engine
 
-Versions v0.1.0 through v0.21.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
+Versions v0.1.0 through v0.22.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -80,6 +80,14 @@ Versions v0.1.0 through v0.21.0 are successive stages of one evolving engine on 
 - Higher values sort first. Equal values retain the original participant order, giving deterministic tie handling without hidden bonuses or randomness.
 - Incapacitated and withdrawn participants are excluded; unknown IDs, missing values, and non-finite values are rejected.
 - Evaluation is read-only. It does not generate initiative values, start or advance turns, calculate speed, or define simultaneous actions. The caller selects the next participant through the existing explicit turn API.
+
+## v0.22.0 — Active status summaries
+
+- Added `getParticipantStatuses(state, participantId)` to return copied records for currently active status instances, including optional category and source metadata.
+- Added `summarizeParticipantStatuses(state, participantId)` to group active instances by category and count each group.
+- Legacy statuses without category metadata are grouped under `uncategorized`.
+- Both helpers are read-only and reject invalid participant references.
+- No status duration, gameplay modifiers, stacking behavior, automatic expiration, or persistence is introduced.
 
 ## v0.21.0 — Status categories
 
