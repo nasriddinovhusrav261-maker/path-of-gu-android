@@ -5,7 +5,7 @@
  * It does not calculate damage, costs, initiative, AI decisions, or database writes.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.1.0';
+export const BATTLE_ENGINE_VERSION = '0.2.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -41,6 +41,10 @@ function validateParticipant(participant, index) {
     if (typeof participant[field] !== 'string' || !participant[field].trim()) {
       throw new TypeError(`participants[${index}].${field} is required`);
     }
+  }
+  if (participant.operationalStatus != null &&
+      !['active', 'incapacitated', 'withdrawn'].includes(participant.operationalStatus)) {
+    throw new TypeError(`participants[${index}].operationalStatus is invalid`);
   }
   for (const field of ['position', 'body', 'soul', 'aperture', 'knowledge']) {
     if (participant[field] != null && !isRecord(participant[field])) {
@@ -95,6 +99,7 @@ export function createBattleState({
     activeParticipantId: null,
     participants: participants.map(participant => ({
       ...participant,
+      operationalStatus: participant.operationalStatus ?? 'active',
       position: participant.position ? { ...participant.position } : undefined,
       body: participant.body ? { ...participant.body } : undefined,
       soul: participant.soul ? { ...participant.soul } : undefined,
@@ -123,8 +128,12 @@ export function validateBattleAction(state, action) {
   if (typeof action.actorId !== 'string' || !action.actorId.trim()) {
     return { valid: false, reason: 'actor_id_required' };
   }
-  if (!state.participants.some(participant => participant.id === action.actorId)) {
+  const actor = state.participants.find(participant => participant.id === action.actorId);
+  if (!actor) {
     return { valid: false, reason: 'actor_not_in_battle' };
+  }
+  if (actor.operationalStatus !== 'active') {
+    return { valid: false, reason: 'actor_not_active' };
   }
   if (state.activeParticipantId &&
       state.activeParticipantId !== action.actorId) {
@@ -159,6 +168,102 @@ export function recordBattleAction(state, action, timestamp = Date.now()) {
   };
   next.events.push(event);
   next.phase = 'action_recorded';
+  next.updatedAt = timestamp;
+  return next;
+}
+
+
+/**
+ * Begin an explicitly selected participant's turn.
+ * Selection is supplied by the caller; this version does not calculate initiative.
+ */
+export function beginParticipantTurn(state, participantId, timestamp = Date.now()) {
+  if (!isRecord(state) || state.status !== 'active') {
+    throw new Error('Only an active battle can begin a participant turn');
+  }
+  if (state.activeParticipantId !== null) {
+    throw new Error('The previous participant turn must end first');
+  }
+  const participant = state.participants.find(item => item.id === participantId);
+  if (!participant) throw new Error('Participant is not in this battle');
+  if (participant.operationalStatus !== 'active') {
+    throw new Error('Participant is not able to take a turn');
+  }
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+
+  const next = cloneState(state);
+  next.activeParticipantId = participantId;
+  next.phase = 'awaiting_action';
+  next.turn += 1;
+  next.updatedAt = timestamp;
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'participant_turn_started',
+    participantId,
+    turn: next.turn,
+    timestamp
+  });
+  return next;
+}
+
+/** End the current participant turn without choosing the next participant. */
+export function endParticipantTurn(state, participantId, timestamp = Date.now()) {
+  if (!isRecord(state) || state.status !== 'active') {
+    throw new Error('Only an active battle can end a participant turn');
+  }
+  if (!state.activeParticipantId || state.activeParticipantId !== participantId) {
+    throw new Error('Participant does not own the active turn');
+  }
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+
+  const next = cloneState(state);
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'participant_turn_ended',
+    participantId,
+    turn: next.turn,
+    timestamp
+  });
+  next.activeParticipantId = null;
+  next.phase = 'awaiting_action';
+  next.updatedAt = timestamp;
+  return next;
+}
+
+/**
+ * Change operational availability. This is not a health/death system:
+ * no cause, damage, recovery, or permanent fate is inferred.
+ */
+export function setParticipantOperationalStatus(
+  state,
+  participantId,
+  operationalStatus,
+  timestamp = Date.now()
+) {
+  if (!isRecord(state) || state.status !== 'active') {
+    throw new Error('Only an active battle can change participant status');
+  }
+  if (!['active', 'incapacitated', 'withdrawn'].includes(operationalStatus)) {
+    throw new TypeError('Unsupported participant operational status');
+  }
+  const index = state.participants.findIndex(item => item.id === participantId);
+  if (index < 0) throw new Error('Participant is not in this battle');
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+
+  const next = cloneState(state);
+  const previousStatus = next.participants[index].operationalStatus;
+  next.participants[index].operationalStatus = operationalStatus;
+  if (next.activeParticipantId === participantId && operationalStatus !== 'active') {
+    next.activeParticipantId = null;
+  }
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'participant_status_changed',
+    participantId,
+    previousStatus,
+    operationalStatus,
+    timestamp
+  });
   next.updatedAt = timestamp;
   return next;
 }
