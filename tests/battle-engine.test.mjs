@@ -59,6 +59,36 @@ const participants = [
   }
 ];
 
+test('immutable battle transitions isolate nested event payloads and outcomes', () => {
+  const actionPayload = { report: { details: { value: 'original' } } };
+  const state = createBattleState({
+    id: 'deep-copy-test',
+    participants,
+    environment: { weather: { wind: { direction: 'east' } } },
+    createdAt: 1
+  });
+
+  const recorded = recordBattleAction(state, {
+    type: 'observe',
+    actorId: 'player',
+    payload: actionPayload
+  }, 2);
+
+  recorded.events[0].payload.report.details.value = 'changed in next state';
+  assert.equal(actionPayload.report.details.value, 'original');
+  assert.equal(state.events.length, 0);
+
+  actionPayload.report.details.value = 'changed in input';
+  assert.equal(recorded.events[0].payload.report.details.value, 'changed in next state');
+
+  const finished = finishBattle(state, {
+    type: 'victory',
+    details: { witness: { name: 'observer' } }
+  }, 3);
+  finished.outcome.details.witness.name = 'changed';
+  assert.equal(state.outcome, null);
+});
+
 test('creates a neutral battle state without inventing combat statistics', () => {
   const state = createBattleState({
     id: 'test-battle',
@@ -67,7 +97,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.22.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.23.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
