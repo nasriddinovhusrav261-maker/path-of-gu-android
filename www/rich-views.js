@@ -16,6 +16,8 @@
   };
 
   let toastTimer = null;
+  // In-memory training encounter only; never written to the game database.
+  let trainingBattleState = null;
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -670,25 +672,43 @@
         ${heading("Текущий статус боевых правил")}
         <div class="card-grid wide">
           ${infoCard("Тактические правила", "Финальные правила урона, стоимости действий, боевых дистанций и поведения противников ещё не утверждены. Поэтому игра не будет подставлять выдуманные значения.", [["Правила не утверждены", "warn"]])}
-          ${infoCard("Безопасность сохранения", "Тестирование боевого ядра проходит отдельно от SQLite и текущего сохранения персонажа.", [["Сохранение не изменяется", "gold"]])}
+          ${infoCard("Безопасность сохранения", "Тренировочное столкновение существует только в памяти интерфейса. Оно не записывает изменения в SQLite и сохранение персонажа.", [["Сохранение не изменяется", "gold"]])}
         </div>
       `;
     }
 
+    const battle = trainingBattleState;
+    const player = battle?.participants.find(item => item.id === "training-player");
+    const opponent = battle?.participants.find(item => item.id === "training-opponent");
+    const active = battle?.activeParticipantId === "training-player";
+    const log = (battle?.events ?? []).filter(event => event.type === "action_recorded");
+    const logHtml = log.length
+      ? log.map((event, index) => `<div class="list-row"><span>${index + 1}. ${escapeHtml(event.payload.label || event.actionType)}</span><span class="muted">Ход ${event.turn ?? "—"}</span></div>`).join("")
+      : '<p class="muted">Пока нет записанных действий.</p>';
+
     return `
-      ${heading("Боевой движок подключён")}
+      ${heading("Тренировочное столкновение")}
       <div class="card-grid">
-        ${metricCard("Здоровье", p?.health == null ? "—" : `${p.health}`, "Значение из сохранения", null)}
-        ${metricCard("Эссенция", p?.essence == null ? "—" : `${p.essence} / ${p.max_essence ?? "—"}`, "Значения из сохранения", null, "gold", true)}
-        ${metricCard("Версия ядра", version, "Модуль включён в веб-сборку", null, "gold", true)}
+        ${metricCard("Версия ядра", version, "Подключённый модуль", null, "gold", true)}
+        ${metricCard("Состояние", battle ? (active ? "Ход игрока" : "Ход завершён") : "Не начат", "Только тестовый режим")}
+        ${metricCard("Записанные действия", String(log.length), "Без урона и затрат")}
       </div>
-      ${heading("Что уже поддерживает ядро")}
       <div class="card-grid wide">
-        ${infoCard("Ход и действия", "Проверка действий, явное начало и завершение хода, очередь участников.", [["Реализовано в ядре", "gold"]])}
-        ${infoCard("Перемещение", "Проверка дистанции, маршрутов, препятствий и прямой видимости по заданным данным.", [["Реализовано в ядре", "gold"]])}
-        ${infoCard("Гу, предметы и состояния", "Проверка активации Гу, резервирование ресурсов, использование предметов и учёт состояний.", [["Реализовано в ядре", "gold"]])}
-        ${infoCard("Пока не подключено", "Игровой запуск столкновений, реальные противники, утверждённые формулы урона и запись боевых результатов в сохранение.", [["Следующий этап", "warn"]])}
+        ${infoCard("Игрок", escapeHtml(player?.name || p?.name || "Игрок"), [["Левая сторона", "gold"]])}
+        ${infoCard("Учебный противник", escapeHtml(opponent?.name || "Противник"), [["Правая сторона", ""]])}
       </div>
+      <div class="section-actions">
+        ${!battle ? '<button class="engine-btn" type="button" data-training-action="start">Начать тренировочный бой</button>' : ""}
+        ${battle && active ? `
+          <button class="engine-btn" type="button" data-training-action="observe">Осмотреть противника</button>
+          <button class="engine-btn secondary" type="button" data-training-action="prepare">Подготовиться</button>
+          <button class="engine-btn secondary" type="button" data-training-action="end">Завершить ход</button>
+        ` : ""}
+        ${battle && !active ? '<button class="engine-btn" type="button" data-training-action="next">Начать следующий тестовый ход</button><button class="engine-btn secondary" type="button" data-training-action="reset">Сбросить тренировку</button>' : ""}
+      </div>
+      ${heading("Журнал тренировочного боя")}
+      <div class="content-card">${logHtml}</div>
+      <p class="muted">Это проверка переключения ходов и записи событий. Противник пока не действует самостоятельно. Урон, здоровье, эссенция и исход боя не рассчитываются. Данные существуют только до перезагрузки приложения.</p>
     `;
   }
 
@@ -912,6 +932,44 @@
 
     if (target.closest("[data-clear-chronicle]")) {
       clearChronicle();
+      return;
+    }
+
+    const trainingBtn = target.closest("[data-training-action]");
+    if (trainingBtn) {
+      const action = trainingBtn.dataset.trainingAction;
+      const core = window.__PATH_OF_GU_BATTLE_ENGINE__;
+      try {
+        if (!core) throw new Error("Боевой движок не подключён");
+        if (action === "start") {
+          trainingBattleState = core.createBattleState({
+            id: `training-${Date.now()}`,
+            participants: [
+              { id: "training-player", name: window.__PATH_OF_GU_STATE__?.player?.name || "Игрок", team: "player" },
+              { id: "training-opponent", name: "Учебный противник", team: "opponent" }
+            ]
+          });
+          trainingBattleState = core.beginParticipantTurn(trainingBattleState, "training-player");
+        } else if (action === "observe" || action === "prepare") {
+          if (!trainingBattleState || trainingBattleState.activeParticipantId !== "training-player") return;
+          trainingBattleState = core.recordBattleAction(trainingBattleState, {
+            type: action === "observe" ? "observe" : "prepare",
+            actorId: "training-player",
+            payload: { label: action === "observe" ? "Осмотр противника" : "Подготовка" }
+          });
+        } else if (action === "end") {
+          if (!trainingBattleState || trainingBattleState.activeParticipantId !== "training-player") return;
+          trainingBattleState = core.endParticipantTurn(trainingBattleState, "training-player");
+        } else if (action === "next") {
+          if (!trainingBattleState || trainingBattleState.activeParticipantId !== null) return;
+          trainingBattleState = core.beginParticipantTurn(trainingBattleState, "training-player");
+        } else if (action === "reset") {
+          trainingBattleState = null;
+        }
+        renderRichView(document.body.dataset.currentScreen || "battle", window.__PATH_OF_GU_STATE__ || null);
+      } catch (error) {
+        showToast(`Не удалось выполнить действие: ${error.message}`);
+      }
       return;
     }
 
