@@ -681,16 +681,20 @@
     const player = battle?.participants.find(item => item.id === "training-player");
     const opponent = battle?.participants.find(item => item.id === "training-opponent");
     const active = battle?.activeParticipantId === "training-player";
+    const opponentActive = battle?.activeParticipantId === "training-opponent";
     const log = (battle?.events ?? []).filter(event => event.type === "action_recorded");
     const logHtml = log.length
-      ? log.map((event, index) => `<div class="list-row"><span>${index + 1}. ${escapeHtml(event.payload.label || event.actionType)}</span><span class="muted">Ход ${event.turn ?? "—"}</span></div>`).join("")
+      ? log.map((event, index) => {
+          const actorName = event.actorId === "training-player" ? "Игрок" : "Противник";
+          return `<div class="list-row"><span>${index + 1}. ${actorName}: ${escapeHtml(event.payload.label || event.actionType)}</span><span class="muted">Действие</span></div>`;
+        }).join("")
       : '<p class="muted">Пока нет записанных действий.</p>';
 
     return `
       ${heading("Тренировочное столкновение")}
       <div class="card-grid">
         ${metricCard("Версия ядра", version, "Подключённый модуль", null, "gold", true)}
-        ${metricCard("Состояние", battle ? (active ? "Ход игрока" : "Ход завершён") : "Не начат", "Только тестовый режим")}
+        ${metricCard("Состояние", !battle ? "Не начат" : active ? "Ход игрока" : opponentActive ? "Ход противника" : "Ход не активен", "Только тестовый режим")}
         ${metricCard("Записанные действия", String(log.length), "Без урона и затрат")}
       </div>
       <div class="card-grid wide">
@@ -704,7 +708,9 @@
           <button class="engine-btn secondary" type="button" data-training-action="prepare">Подготовиться</button>
           <button class="engine-btn secondary" type="button" data-training-action="end">Завершить ход</button>
         ` : ""}
-        ${battle && !active ? '<button class="engine-btn" type="button" data-training-action="next">Начать следующий тестовый ход</button><button class="engine-btn secondary" type="button" data-training-action="reset">Сбросить тренировку</button>' : ""}
+        ${battle && opponentActive ? '<button class="engine-btn" type="button" data-training-action="enemy-end">Завершить тестовый ход противника</button>' : ""}
+        ${battle && !active && !opponentActive ? '<button class="engine-btn" type="button" data-training-action="next">Продолжить ход игрока</button>' : ""}
+        ${battle ? '<button class="engine-btn secondary" type="button" data-training-action="reset">Сбросить тренировку</button>' : ""}
       </div>
       ${heading("Журнал тренировочного боя")}
       <div class="content-card">${logHtml}</div>
@@ -960,6 +966,11 @@
         } else if (action === "end") {
           if (!trainingBattleState || trainingBattleState.activeParticipantId !== "training-player") return;
           trainingBattleState = core.endParticipantTurn(trainingBattleState, "training-player");
+          trainingBattleState = core.beginParticipantTurn(trainingBattleState, "training-opponent");
+        } else if (action === "enemy-end") {
+          if (!trainingBattleState || trainingBattleState.activeParticipantId !== "training-opponent") return;
+          trainingBattleState = core.endParticipantTurn(trainingBattleState, "training-opponent");
+          trainingBattleState = core.beginParticipantTurn(trainingBattleState, "training-player");
         } else if (action === "next") {
           if (!trainingBattleState || trainingBattleState.activeParticipantId !== null) return;
           trainingBattleState = core.beginParticipantTurn(trainingBattleState, "training-player");
