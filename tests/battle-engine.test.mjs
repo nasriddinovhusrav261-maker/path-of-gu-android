@@ -64,7 +64,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.17.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.18.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -967,6 +967,62 @@ test('status change evaluation rejects invalid targets and duplicate or missing 
   assert.equal(evaluateStatusChange(state, 'player', '', 'apply').reason, 'status_instance_id_required');
   assert.equal(evaluateStatusChange(state, 'player', 's1', 'expire').reason, 'unsupported_status_operation');
   assert.throws(() => applyParticipantStatus(state, 'player', 's1', Number.NaN), /timestamp must be finite/);
+});
+
+test('status effects validate and apply atomically through the declarative effect system', () => {
+  const state = createBattleState({ id: 'status-effect-batch', participants });
+  const effects = [
+    { type: 'apply_participant_status', participantId: 'player', statusInstanceId: 'burn-1' },
+    { type: 'remove_participant_status', participantId: 'player', statusInstanceId: 'burn-1' },
+    { type: 'apply_participant_status', participantId: 'enemy', statusInstanceId: 'marked-1' }
+  ];
+  assert.deepEqual(validateBattleEffects(state, effects), { valid: true, reason: null });
+  const next = applyBattleEffects(state, effects);
+  assert.deepEqual(next.participants[0].statuses, []);
+  assert.deepEqual(next.participants[1].statuses, ['marked-1']);
+  assert.deepEqual(state.participants[1].statuses, []);
+});
+
+test('status effect batches reject duplicate or missing transitions before any state change', () => {
+  const state = createBattleState({ id: 'status-effect-invalid-batch', participants: [
+    { ...participants[0], statuses: ['existing-1'] }, participants[1]
+  ] });
+  const duplicate = validateBattleEffects(state, [
+    { type: 'apply_participant_status', participantId: 'player', statusInstanceId: 'new-1' },
+    { type: 'apply_participant_status', participantId: 'player', statusInstanceId: 'new-1' }
+  ]);
+  assert.equal(duplicate.valid, false);
+  assert.equal(duplicate.reason, 'status_instance_already_present');
+  assert.equal(duplicate.index, 1);
+  const missing = validateBattleEffects(state, [
+    { type: 'remove_participant_status', participantId: 'player', statusInstanceId: 'absent-1' }
+  ]);
+  assert.equal(missing.valid, false);
+  assert.equal(missing.reason, 'status_instance_not_present');
+  assert.throws(() => applyBattleEffects(state, [
+    { type: 'apply_participant_status', participantId: 'player', statusInstanceId: 'new-1' },
+    { type: 'remove_participant_status', participantId: 'player', statusInstanceId: 'absent-1' }
+  ]), /Invalid battle effects/);
+  assert.deepEqual(state.participants[0].statuses, ['existing-1']);
+});
+
+test('item resolution can apply a status effect and consume only after the whole batch validates', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'item-status-effect', participants: [
+    { ...participants[0], items: [{ id: 'seal', quantity: 2 }] }, participants[1]
+  ] }), 'player', 1);
+  const next = resolveBattleItemUse(state, { actorId: 'player', itemId: 'seal' }, {
+    effects: [{ type: 'apply_participant_status', participantId: 'enemy', statusInstanceId: 'sealed-1' }]
+  }, 40);
+  assert.deepEqual(next.participants[1].statuses, ['sealed-1']);
+  assert.deepEqual(next.participants[0].items, [{ id: 'seal', quantity: 1 }]);
+  const beforeInvalid = structuredClone(state);
+  assert.throws(() => resolveBattleItemUse(state, { actorId: 'player', itemId: 'seal' }, {
+    effects: [
+      { type: 'apply_participant_status', participantId: 'enemy', statusInstanceId: 'new-1' },
+      { type: 'apply_participant_status', participantId: 'enemy', statusInstanceId: 'new-1' }
+    ]
+  }, 41), /Invalid item effects/);
+  assert.deepEqual(state, beforeInvalid);
 });
 
 test('item resolution rejects invalid effects without consuming the item or mutating state', () => {
