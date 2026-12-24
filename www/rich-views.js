@@ -19,6 +19,7 @@
   // In-memory training encounter only; never written to the game database.
   let trainingBattleState = null;
   let selectedCatalogItemId = null;
+  let selectedMonsterId = null;
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -530,6 +531,56 @@
     };
 
     const matchedKey = Object.keys(sections).find((k) => has(key, k));
+    if (matchedKey === "существа") {
+      const bestiary = window.__PATH_OF_GU_BESTIARY__;
+      const monsters = bestiary?.RANK_ONE_MONSTERS || [];
+      const guEntries = bestiary?.RANK_ONE_GU || [];
+      const selected = monsters.find((entry) => entry.id === selectedMonsterId) || null;
+      const guForSelected = selected
+        ? guEntries.filter((entry) => selected.guIds.includes(entry.id))
+        : [];
+      const list = monsters.map((entry) => `
+        <button class="panel-card" type="button" data-monster-id="${escapeHtml(entry.id)}" style="text-align:left;width:100%;cursor:pointer">
+          <div class="card-title">${escapeHtml(entry.id)} · ${escapeHtml(entry.name)}</div>
+          <div class="card-desc">Ранг 1 · ${escapeHtml(entry.speciesRarity)} · ${escapeHtml(entry.aspects.join(", "))}</div>
+          <div class="card-meta"><span class="tag">${escapeHtml(entry.habitat[0] || "Среда не указана")}</span><span class="tag">${entry.guIds.length} связанных Гу</span></div>
+        </button>`).join("");
+      const detail = selected ? `
+        ${heading(selected.name)}
+        <div class="panel-card">
+          <div class="card-meta"><span class="tag gold">${escapeHtml(selected.id)}</span><span class="tag">Ранг ${selected.rank}</span><span class="tag">${escapeHtml(selected.speciesRarity)}</span><span class="tag">Качество 1–7</span></div>
+          <p class="card-desc"><b>Биология:</b> ${escapeHtml(selected.biology)}</p>
+          <p class="card-desc"><b>Аспекты:</b> ${escapeHtml(selected.aspects.join(", "))}</p>
+          <p class="card-desc"><b>Места обитания:</b> ${escapeHtml(selected.habitat.join("; "))}</p>
+          <p class="card-desc"><b>Питание:</b> ${escapeHtml(selected.diet)}</p>
+          <p class="card-desc"><b>Размножение и социальная структура:</b> ${escapeHtml(selected.reproductionAndSocial)}</p>
+          <p class="card-desc"><b>Поведение в бою:</b> ${escapeHtml(selected.combatBehavior)}</p>
+          <p class="card-desc"><b>Сопротивления и слабости:</b> Не утверждены; будут определяться отдельно для вида и экземпляра после боевого баланса.</p>
+          <p class="card-desc"><b>Добыча:</b> ${escapeHtml(selected.drops.join("; "))}</p>
+          <p class="card-desc"><b>Приручение и эволюция:</b> Правила требуют отдельного утверждения; автоматическое приручение не предполагается.</p>
+          <p class="card-desc"><b>Статус:</b> Каталожное досье. Боевые числа и баланс не утверждены.</p>
+        </div>
+        ${heading("Связанные Гу")}
+        <div class="card-grid wide">
+          ${guForSelected.map((gu) => infoCard(
+            `${gu.id} · ${gu.name}`,
+            `${gu.function} Питание: ${gu.feeding} Активация: ${gu.activation}`,
+            [[`Связанный вид: ${selected.id}`, "gold"], [gu.rarity, ""]]
+          )).join("")}
+        </div>
+        <div class="engine-strip"><button class="engine-btn secondary" type="button" data-clear-monster>← К списку существ</button></div>
+      ` : "";
+      return `
+        ${heading("Бестиарий первой горы · Ранг 1")}
+        <div class="card-grid">
+          ${metricCard("Виды существ", String(monsters.length), "Каталог BST-001–BST-030", null, "gold", true)}
+          ${metricCard("Связанные Гу", String(guEntries.length), "Каталог GU-001–GU-060")}
+          ${metricCard("Баланс", "Черновой", "Числа и активация не утверждены")}
+        </div>
+        ${detail}
+        ${selected ? "" : `<div class="card-grid wide">${list}</div>`}
+      `;
+    }
     if (matchedKey) {
       return `
         ${heading(`Энциклопедия · ${matchedKey}`)}
@@ -1034,6 +1085,18 @@
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
+
+    const monsterBtn = target.closest("[data-monster-id]");
+    if (monsterBtn) {
+      selectedMonsterId = monsterBtn.dataset.monsterId;
+      renderRichView(document.body.dataset.currentScreen || "encyclopedia", window.__PATH_OF_GU_STATE__ || null);
+      return;
+    }
+    if (target.closest("[data-clear-monster]")) {
+      selectedMonsterId = null;
+      renderRichView(document.body.dataset.currentScreen || "encyclopedia", window.__PATH_OF_GU_STATE__ || null);
+      return;
+    }
 
     const itemBtn = target.closest("[data-item-id]");
     if (itemBtn) {
