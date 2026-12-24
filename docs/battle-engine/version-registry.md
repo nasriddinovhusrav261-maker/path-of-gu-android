@@ -2,7 +2,9 @@
 
 This registry separates historical prototypes, design documents, and code currently present in this repository. A version is not considered integrated merely because it was discussed or prototyped in an earlier workspace.
 
-## Current repository implementation
+## Unified engine and current repository implementation
+
+Versions v0.1.0 through v0.5.0 are successive stages of one evolving battle engine on `battle-engine/integration`, not separate engines that the game must switch between. The latest engine contains the accumulated implementation; earlier version labels remain as history and checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -10,7 +12,7 @@ This registry separates historical prototypes, design documents, and code curren
 | v0.2.0 | Participant operational status, explicit turn start/end, active participant validation, immutable lifecycle events | Implemented on `battle-engine/integration`; automated tests |
 | v0.3.0 | Declarative action target policies and requirements; invalid/ready evaluation; explicit success/failure resolution events | Implemented on `battle-engine/integration`; automated tests |
 | v0.4.0 | Resource balance validation, reservations, one-time commit, release without spending | Implemented on `battle-engine/integration`; CI passed |
-| v0.5.0 | Allowlisted declarative effects for participant records and environment; whole-batch validation; successful resolution applies effects atomically | Implemented on `battle-engine/integration`; CI verification pending |
+| v0.5.0 | Allowlisted declarative effects for participant records and environment; whole-batch validation; successful resolution applies effects atomically | Implemented on `battle-engine/integration`; CI passed (21 tests and Android web bundle build) |
 
 ## Effect model boundaries
 
