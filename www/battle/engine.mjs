@@ -9,40 +9,32 @@
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.22.0';
+export const BATTLE_ENGINE_VERSION = '0.23.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
+
+// Battle data is plain structured data. Clone nested arrays and records so
+// immutable transitions never share mutable descendants with their inputs.
+const cloneData = value => {
+  if (Array.isArray(value)) return value.map(cloneData);
+  if (isRecord(value)) {
+    return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, cloneData(item)]));
+  }
+  return value;
+};
 
 const cloneRecord = (value, label) => {
   if (value == null) return {};
   if (!isRecord(value)) {
     throw new TypeError(`${label} must be an object`);
   }
-  return { ...value };
+  return cloneData(value);
 };
 
-const cloneState = state => ({
+const cloneState = state => cloneData({
   ...state,
-  participants: state.participants.map(participant => ({
-    ...participant,
-    position: participant.position ? { ...participant.position } : undefined,
-    body: participant.body ? { ...participant.body } : undefined,
-    soul: participant.soul ? { ...participant.soul } : undefined,
-    aperture: participant.aperture ? { ...participant.aperture } : undefined,
-    knowledge: participant.knowledge ? { ...participant.knowledge } : undefined,
-    resources: participant.resources ? { ...participant.resources } : undefined,
-    gu: participant.gu ? [...participant.gu] : undefined,
-    items: participant.items ? participant.items.map(item => ({ ...item })) : [],
-    guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {},
-    statuses: participant.statuses ? [...participant.statuses] : [],
-    statusSources: participant.statusSources ? participant.statusSources.map(source => ({ ...source })) : [],
-    statusCategories: participant.statusCategories ? { ...participant.statusCategories } : {}
-  })),
-  environment: { ...state.environment },
-  events: state.events.map(event => ({ ...event })),
-  outcome: state.outcome ? { ...state.outcome } : null,
-  reservations: (state.reservations ?? []).map(item => ({ ...item, costs: { ...item.costs } }))
+  reservations: state.reservations ?? []
 });
 
 function validateParticipant(participant, index) {
@@ -189,8 +181,7 @@ export function createBattleState({
       guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {},
       statuses: participant.statuses ? [...participant.statuses] : [],
       statusCategories: participant.statusCategories ? { ...participant.statusCategories } : {},
-      statusSources: participant.statusSources ? participant.statusSources.map(source => ({ ...source })) : [],
-      statusCategories: participant.statusCategories ? { ...participant.statusCategories } : {}
+      statusSources: participant.statusSources ? participant.statusSources.map(source => ({ ...source })) : []
     })),
     environment: cloneRecord(environment, 'environment'),
     events: [],
@@ -250,7 +241,7 @@ export function recordBattleAction(state, action, timestamp = Date.now()) {
     type: 'action_recorded',
     actorId: action.actorId,
     actionType: action.type,
-    payload: isRecord(action.payload) ? { ...action.payload } : {},
+    payload: isRecord(action.payload) ? cloneData(action.payload) : {},
     timestamp
   };
   next.events.push(event);
@@ -1722,7 +1713,7 @@ export function finishBattle(state, outcome, timestamp = Date.now()) {
   const next = cloneState(state);
   next.status = 'completed';
   next.phase = 'completed';
-  next.outcome = { ...outcome };
+  next.outcome = cloneData(outcome);
   next.updatedAt = timestamp;
   return next;
 }
