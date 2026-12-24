@@ -5,7 +5,7 @@
  * It does not calculate damage, costs, initiative, AI decisions, or database writes.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.2.0';
+export const BATTLE_ENGINE_VERSION = '0.3.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
