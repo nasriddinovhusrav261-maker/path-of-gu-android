@@ -19,6 +19,7 @@ import {
   evaluateGuActivation,
   setGuAvailability,
   evaluateTargetRange,
+  evaluateLineOfSight,
   evaluateParticipantMovement,
   moveParticipant,
   evaluateMovementPath,
@@ -52,7 +53,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.10.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.11.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -610,5 +611,47 @@ test('applies a clear multi-point route immutably and records its path', () => {
     state, 'player', [{ x: 4, y: 0, elevation: 0 }],
     { maxDistance: 5, obstacles: [{ minX: 1, maxX: 2, minY: -1, maxY: 1 }] }
   ), /path_blocked/);
+});
+
+
+
+test('evaluates clear and blocked line of sight between participants', () => {
+  const state = createBattleState({ id: 'line-of-sight-test', participants });
+  assert.deepEqual(evaluateLineOfSight(state, 'player', 'enemy'), { status: 'clear', reason: null });
+  const blocked = evaluateLineOfSight(state, 'player', 'enemy', {
+    obstacles: [{ id: 'stone-pillar', minX: 1, maxX: 2, minY: -1, maxY: 1 }]
+  });
+  assert.equal(blocked.status, 'blocked');
+  assert.equal(blocked.reason, 'line_of_sight_blocked');
+  assert.equal(blocked.obstacleId, 'stone-pillar');
+});
+
+test('rejects invalid line-of-sight inputs and obstacle definitions', () => {
+  const state = createBattleState({ id: 'invalid-los-test', participants });
+  assert.equal(evaluateLineOfSight(state, 'player', 'missing').reason, 'participant_not_in_battle');
+  assert.equal(evaluateLineOfSight(state, 'player', 'enemy', {
+    obstacles: [{ minX: 4, maxX: 1, minY: 0, maxY: 1 }]
+  }).reason, 'invalid_obstacle_bounds');
+  const noPosition = createBattleState({
+    id: 'no-los-position', participants: [{ id: 'a' }, { id: 'b' }]
+  });
+  assert.equal(evaluateLineOfSight(noPosition, 'a', 'b').reason, 'position_coordinate_required');
+});
+
+test('action definitions can require clear line of sight', () => {
+  const state = createBattleState({ id: 'los-action-test', participants });
+  const action = { actorId: 'player', targetId: 'enemy', type: 'strike' };
+  const ready = evaluateBattleAction(state, action, {
+    targetPolicy: 'required',
+    lineOfSight: { obstacles: [] }
+  });
+  assert.equal(ready.status, 'ready');
+  assert.equal(ready.lineOfSight.status, 'clear');
+  const blocked = evaluateBattleAction(state, action, {
+    targetPolicy: 'required',
+    lineOfSight: { obstacles: [{ minX: 1, maxX: 2, minY: -1, maxY: 1 }] }
+  });
+  assert.equal(blocked.status, 'failed');
+  assert.equal(blocked.reason, 'line_of_sight_blocked');
 });
 
