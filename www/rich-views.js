@@ -610,9 +610,9 @@
       `;
     }
 
-    if (has(key, "материалы") && !has(key, "все предметы")) {
+    if (category && !has(key, "все предметы")) {
       return `
-        ${heading("Минералы и материалы первой горы")}
+        ${heading(category === "mineral" ? "Минералы и материалы первой горы" : "Каталог: " + (items[0]?.categoryLabel ?? "предметы"))}
         <div class="catalog-summary">
           <span>Записей в этой категории: ${items.length}</span>
           <span>Общий план: ${catalog?.ITEM_CATALOG_TARGET ?? 400}</span>
@@ -627,7 +627,7 @@
     return `
       ${heading("Каталог предметов первой горы")}
       <div class="card-grid">
-        ${metricCard("Добавлено в каталог", String(allItems.length), "Первая категория: минералы", null, "gold", true)}
+        ${metricCard("Добавлено в каталог", String(allItems.length), "Все категории каталога", null, "gold", true)}
         ${metricCard("Цель каталога", String(catalog?.ITEM_CATALOG_TARGET ?? 400), "Предметы и снаряжение")}
         ${metricCard("Предметы у персонажа", "Не подключено", "Каталог не выдаёт предметы в инвентарь")}
       </div>
@@ -639,7 +639,7 @@
       <div class="catalog-grid">
         ${allItems.map(renderCatalogItem).join("")}
       </div>
-      <p class="muted">Пока добавлены 40 минеральных материалов. Остальные 360 предметов будут внесены отдельными проверяемыми категориями.</p>
+      <p class="muted">Каталог содержит 400 типов предметов. Выбор карточки открывает подробное досье; записи каталога не означают, что предмет уже принадлежит персонажу.</p>
     `;
   }
 
