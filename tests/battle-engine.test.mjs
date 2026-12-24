@@ -5,7 +5,10 @@ import {
   createBattleState,
   validateBattleAction,
   recordBattleAction,
-  finishBattle
+  finishBattle,
+  beginParticipantTurn,
+  endParticipantTurn,
+  setParticipantOperationalStatus
 } from '../www/battle/engine.mjs';
 
 const participants = [
@@ -35,7 +38,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.1.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.2.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -108,4 +111,41 @@ test('requires an explicit supported outcome', () => {
   const state = createBattleState({ id: 'test', participants });
   assert.throws(() => finishBattle(state, { type: 'unknown' }), /outcome.type/);
   assert.equal(finishBattle(state, { type: 'draw' }).status, 'completed');
+});
+
+test('starts and ends explicitly selected participant turns without initiative assumptions', () => {
+  const state = createBattleState({ id: 'turn-test', participants, createdAt: 1 });
+  const first = beginParticipantTurn(state, 'player', 2);
+  assert.equal(first.turn, 1);
+  assert.equal(first.activeParticipantId, 'player');
+  assert.equal(first.events.at(-1).type, 'participant_turn_started');
+  assert.equal(state.activeParticipantId, null);
+
+  const ended = endParticipantTurn(first, 'player', 3);
+  assert.equal(ended.activeParticipantId, null);
+  assert.equal(ended.events.at(-1).type, 'participant_turn_ended');
+  const second = beginParticipantTurn(ended, 'enemy', 4);
+  assert.equal(second.turn, 2);
+  assert.equal(second.activeParticipantId, 'enemy');
+});
+
+test('operational status blocks incapacitated and withdrawn participants', () => {
+  const state = createBattleState({ id: 'status-test', participants });
+  const disabled = setParticipantOperationalStatus(state, 'enemy', 'incapacitated', 5);
+  assert.equal(disabled.participants[1].operationalStatus, 'incapacitated');
+  assert.equal(
+    validateBattleAction(disabled, { type: 'wait', actorId: 'enemy' }).reason,
+    'actor_not_active'
+  );
+  assert.equal(state.participants[1].operationalStatus, 'active');
+
+  const withdrawn = setParticipantOperationalStatus(disabled, 'enemy', 'withdrawn', 6);
+  assert.equal(withdrawn.participants[1].operationalStatus, 'withdrawn');
+});
+
+test('prevents overlapping turns and ending another participant turn', () => {
+  const state = createBattleState({ id: 'guard-test', participants });
+  const active = beginParticipantTurn(state, 'player', 2);
+  assert.throws(() => beginParticipantTurn(active, 'enemy', 3), /previous participant turn/);
+  assert.throws(() => endParticipantTurn(active, 'enemy', 3), /does not own/);
 });
