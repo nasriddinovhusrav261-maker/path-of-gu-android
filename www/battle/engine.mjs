@@ -1,7 +1,7 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.18.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.19.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
  * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, unified turn-action evaluation, and basic item inventory and use.
  *
@@ -9,7 +9,7 @@
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.18.0';
+export const BATTLE_ENGINE_VERSION = '0.19.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -35,7 +35,8 @@ const cloneState = state => ({
     gu: participant.gu ? [...participant.gu] : undefined,
     items: participant.items ? participant.items.map(item => ({ ...item })) : [],
     guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {},
-    statuses: participant.statuses ? [...participant.statuses] : []
+    statuses: participant.statuses ? [...participant.statuses] : [],
+    statusSources: participant.statusSources ? participant.statusSources.map(source => ({ ...source })) : []
   })),
   environment: { ...state.environment },
   events: state.events.map(event => ({ ...event })),
@@ -87,6 +88,24 @@ function validateParticipant(participant, index) {
   }
   if (participant.statuses && new Set(participant.statuses).size !== participant.statuses.length) {
     throw new TypeError(`participants[${index}].statuses must not contain duplicate status instance ids`);
+  }
+  if (participant.statusSources != null && !Array.isArray(participant.statusSources)) {
+    throw new TypeError(`participants[${index}].statusSources must be an array`);
+  }
+  const sourceIds = (participant.statusSources ?? []).map(source => {
+    if (!isRecord(source) || typeof source.statusInstanceId !== 'string' ||
+        !source.statusInstanceId.trim() ||
+        !['gu', 'item', 'battle_action', 'environment', 'other'].includes(source.type) ||
+        typeof source.id !== 'string' || !source.id.trim()) {
+      throw new TypeError(`participants[${index}].statusSources entries require statusInstanceId, supported type, and source id`);
+    }
+    if (!(participant.statuses ?? []).includes(source.statusInstanceId)) {
+      throw new TypeError(`participants[${index}].statusSources must reference an existing status instance`);
+    }
+    return source.statusInstanceId;
+  });
+  if (new Set(sourceIds).size !== sourceIds.length) {
+    throw new TypeError(`participants[${index}].statusSources must not contain duplicate status instance ids`);
   }
   if (participant.guAvailability != null && !isRecord(participant.guAvailability)) {
     throw new TypeError(`participants[${index}].guAvailability must be an object`);
@@ -161,7 +180,8 @@ export function createBattleState({
       gu: participant.gu ? [...participant.gu] : undefined,
       items: participant.items ? participant.items.map(item => ({ ...item })) : [],
       guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {},
-      statuses: participant.statuses ? [...participant.statuses] : []
+      statuses: participant.statuses ? [...participant.statuses] : [],
+      statusSources: participant.statusSources ? participant.statusSources.map(source => ({ ...source })) : []
     })),
     environment: cloneRecord(environment, 'environment'),
     events: [],
@@ -713,6 +733,9 @@ function validateEffect(effect, state) {
     if (typeof effect.participantId !== 'string' ||
         !state.participants.some(item => item.id === effect.participantId)) return 'effect_participant_not_found';
     if (typeof effect.statusInstanceId !== 'string' || !effect.statusInstanceId.trim()) return 'invalid_status_instance_id';
+    if (effect.source != null && (!isRecord(effect.source) ||
+        !['gu', 'item', 'battle_action', 'environment', 'other'].includes(effect.source.type) ||
+        typeof effect.source.id !== 'string' || !effect.source.id.trim())) return 'invalid_status_source';
     return null;
   }
   if (typeof effect.field !== 'string' || !/^[A-Za-z][A-Za-z0-9_]{0,63}$/.test(effect.field)) return 'invalid_effect_field';
@@ -732,23 +755,39 @@ export function validateBattleEffects(state, effects) {
   if (!isRecord(state) || state.status !== 'active') return { valid: false, reason: 'battle_not_active' };
   if (!Array.isArray(effects)) return { valid: false, reason: 'effects_must_be_array' };
   const statusSnapshot = new Map(state.participants.map(participant => [
-    participant.id, [...(participant.statuses ?? [])]
+    participant.id, {
+      statuses: [...(participant.statuses ?? [])],
+      sources: (participant.statusSources ?? []).map(source => ({ ...source }))
+    }
   ]));
   for (let index = 0; index < effects.length; index += 1) {
     const effect = effects[index];
     const reason = validateEffect(effect, state);
     if (reason) return { valid: false, reason, index };
     if (effect.type === 'apply_participant_status' || effect.type === 'remove_participant_status') {
-      const statuses = statusSnapshot.get(effect.participantId);
-      const present = statuses.includes(effect.statusInstanceId);
+      const snapshot = statusSnapshot.get(effect.participantId);
+      const present = snapshot.statuses.includes(effect.statusInstanceId);
       if (effect.type === 'apply_participant_status' && present) {
         return { valid: false, reason: 'status_instance_already_present', index };
       }
       if (effect.type === 'remove_participant_status' && !present) {
         return { valid: false, reason: 'status_instance_not_present', index };
       }
-      if (effect.type === 'apply_participant_status') statuses.push(effect.statusInstanceId);
-      else statusSnapshot.set(effect.participantId, statuses.filter(id => id !== effect.statusInstanceId));
+      if (effect.type === 'remove_participant_status' && effect.source) {
+        const recorded = snapshot.sources.find(source => source.statusInstanceId === effect.statusInstanceId);
+        if (!recorded || recorded.type !== effect.source.type || recorded.id !== effect.source.id) {
+          return { valid: false, reason: 'status_source_mismatch', index };
+        }
+      }
+      if (effect.type === 'apply_participant_status') {
+        snapshot.statuses.push(effect.statusInstanceId);
+        if (effect.source) snapshot.sources.push({
+          statusInstanceId: effect.statusInstanceId, type: effect.source.type, id: effect.source.id
+        });
+      } else {
+        snapshot.statuses = snapshot.statuses.filter(id => id !== effect.statusInstanceId);
+        snapshot.sources = snapshot.sources.filter(source => source.statusInstanceId !== effect.statusInstanceId);
+      }
     }
   }
   return { valid: true, reason: null };
@@ -774,9 +813,17 @@ export function applyBattleEffects(state, effects) {
       const participant = next.participants.find(item => item.id === effect.participantId);
       participant.statuses ??= [];
       participant.statuses.push(effect.statusInstanceId);
+      if (effect.source) {
+        participant.statusSources ??= [];
+        participant.statusSources.push({
+          statusInstanceId: effect.statusInstanceId, type: effect.source.type, id: effect.source.id
+        });
+      }
     } else if (effect.type === 'remove_participant_status') {
       const participant = next.participants.find(item => item.id === effect.participantId);
       participant.statuses = (participant.statuses ?? []).filter(id => id !== effect.statusInstanceId);
+      participant.statusSources = (participant.statusSources ?? [])
+        .filter(source => source.statusInstanceId !== effect.statusInstanceId);
     }
   }
   return next;
@@ -1406,8 +1453,18 @@ export function evaluateStatusChange(state, participantId, statusInstanceId, ope
   return { status: 'ready', participantId, statusInstanceId, operation };
 }
 
-function changeParticipantStatus(state, participantId, statusInstanceId, operation, timestamp) {
+function validateStatusSource(source) {
+  if (source == null) return null;
+  if (!isRecord(source) || !['gu', 'item', 'battle_action', 'environment', 'other'].includes(source.type) ||
+      typeof source.id !== 'string' || !source.id.trim()) {
+    throw new TypeError('status source requires a supported type and non-empty id');
+  }
+  return { type: source.type, id: source.id };
+}
+
+function changeParticipantStatus(state, participantId, statusInstanceId, operation, timestamp, source) {
   if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+  const normalizedSource = validateStatusSource(source);
   const evaluation = evaluateStatusChange(state, participantId, statusInstanceId, operation);
   if (evaluation.status !== 'ready') {
     const error = new Error(`Status change is not ready: ${evaluation.reason}`);
@@ -1417,13 +1474,28 @@ function changeParticipantStatus(state, participantId, statusInstanceId, operati
   const next = cloneState(state);
   const participant = next.participants.find(item => item.id === participantId);
   participant.statuses ??= [];
-  if (operation === 'apply') participant.statuses.push(statusInstanceId);
-  else participant.statuses = participant.statuses.filter(id => id !== statusInstanceId);
+  if (operation === 'apply') {
+    participant.statuses.push(statusInstanceId);
+    if (normalizedSource) {
+      participant.statusSources ??= [];
+      participant.statusSources.push({ statusInstanceId, ...normalizedSource });
+    }
+  } else {
+    const recorded = (participant.statusSources ?? []).find(item => item.statusInstanceId === statusInstanceId);
+    if (normalizedSource && (!recorded || recorded.type !== normalizedSource.type || recorded.id !== normalizedSource.id)) {
+      const error = new Error('Status source does not match the recorded source');
+      error.code = 'status_source_mismatch';
+      throw error;
+    }
+    participant.statuses = participant.statuses.filter(id => id !== statusInstanceId);
+    participant.statusSources = (participant.statusSources ?? []).filter(item => item.statusInstanceId !== statusInstanceId);
+  }
   next.events.push({
     id: next.events.length + 1,
     type: operation === 'apply' ? 'participant_status_applied' : 'participant_status_removed',
     participantId,
     statusInstanceId,
+    source: normalizedSource,
     timestamp
   });
   next.phase = operation === 'apply' ? 'status_applied' : 'status_removed';
@@ -1431,12 +1503,12 @@ function changeParticipantStatus(state, participantId, statusInstanceId, operati
   return next;
 }
 
-export function applyParticipantStatus(state, participantId, statusInstanceId, timestamp = Date.now()) {
-  return changeParticipantStatus(state, participantId, statusInstanceId, 'apply', timestamp);
+export function applyParticipantStatus(state, participantId, statusInstanceId, timestamp = Date.now(), source = null) {
+  return changeParticipantStatus(state, participantId, statusInstanceId, 'apply', timestamp, source);
 }
 
-export function removeParticipantStatus(state, participantId, statusInstanceId, timestamp = Date.now()) {
-  return changeParticipantStatus(state, participantId, statusInstanceId, 'remove', timestamp);
+export function removeParticipantStatus(state, participantId, statusInstanceId, timestamp = Date.now(), source = null) {
+  return changeParticipantStatus(state, participantId, statusInstanceId, 'remove', timestamp, source);
 }
 
 export function evaluateTurnAction(state, action, definitions = {}) {
