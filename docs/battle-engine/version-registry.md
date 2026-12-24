@@ -20,7 +20,7 @@ Versions v0.1.0 through v0.14.0 are successive stages of one evolving engine on 
 | v0.10.0 | Multi-point movement routes, total segment-distance checks, caller-supplied rectangular obstacles, route-blockage detection and immutable path application | Implemented; CI passed |
 | v0.11.0 | Straight-line 2D line-of-sight evaluation against caller-supplied rectangular obstacles; optional action eligibility requirement | Implemented; CI passed |
 | v0.12.0 | Deterministic initiative ordering from caller-supplied values; stable original participant order for ties | Implemented; CI passed |\n| v0.13.0 | Round-based turn queue, explicit queued turn start/end, inactive participant skipping | Implemented; CI passed |
-| v0.14.0 | Unified turn-owned evaluation for standard actions, movement, routes, Gu activation, and queued turn completion; item use explicitly deferred | Implemented; CI pending |
+| v0.14.0 | Unified turn-owned evaluation for standard actions, movement, routes, Gu activation, and queued turn completion; item use explicitly deferred | Implemented; CI passed (53 tests and Android web-bundle build) |
 
 ## v0.6.0 — Gu activation eligibility
 
