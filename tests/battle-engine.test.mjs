@@ -930,13 +930,13 @@ test('item resolution rejects invalid effects without consuming the item or muta
   const state = beginParticipantTurn(createBattleState({ id: 'item-resolve-invalid', participants: [
     { ...participants[0], items: [{ id: 'herb', quantity: 1 }] }, participants[1]
   ] }), 'player', 1);
+  const originalState = structuredClone(state);
   assert.throws(() => resolveBattleItemUse(state,
     { actorId: 'player', itemId: 'herb' },
     { effects: [{ type: 'execute_code', source: 'not-allowed' }] }), /Invalid item effects/);
   assert.equal(state.participants[0].items[0].quantity, 1);
-  assert.equal(state.events.length, 0);
+  assert.deepEqual(state, originalState);
 });
-
 test('item resolution validates definition identity, effect shape, and ownership', () => {
   const state = beginParticipantTurn(createBattleState({ id: 'item-resolve-invalid-definition', participants: [
     { ...participants[0], items: [{ id: 'herb', quantity: 1 }] }, participants[1]
