@@ -1,15 +1,15 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.10.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.11.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
- * declarative effects, Gu activation availability, target-range evaluation, explicit movement, and obstacle-aware multi-point routes.
+ * declarative effects, Gu activation availability, target-range evaluation, explicit movement, and obstacle-aware multi-point routes, and line-of-sight checks.
  *
  * It does not define damage formulas, initiative, AI decisions,
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.10.0';
+export const BATTLE_ENGINE_VERSION = '0.11.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -205,6 +205,45 @@ export function recordBattleAction(state, action, timestamp = Date.now()) {
   return next;
 }
 
+
+
+
+/**
+ * Check whether a straight 2D view segment is clear of caller-supplied
+ * axis-aligned rectangular obstacles. Elevation and cover rules are not inferred.
+ */
+export function evaluateLineOfSight(state, actorId, targetId, definition = {}) {
+  if (!isRecord(state) || state.status !== 'active') return { status: 'invalid', reason: 'battle_not_active' };
+  if (typeof actorId !== 'string' || !actorId.trim() ||
+      typeof targetId !== 'string' || !targetId.trim()) {
+    return { status: 'invalid', reason: 'actor_and_target_required' };
+  }
+  if (!isRecord(definition)) return { status: 'invalid', reason: 'definition_must_be_object' };
+  const actor = state.participants.find(item => item.id === actorId);
+  const target = state.participants.find(item => item.id === targetId);
+  if (!actor || !target) return { status: 'invalid', reason: 'participant_not_in_battle' };
+  if (!actor.position || !target.position ||
+      !Number.isFinite(actor.position.x) || !Number.isFinite(actor.position.y) ||
+      !Number.isFinite(target.position.x) || !Number.isFinite(target.position.y)) {
+    return { status: 'invalid', reason: 'position_coordinate_required' };
+  }
+  const obstacles = definition.obstacles ?? [];
+  if (!Array.isArray(obstacles)) return { status: 'invalid', reason: 'obstacles_must_be_array' };
+  for (const obstacle of obstacles) {
+    if (!isRecord(obstacle) || !Number.isFinite(obstacle.minX) ||
+        !Number.isFinite(obstacle.maxX) || !Number.isFinite(obstacle.minY) ||
+        !Number.isFinite(obstacle.maxY) || obstacle.minX > obstacle.maxX ||
+        obstacle.minY > obstacle.maxY) {
+      return { status: 'invalid', reason: 'invalid_obstacle_bounds' };
+    }
+  }
+  const obstacle = obstacles.find(item => segmentIntersectsObstacle(
+    actor.position, target.position, item
+  ));
+  return obstacle
+    ? { status: 'blocked', reason: 'line_of_sight_blocked', obstacleId: obstacle.id ?? null }
+    : { status: 'clear', reason: null };
+}
 
 
 /**
@@ -586,6 +625,20 @@ export function evaluateBattleAction(state, action, definition = {}) {
     return { status: 'invalid', reason: 'target_not_in_battle', checks: [] };
   }
 
+  let lineOfSightCheck = null;
+  if (definition.lineOfSight != null) {
+    if (!targetId) return { status: 'invalid', reason: 'line_of_sight_requires_target', checks: [] };
+    lineOfSightCheck = evaluateLineOfSight(state, action.actorId, targetId, definition.lineOfSight);
+    if (lineOfSightCheck.status !== 'clear') {
+      return {
+        status: lineOfSightCheck.status === 'blocked' ? 'failed' : 'invalid',
+        reason: lineOfSightCheck.reason,
+        checks: [],
+        lineOfSight: lineOfSightCheck
+      };
+    }
+  }
+
   let rangeCheck = null;
   if (definition.range != null) {
     if (!targetId) return { status: 'invalid', reason: 'range_requires_target', checks: [] };
@@ -622,7 +675,7 @@ export function evaluateBattleAction(state, action, definition = {}) {
       checks
     };
   }
-  return { status: 'ready', reason: null, checks, ...(rangeCheck ? { range: rangeCheck } : {}) };
+  return { status: 'ready', reason: null, checks, ...(rangeCheck ? { range: rangeCheck } : {}), ...(lineOfSightCheck ? { lineOfSight: lineOfSightCheck } : {}) };
 }
 
 
