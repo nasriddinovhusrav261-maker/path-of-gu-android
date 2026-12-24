@@ -1,15 +1,15 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.9.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.10.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
- * declarative effects, Gu activation availability, target-range evaluation, and explicit movement.
+ * declarative effects, Gu activation availability, target-range evaluation, explicit movement, and obstacle-aware multi-point routes.
  *
  * It does not define damage formulas, initiative, AI decisions,
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.9.0';
+export const BATTLE_ENGINE_VERSION = '0.10.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -390,6 +390,159 @@ export function moveParticipant(
   next.updatedAt = timestamp;
   return next;
 }
+
+
+/** Return true when a 2D segment touches or crosses an axis-aligned blocked area. */
+function segmentIntersectsObstacle(start, end, obstacle) {
+  let lower = 0;
+  let upper = 1;
+  const dx = end.x - start.x;
+  const dy = end.y - start.y;
+  const clips = [
+    [-dx, start.x - obstacle.minX],
+    [dx, obstacle.maxX - start.x],
+    [-dy, start.y - obstacle.minY],
+    [dy, obstacle.maxY - start.y]
+  ];
+  for (const [p, q] of clips) {
+    if (p === 0) {
+      if (q < 0) return false;
+      continue;
+    }
+    const ratio = q / p;
+    if (p < 0) lower = Math.max(lower, ratio);
+    else upper = Math.min(upper, ratio);
+    if (lower > upper) return false;
+  }
+  return true;
+}
+
+/**
+ * Evaluate a polyline route. Obstacles are caller-supplied 2D rectangles;
+ * touching their edges counts as blocked. No grid, collision radius, or terrain
+ * assumptions are made. Distance is the sum of all route segments.
+ */
+export function evaluateMovementPath(state, participantId, waypoints, movementDefinition = {}) {
+  if (!isRecord(state) || state.status !== 'active') return { status: 'invalid', reason: 'battle_not_active' };
+  if (typeof participantId !== 'string' || !participantId.trim()) return { status: 'invalid', reason: 'participant_id_required' };
+  if (!Array.isArray(waypoints) || waypoints.length === 0 || waypoints.some(point => !isRecord(point))) {
+    return { status: 'invalid', reason: 'waypoints_must_be_non_empty_object_array' };
+  }
+  if (!isRecord(movementDefinition) || !Number.isFinite(movementDefinition.maxDistance) || movementDefinition.maxDistance < 0) {
+    return { status: 'invalid', reason: 'invalid_max_distance' };
+  }
+  const dimensions = movementDefinition.dimensions ?? ['x', 'y'];
+  const allowedDimensions = new Set(['x', 'y', 'elevation']);
+  if (!Array.isArray(dimensions) || dimensions.length < 2 ||
+      new Set(dimensions).size !== dimensions.length ||
+      dimensions.some(axis => !allowedDimensions.has(axis))) {
+    return { status: 'invalid', reason: 'invalid_movement_dimensions' };
+  }
+  const participant = state.participants.find(item => item.id === participantId);
+  if (!participant) return { status: 'invalid', reason: 'participant_not_in_battle' };
+  if (participant.operationalStatus !== 'active') return { status: 'failed', reason: 'participant_not_active' };
+  if (state.activeParticipantId && state.activeParticipantId !== participantId) {
+    return { status: 'failed', reason: 'not_active_participant' };
+  }
+  if (!participant.position) return { status: 'invalid', reason: 'position_required' };
+
+  const points = [participant.position, ...waypoints];
+  for (const point of points) {
+    for (const axis of dimensions) {
+      if (!Number.isFinite(point[axis])) return { status: 'invalid', reason: 'position_coordinate_required' };
+    }
+  }
+
+  const bounds = movementDefinition.bounds;
+  if (bounds != null) {
+    if (!isRecord(bounds)) return { status: 'invalid', reason: 'invalid_field_bounds' };
+    for (const point of waypoints) {
+      for (const axis of dimensions) {
+        const axisBounds = bounds[axis];
+        if (!isRecord(axisBounds) || !Number.isFinite(axisBounds.min) ||
+            !Number.isFinite(axisBounds.max) || axisBounds.min > axisBounds.max) {
+          return { status: 'invalid', reason: 'invalid_field_bounds' };
+        }
+        if (point[axis] < axisBounds.min || point[axis] > axisBounds.max) {
+          return { status: 'failed', reason: 'destination_outside_field', axis };
+        }
+      }
+    }
+  }
+
+  const obstacles = movementDefinition.obstacles ?? [];
+  if (!Array.isArray(obstacles)) return { status: 'invalid', reason: 'obstacles_must_be_array' };
+  for (const obstacle of obstacles) {
+    if (!isRecord(obstacle) || !Number.isFinite(obstacle.minX) ||
+        !Number.isFinite(obstacle.maxX) || !Number.isFinite(obstacle.minY) ||
+        !Number.isFinite(obstacle.maxY) || obstacle.minX > obstacle.maxX ||
+        obstacle.minY > obstacle.maxY) {
+      return { status: 'invalid', reason: 'invalid_obstacle_bounds' };
+    }
+  }
+
+  let distance = 0;
+  for (let index = 1; index < points.length; index += 1) {
+    const start = points[index - 1];
+    const end = points[index];
+    distance += Math.sqrt(dimensions.reduce(
+      (sum, axis) => sum + (end[axis] - start[axis]) ** 2, 0
+    ));
+    const blocked = obstacles.find(obstacle => segmentIntersectsObstacle(start, end, obstacle));
+    if (blocked) {
+      return {
+        status: 'failed',
+        reason: 'path_blocked',
+        obstacleId: blocked.id ?? null,
+        segmentIndex: index - 1,
+        distance,
+        maxDistance: movementDefinition.maxDistance
+      };
+    }
+  }
+  if (distance > movementDefinition.maxDistance) {
+    return { status: 'failed', reason: 'movement_out_of_range', distance, maxDistance: movementDefinition.maxDistance };
+  }
+  return {
+    status: 'ready',
+    reason: null,
+    startPosition: { ...participant.position },
+    endPosition: { ...waypoints[waypoints.length - 1] },
+    waypoints: waypoints.map(point => ({ ...point })),
+    distance,
+    maxDistance: movementDefinition.maxDistance,
+    dimensions: [...dimensions]
+  };
+}
+
+/** Apply a validated multi-point route immutably and record its complete path. */
+export function moveParticipantAlongPath(state, participantId, waypoints, movementDefinition = {}, timestamp = Date.now()) {
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be a finite number');
+  const evaluation = evaluateMovementPath(state, participantId, waypoints, movementDefinition);
+  if (evaluation.status !== 'ready') {
+    const error = new Error(`Participant path is not ready: ${evaluation.reason}`);
+    error.code = evaluation.reason;
+    throw error;
+  }
+  const next = cloneState(state);
+  const participant = next.participants.find(item => item.id === participantId);
+  participant.position = { ...participant.position, ...evaluation.endPosition };
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'participant_moved_along_path',
+    participantId,
+    startPosition: evaluation.startPosition,
+    endPosition: { ...participant.position },
+    waypoints: evaluation.waypoints.map(point => ({ ...point })),
+    distance: evaluation.distance,
+    dimensions: [...evaluation.dimensions],
+    timestamp
+  });
+  next.phase = 'movement_resolved';
+  next.updatedAt = timestamp;
+  return next;
+}
+
 
 const ACTION_REQUIREMENTS = new Set([
   'actor_active',
