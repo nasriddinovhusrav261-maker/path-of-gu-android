@@ -17,7 +17,8 @@ import {
   validateBattleEffects,
   applyBattleEffects,
   evaluateGuActivation,
-  setGuAvailability
+  setGuAvailability,
+  evaluateTargetRange
 } from '../www/battle/engine.mjs';
 
 const participants = [
@@ -47,7 +48,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.7.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.8.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -56,6 +57,57 @@ test('creates a neutral battle state without inventing combat statistics', () =>
   assert.equal(state.participants[0].aperture.rank, 1);
   assert.equal('health' in state.participants[0], false);
   assert.equal(state.outcome, null);
+});
+
+test('evaluates target range from explicit coordinates without inventing game scale', () => {
+  const state = createBattleState({ id: 'range-test', participants });
+  const within = evaluateTargetRange(state, 'player', 'enemy', { maxDistance: 3 });
+  assert.equal(within.status, 'ready');
+  assert.equal(within.distance, 3);
+  assert.deepEqual(within.dimensions, ['x', 'y']);
+
+  const outside = evaluateTargetRange(state, 'player', 'enemy', { maxDistance: 2.99 });
+  assert.equal(outside.status, 'failed');
+  assert.equal(outside.reason, 'target_out_of_range');
+
+  const withElevation = evaluateTargetRange(
+    state, 'player', 'enemy',
+    { maxDistance: 5, dimensions: ['x', 'y', 'elevation'] }
+  );
+  assert.equal(withElevation.distance, 3);
+  assert.equal(withElevation.status, 'ready');
+});
+
+test('rejects incomplete coordinates and malformed range definitions', () => {
+  const noPosition = createBattleState({
+    id: 'no-position',
+    participants: [{ id: 'a', name: 'A', team: 'a' }, { id: 'b', name: 'B', team: 'b' }]
+  });
+  assert.equal(evaluateTargetRange(noPosition, 'a', 'b', { maxDistance: 5 }).reason, 'position_required');
+  assert.equal(evaluateTargetRange(noPosition, 'a', 'b', { maxDistance: -1 }).reason, 'invalid_max_distance');
+  assert.equal(evaluateTargetRange(noPosition, 'a', 'b', { maxDistance: 5, dimensions: ['x', 'x'] }).reason,
+    'invalid_distance_dimensions');
+  assert.equal(evaluateTargetRange(noPosition, 'a', 'missing', { maxDistance: 5 }).reason,
+    'participant_not_in_battle');
+});
+
+test('action evaluation enforces an optional explicit target range', () => {
+  const state = createBattleState({ id: 'action-range-test', participants });
+  const inRange = evaluateBattleAction(
+    state,
+    { type: 'strike', actorId: 'player', targetId: 'enemy' },
+    { targetPolicy: 'required', range: { maxDistance: 3 } }
+  );
+  assert.equal(inRange.status, 'ready');
+  assert.equal(inRange.range.distance, 3);
+
+  const outOfRange = evaluateBattleAction(
+    state,
+    { type: 'strike', actorId: 'player', targetId: 'enemy' },
+    { targetPolicy: 'required', range: { maxDistance: 2 } }
+  );
+  assert.equal(outOfRange.status, 'failed');
+  assert.equal(outOfRange.reason, 'target_out_of_range');
 });
 
 test('rejects malformed or ambiguous battle setup', () => {
