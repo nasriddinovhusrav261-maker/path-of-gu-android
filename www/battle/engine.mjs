@@ -5,7 +5,7 @@
  * It does not calculate damage, costs, initiative, AI decisions, or database writes.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.3.0';
+export const BATTLE_ENGINE_VERSION = '0.4.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -26,11 +26,13 @@ const cloneState = state => ({
     body: participant.body ? { ...participant.body } : undefined,
     soul: participant.soul ? { ...participant.soul } : undefined,
     aperture: participant.aperture ? { ...participant.aperture } : undefined,
-    knowledge: participant.knowledge ? { ...participant.knowledge } : undefined
+    knowledge: participant.knowledge ? { ...participant.knowledge } : undefined,
+    resources: participant.resources ? { ...participant.resources } : undefined
   })),
   environment: { ...state.environment },
   events: state.events.map(event => ({ ...event })),
-  outcome: state.outcome ? { ...state.outcome } : null
+  outcome: state.outcome ? { ...state.outcome } : null,
+  reservations: (state.reservations ?? []).map(item => ({ ...item, costs: { ...item.costs } }))
 });
 
 function validateParticipant(participant, index) {
@@ -46,9 +48,16 @@ function validateParticipant(participant, index) {
       !['active', 'incapacitated', 'withdrawn'].includes(participant.operationalStatus)) {
     throw new TypeError(`participants[${index}].operationalStatus is invalid`);
   }
-  for (const field of ['position', 'body', 'soul', 'aperture', 'knowledge']) {
+  for (const field of ['position', 'body', 'soul', 'aperture', 'knowledge', 'resources']) {
     if (participant[field] != null && !isRecord(participant[field])) {
       throw new TypeError(`participants[${index}].${field} must be an object`);
+    }
+  }
+  if (participant.resources) {
+    for (const [resource, amount] of Object.entries(participant.resources)) {
+      if (!resource.trim() || !Number.isFinite(amount) || amount < 0) {
+        throw new TypeError(`participants[${index}].resources must contain non-negative finite balances`);
+      }
     }
   }
   if (participant.position) {
@@ -104,10 +113,12 @@ export function createBattleState({
       body: participant.body ? { ...participant.body } : undefined,
       soul: participant.soul ? { ...participant.soul } : undefined,
       aperture: participant.aperture ? { ...participant.aperture } : undefined,
-      knowledge: participant.knowledge ? { ...participant.knowledge } : undefined
+      knowledge: participant.knowledge ? { ...participant.knowledge } : undefined,
+      resources: participant.resources ? { ...participant.resources } : undefined
     })),
     environment: cloneRecord(environment, 'environment'),
     events: [],
+    reservations: [],
     outcome: null,
     createdAt,
     updatedAt: createdAt
@@ -292,6 +303,119 @@ export function resolveBattleAction(
     timestamp
   });
   next.phase = 'action_resolved';
+  next.updatedAt = timestamp;
+  return next;
+}
+
+
+/**
+ * Reserve resource costs without subtracting balances.
+ * Available balance = current balance minus all active reservations.
+ */
+export function reserveActionCosts(state, reservationId, actorId, costs, timestamp = Date.now()) {
+  if (!isRecord(state) || state.status !== 'active') throw new Error('Only an active battle can reserve costs');
+  if (typeof reservationId !== 'string' || !reservationId.trim()) throw new TypeError('reservationId is required');
+  if (typeof actorId !== 'string' || !actorId.trim()) throw new TypeError('actorId is required');
+  if (!isRecord(costs) || Object.keys(costs).length === 0) throw new TypeError('costs must be a non-empty object');
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+  if ((state.reservations ?? []).some(item => item.id === reservationId)) throw new Error('reservation id already exists');
+
+  const actor = state.participants.find(item => item.id === actorId);
+  if (!actor) throw new Error('Actor is not in this battle');
+  if (actor.operationalStatus !== 'active') throw new Error('Actor is not active');
+
+  const normalizedCosts = {};
+  for (const [resource, amount] of Object.entries(costs)) {
+    if (!resource.trim() || !Number.isFinite(amount) || amount < 0) {
+      throw new TypeError('costs must contain non-negative finite amounts');
+    }
+    const reserved = (state.reservations ?? [])
+      .filter(item => item.actorId === actorId && item.status === 'reserved')
+      .reduce((sum, item) => sum + (item.costs[resource] ?? 0), 0);
+    const balance = actor.resources?.[resource] ?? 0;
+    if (balance - reserved < amount) {
+      const error = new Error(`Insufficient resource: ${resource}`);
+      error.code = 'insufficient_resource';
+      throw error;
+    }
+    normalizedCosts[resource] = amount;
+  }
+
+  const next = cloneState(state);
+  next.reservations.push({
+    id: reservationId,
+    actorId,
+    costs: normalizedCosts,
+    status: 'reserved',
+    createdAt: timestamp
+  });
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'action_cost_reserved',
+    reservationId,
+    actorId,
+    costs: { ...normalizedCosts },
+    timestamp
+  });
+  next.updatedAt = timestamp;
+  return next;
+}
+
+/** Commit a reservation once, subtracting its balances exactly once. */
+export function commitActionCosts(state, reservationId, timestamp = Date.now()) {
+  if (!isRecord(state) || state.status !== 'active') throw new Error('Only an active battle can commit costs');
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+  const index = (state.reservations ?? []).findIndex(item => item.id === reservationId);
+  if (index < 0) throw new Error('Reservation not found');
+  if (state.reservations[index].status !== 'reserved') throw new Error('Reservation is not active');
+
+  const next = cloneState(state);
+  const reservation = next.reservations[index];
+  const actor = next.participants.find(item => item.id === reservation.actorId);
+  if (!actor) throw new Error('Reservation actor is not in this battle');
+  for (const [resource, amount] of Object.entries(reservation.costs)) {
+    const balance = actor.resources?.[resource] ?? 0;
+    if (balance < amount) throw new Error(`Resource balance changed before commit: ${resource}`);
+  }
+  for (const [resource, amount] of Object.entries(reservation.costs)) {
+    actor.resources[resource] = (actor.resources[resource] ?? 0) - amount;
+  }
+  reservation.status = 'committed';
+  reservation.settledAt = timestamp;
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'action_cost_committed',
+    reservationId,
+    actorId: reservation.actorId,
+    costs: { ...reservation.costs },
+    timestamp
+  });
+  next.updatedAt = timestamp;
+  return next;
+}
+
+/** Release a reservation without changing resource balances. */
+export function releaseActionCosts(state, reservationId, reason = 'cancelled', timestamp = Date.now()) {
+  if (!isRecord(state) || state.status !== 'active') throw new Error('Only an active battle can release costs');
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+  if (typeof reason !== 'string' || !reason.trim()) throw new TypeError('release reason is required');
+  const index = (state.reservations ?? []).findIndex(item => item.id === reservationId);
+  if (index < 0) throw new Error('Reservation not found');
+  if (state.reservations[index].status !== 'reserved') throw new Error('Reservation is not active');
+
+  const next = cloneState(state);
+  const reservation = next.reservations[index];
+  reservation.status = 'released';
+  reservation.reason = reason;
+  reservation.settledAt = timestamp;
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'action_cost_released',
+    reservationId,
+    actorId: reservation.actorId,
+    reason,
+    timestamp
+  });
   next.updatedAt = timestamp;
   return next;
 }
