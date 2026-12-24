@@ -563,9 +563,16 @@
     const catalog = window.__PATH_OF_GU_ITEM_CATALOG__;
     const allItems = catalog?.ITEMS ?? [];
     const category = has(key, "минералы") ? "mineral"
-      : has(key, "растительные") ? "plant"
+      : has(key, "растительные", "травы") ? "plant"
       : has(key, "материалы существ") ? "creature"
-      : has(key, "материалы производства") ? "processed"
+      : has(key, "материалы производства", "обработанные материалы") ? "processed"
+      : has(key, "расходные", "еда", "лекарства") ? "consumable"
+      : has(key, "инструменты", "снаряжение") ? "tool"
+      : has(key, "оружие") ? "weapon"
+      : has(key, "броня", "защита") ? "armor"
+      : has(key, "украшения", "аксессуары") ? "accessory"
+      : has(key, "артефакты", "реликвии") ? "artifact"
+      : has(key, "свитки", "талисманы") ? "scroll"
       : null;
     const items = category ? (catalog?.getItems({ category }) ?? []) : allItems;
     const selected = catalog?.getItemById(selectedCatalogItemId) ?? null;
@@ -670,6 +677,21 @@
         <p><b>Места обнаружения:</b> ${item.locations.map(escapeHtml).join(", ")}</p>
         <p><b>Использование:</b> ${item.uses.map(escapeHtml).join(", ")}</p>
         <p><b>Особенность:</b> ${escapeHtml(item.property)}</p>
+        <h4>Полное досье</h4>
+        <p><b>Внешний вид:</b> ${escapeHtml(item.dossier?.appearance)}</p>
+        <p><b>Происхождение:</b> ${escapeHtml(item.dossier?.origin)}</p>
+        <p><b>Получение:</b> ${escapeHtml(item.dossier?.acquisition)}</p>
+        <p><b>Обработка:</b> ${escapeHtml(item.dossier?.processing)}</p>
+        <p><b>Рецепты и изготовление:</b> ${escapeHtml(item.dossier?.recipes)}</p>
+        <p><b>Применение:</b> ${escapeHtml(item.dossier?.usage)}</p>
+        <p><b>Свойства:</b> ${escapeHtml(item.dossier?.properties)}</p>
+        <p><b>Ограничения и совместимость:</b> ${escapeHtml(item.dossier?.limitations)}</p>
+        <p><b>Хранение:</b> ${escapeHtml(item.dossier?.storage)}</p>
+        <p><b>Торговля:</b> ${escapeHtml(item.dossier?.economy)}</p>
+        <p><b>Ремонт и переработка:</b> ${escapeHtml(item.dossier?.maintenance)}</p>
+        <p><b>Связанные системы:</b> ${escapeHtml(item.dossier?.linked)}</p>
+        <p><b>Роль на первой горе:</b> ${escapeHtml(item.dossier?.firstMountainRole)}</p>
+        <p class="muted">${escapeHtml(item.dossier?.recipeStatus)}</p>
         <p class="muted">Это запись каталога. Предмет не добавлен в личные запасы персонажа.</p>
       </article>
     `;
