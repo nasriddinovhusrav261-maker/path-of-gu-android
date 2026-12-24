@@ -562,7 +562,11 @@
     const meat = p?.meat ?? 0;
     const catalog = window.__PATH_OF_GU_ITEM_CATALOG__;
     const allItems = catalog?.ITEMS ?? [];
-    const category = has(key, "минералы") ? "mineral" : null;
+    const category = has(key, "минералы") ? "mineral"
+      : has(key, "растительные") ? "plant"
+      : has(key, "материалы существ") ? "creature"
+      : has(key, "материалы производства") ? "processed"
+      : null;
     const items = category ? (catalog?.getItems({ category }) ?? []) : allItems;
     const selected = catalog?.getItemById(selectedCatalogItemId) ?? null;
 
@@ -604,7 +608,7 @@
         </div>
         ${selected ? renderCatalogItemDetails(selected) : ""}
         <div class="catalog-grid">
-          ${items.map(renderCatalogItem).join("")}
+          ${items.length ? items.map(renderCatalogItem).join("") : '<div class="hint-box">В этой подкатегории пока нет записей. Материалы будут добавляться по мере разработки каталога.</div>'}
         </div>
       `;
     }
