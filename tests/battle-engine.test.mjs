@@ -6,7 +6,7 @@ import {
   validateBattleAction,
   recordBattleAction,
   finishBattle,
-  evaluateInitiativeOrder,
+  evaluateInitiativeOrder,\n  createTurnQueue,\n  beginNextQueuedTurn,\n  endQueuedParticipantTurn,
   beginParticipantTurn,
   endParticipantTurn,
   setParticipantOperationalStatus,
@@ -54,7 +54,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.12.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.13.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -700,4 +700,57 @@ test('initiative ordering does not mutate battle state or begin a turn', () => {
   assert.equal(state.activeParticipantId, null);
   assert.equal(state.events.length, 0);
   assert.equal(state.turn, 1);
+});
+
+test('queued turns follow initiative order and advance rounds after all turns', () => {
+  const state = createBattleState({ id: 'queued-round-test', participants });
+  const created = createTurnQueue(state, { player: 4, enemy: 9 });
+  assert.equal(created.status, 'ready');
+  let currentState = state;
+  let queue = created.queue;
+  let next = beginNextQueuedTurn(currentState, queue, 10);
+  assert.equal(next.participantId, 'enemy');
+  assert.equal(next.queue.round, 1);
+  currentState = next.state;
+  queue = next.queue;
+  let ended = endQueuedParticipantTurn(currentState, queue, 'enemy', 11);
+  assert.equal(ended.status, 'ready');
+  currentState = ended.state;
+  queue = ended.queue;
+  next = beginNextQueuedTurn(currentState, queue, 12);
+  assert.equal(next.participantId, 'player');
+  currentState = next.state;
+  queue = next.queue;
+  ended = endQueuedParticipantTurn(currentState, queue, 'player', 13);
+  currentState = ended.state;
+  queue = ended.queue;
+  next = beginNextQueuedTurn(currentState, queue, 14);
+  assert.equal(next.participantId, 'enemy');
+  assert.equal(next.queue.round, 2);
+  assert.equal(next.state.turn, 3);
+});
+
+test('queued turns skip participants who become inactive before their turn', () => {
+  const state = createBattleState({ id: 'queued-skip-test', participants });
+  const created = createTurnQueue(state, { player: 4, enemy: 9 });
+  const enemyTurn = beginNextQueuedTurn(state, created.queue, 20);
+  const endedEnemy = endQueuedParticipantTurn(enemyTurn.state, enemyTurn.queue, 'enemy', 21);
+  const unavailable = setParticipantOperationalStatus(endedEnemy.state, 'player', 'incapacitated', 22);
+  const next = beginNextQueuedTurn(unavailable, endedEnemy.queue, 23);
+  assert.equal(next.status, 'complete');
+  assert.equal(next.reason, 'no_active_participants');
+});
+
+test('queued turn helpers reject invalid queue use and do not mutate inputs', () => {
+  const state = createBattleState({ id: 'queued-invalid-test', participants });
+  const created = createTurnQueue(state, { player: 4, enemy: 9 });
+  const snapshot = JSON.stringify(created.queue);
+  const started = beginNextQueuedTurn(state, created.queue, 30);
+  assert.equal(JSON.stringify(created.queue), snapshot);
+  assert.equal(endQueuedParticipantTurn(state, created.queue, 'player').reason,
+    'participant_does_not_own_queued_turn');
+  assert.equal(beginNextQueuedTurn(started.state, started.queue).reason,
+    'previous_turn_not_ended');
+  assert.equal(beginNextQueuedTurn(state, { round: 0, order: [], completed: [], activeParticipantId: null }).reason,
+    'invalid_turn_queue');
 });
