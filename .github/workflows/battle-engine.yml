@@ -6,6 +6,9 @@ on:
       - "battle-engine/**"
     paths:
       - "www/battle/**"
+      - "www/boot.js"
+      - "www/rich-views.js"
+      - "www/core/entry.js"
       - "tests/battle-engine.test.mjs"
       - "package.json"
       - "package-lock.json"
