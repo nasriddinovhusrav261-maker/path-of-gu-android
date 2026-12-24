@@ -10,7 +10,10 @@ import {
   endParticipantTurn,
   setParticipantOperationalStatus,
   evaluateBattleAction,
-  resolveBattleAction
+  resolveBattleAction,
+  reserveActionCosts,
+  commitActionCosts,
+  releaseActionCosts
 } from '../www/battle/engine.mjs';
 
 const participants = [
@@ -40,7 +43,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.3.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.4.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -229,4 +232,58 @@ test('rejects unknown declarative requirements rather than silently accepting th
   );
   assert.equal(result.status, 'invalid');
   assert.equal(result.reason, 'unknown_requirement');
+});
+
+test('reserves resources without subtracting balances and prevents over-reservation', () => {
+  const resourceParticipants = [
+    { ...participants[0], resources: { essence: 10, stones: 2 } },
+    participants[1]
+  ];
+  const state = createBattleState({ id: 'reserve-test', participants: resourceParticipants });
+  const reserved = reserveActionCosts(state, 'r1', 'player', { essence: 6 }, 2);
+  assert.equal(reserved.participants[0].resources.essence, 10);
+  assert.equal(reserved.reservations[0].status, 'reserved');
+  assert.throws(
+    () => reserveActionCosts(reserved, 'r2', 'player', { essence: 5 }, 3),
+    /Insufficient resource/
+  );
+  assert.equal(state.reservations.length, 0);
+});
+
+test('commits reserved costs exactly once', () => {
+  const state = createBattleState({
+    id: 'commit-test',
+    participants: [{ ...participants[0], resources: { essence: 10 } }, participants[1]]
+  });
+  const reserved = reserveActionCosts(state, 'r1', 'player', { essence: 4 }, 2);
+  const committed = commitActionCosts(reserved, 'r1', 3);
+  assert.equal(committed.participants[0].resources.essence, 6);
+  assert.equal(committed.reservations[0].status, 'committed');
+  assert.throws(() => commitActionCosts(committed, 'r1', 4), /not active/);
+  assert.equal(state.participants[0].resources.essence, 10);
+});
+
+test('releases reservations without spending resources', () => {
+  const state = createBattleState({
+    id: 'release-test',
+    participants: [{ ...participants[0], resources: { essence: 10 } }, participants[1]]
+  });
+  const reserved = reserveActionCosts(state, 'r1', 'player', { essence: 7 }, 2);
+  const released = releaseActionCosts(reserved, 'r1', 'action_interrupted', 3);
+  assert.equal(released.participants[0].resources.essence, 10);
+  assert.equal(released.reservations[0].status, 'released');
+  assert.equal(released.reservations[0].reason, 'action_interrupted');
+});
+
+test('validates resource balances and rejects negative or non-finite costs', () => {
+  assert.throws(() => createBattleState({
+    id: 'bad-resource',
+    participants: [{ ...participants[0], resources: { essence: -1 } }, participants[1]]
+  }), /resources/);
+  const state = createBattleState({
+    id: 'bad-cost',
+    participants: [{ ...participants[0], resources: { essence: 10 } }, participants[1]]
+  });
+  assert.throws(() => reserveActionCosts(state, 'r1', 'player', { essence: -1 }), /non-negative/);
+  assert.throws(() => reserveActionCosts(state, 'r1', 'player', { essence: Infinity }), /non-negative/);
 });
