@@ -4,7 +4,7 @@ This registry distinguishes historical prototypes, design records, and code pres
 
 ## Unified engine
 
-Versions v0.1.0 through v0.20.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
+Versions v0.1.0 through v0.21.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -27,7 +27,7 @@ Versions v0.1.0 through v0.20.0 are successive stages of one evolving engine on 
 | v0.17.0 | Opaque participant status-instance IDs, validation, read-only apply/remove evaluation, and explicit immutable status application/removal with events | Implemented; CI passed (GitHub Actions push and pull-request checks; tests and Android web-bundle build) |
 | v0.18.0 | Declarative apply/remove participant-status effects, sequential batch validation, and integration with action/item effect resolution | Implemented; CI passed (70 tests and Android web-bundle build) |
 | v0.19.0 | Status-source metadata, validation, immutable cloning, and source-matched status removal in direct and declarative flows | Implemented; CI passed (74 tests and Android web-bundle build) |
-| v0.20.0 | Unified read-only status lifecycle history, timestamped status events from direct/effect/action/item flows, and participant/status filters | Implemented; push CI passed (77 tests and Android web-bundle build); PR check pending |
+| v0.20.0 | Unified read-only status lifecycle history, timestamped status events from direct/effect/action/item flows, and participant/status filters | Implemented; CI passed (77 tests and Android web-bundle build) |\n| v0.21.0 | Optional status categories, category validation and cleanup, and category-filtered history | Implemented; CI pending |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -80,6 +80,15 @@ Versions v0.1.0 through v0.20.0 are successive stages of one evolving engine on 
 - Higher values sort first. Equal values retain the original participant order, giving deterministic tie handling without hidden bonuses or randomness.
 - Incapacitated and withdrawn participants are excluded; unknown IDs, missing values, and non-finite values are rejected.
 - Evaluation is read-only. It does not generate initiative values, start or advance turns, calculate speed, or define simultaneous actions. The caller selects the next participant through the existing explicit turn API.
+
+## v0.21.0 — Status categories
+
+- Added optional category metadata for status instances; legacy status IDs remain valid without categories.
+- Supported categories: `gu_effect`, `injury`, `movement_restriction`, `protection`, and `other`.
+- Direct status application and declarative status effects may assign a category.
+- Removing a status also removes its category metadata; lifecycle history preserves the category recorded at application.
+- `getParticipantStatusHistory` can filter by category.
+- Categories are descriptive metadata only; they do not apply modifiers, durations, stacking rules, or automatic expiration.
 
 ## v0.20.0 — Status lifecycle history
 
