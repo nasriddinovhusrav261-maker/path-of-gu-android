@@ -1,15 +1,15 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.8.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.9.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
- * declarative effects, Gu activation availability, and target-range evaluation.
+ * declarative effects, Gu activation availability, target-range evaluation, and explicit movement.
  *
  * It does not define damage formulas, initiative, AI decisions,
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.8.0';
+export const BATTLE_ENGINE_VERSION = '0.9.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -253,6 +253,142 @@ export function evaluateTargetRange(state, actorId, targetId, rangeDefinition = 
     maxDistance: rangeDefinition.maxDistance,
     dimensions: [...dimensions]
   };
+}
+
+
+/**
+ * Evaluate a participant move using caller-supplied movement limits and optional field bounds.
+ * Coordinates and distance remain abstract units; no speed or movement cost is inferred.
+ */
+export function evaluateParticipantMovement(
+  state,
+  participantId,
+  destination,
+  movementDefinition = {}
+) {
+  if (!isRecord(state) || state.status !== 'active') {
+    return { status: 'invalid', reason: 'battle_not_active' };
+  }
+  if (typeof participantId !== 'string' || !participantId.trim()) {
+    return { status: 'invalid', reason: 'participant_id_required' };
+  }
+  if (!isRecord(destination)) {
+    return { status: 'invalid', reason: 'destination_must_be_object' };
+  }
+  if (!isRecord(movementDefinition) ||
+      !Number.isFinite(movementDefinition.maxDistance) ||
+      movementDefinition.maxDistance < 0) {
+    return { status: 'invalid', reason: 'invalid_max_distance' };
+  }
+
+  const dimensions = movementDefinition.dimensions ?? ['x', 'y'];
+  const allowedDimensions = new Set(['x', 'y', 'elevation']);
+  if (!Array.isArray(dimensions) || dimensions.length < 2 ||
+      new Set(dimensions).size !== dimensions.length ||
+      dimensions.some(axis => !allowedDimensions.has(axis))) {
+    return { status: 'invalid', reason: 'invalid_movement_dimensions' };
+  }
+
+  const participant = state.participants.find(item => item.id === participantId);
+  if (!participant) return { status: 'invalid', reason: 'participant_not_in_battle' };
+  if (participant.operationalStatus !== 'active') {
+    return { status: 'failed', reason: 'participant_not_active' };
+  }
+  if (state.activeParticipantId && state.activeParticipantId !== participantId) {
+    return { status: 'failed', reason: 'not_active_participant' };
+  }
+  if (!participant.position) return { status: 'invalid', reason: 'position_required' };
+
+  for (const axis of dimensions) {
+    if (!Number.isFinite(participant.position[axis]) ||
+        !Number.isFinite(destination[axis])) {
+      return { status: 'invalid', reason: 'position_coordinate_required' };
+    }
+  }
+
+  const distance = Math.sqrt(dimensions.reduce(
+    (sum, axis) => sum + (destination[axis] - participant.position[axis]) ** 2,
+    0
+  ));
+  if (distance > movementDefinition.maxDistance) {
+    return {
+      status: 'failed',
+      reason: 'movement_out_of_range',
+      distance,
+      maxDistance: movementDefinition.maxDistance,
+      dimensions: [...dimensions]
+    };
+  }
+
+  const bounds = movementDefinition.bounds;
+  if (bounds != null) {
+    if (!isRecord(bounds)) return { status: 'invalid', reason: 'invalid_field_bounds' };
+    for (const axis of dimensions) {
+      const axisBounds = bounds[axis];
+      if (!isRecord(axisBounds) ||
+          !Number.isFinite(axisBounds.min) ||
+          !Number.isFinite(axisBounds.max) ||
+          axisBounds.min > axisBounds.max) {
+        return { status: 'invalid', reason: 'invalid_field_bounds' };
+      }
+      if (destination[axis] < axisBounds.min || destination[axis] > axisBounds.max) {
+        return {
+          status: 'failed',
+          reason: 'destination_outside_field',
+          axis,
+          distance,
+          maxDistance: movementDefinition.maxDistance,
+          dimensions: [...dimensions]
+        };
+      }
+    }
+  }
+
+  return {
+    status: 'ready',
+    reason: null,
+    distance,
+    maxDistance: movementDefinition.maxDistance,
+    dimensions: [...dimensions],
+    startPosition: { ...participant.position },
+    endPosition: { ...destination }
+  };
+}
+
+/** Apply a validated move immutably and record its explicit start and end positions. */
+export function moveParticipant(
+  state,
+  participantId,
+  destination,
+  movementDefinition = {},
+  timestamp = Date.now()
+) {
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be a finite number');
+  const evaluation = evaluateParticipantMovement(
+    state, participantId, destination, movementDefinition
+  );
+  if (evaluation.status !== 'ready') {
+    const error = new Error(`Participant movement is not ready: ${evaluation.reason}`);
+    error.code = evaluation.reason;
+    throw error;
+  }
+
+  const next = cloneState(state);
+  const participant = next.participants.find(item => item.id === participantId);
+  participant.position = { ...participant.position, ...destination };
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'participant_moved',
+    participantId,
+    startPosition: evaluation.startPosition,
+    endPosition: { ...participant.position },
+    distance: evaluation.distance,
+    dimensions: [...evaluation.dimensions],
+    timestamp
+  });
+  next.phase = 'movement_resolved';
+  next.updatedAt = timestamp;
+  return next;
 }
 
 const ACTION_REQUIREMENTS = new Set([
