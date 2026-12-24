@@ -1,7 +1,7 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.20.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.21.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
  * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, unified turn-action evaluation, and basic item inventory and use.
  *
@@ -9,7 +9,7 @@
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.20.0';
+export const BATTLE_ENGINE_VERSION = '0.21.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -88,6 +88,12 @@ function validateParticipant(participant, index) {
   }
   if (participant.statuses && new Set(participant.statuses).size !== participant.statuses.length) {
     throw new TypeError(`participants[${index}].statuses must not contain duplicate status instance ids`);
+  }
+  if (participant.statusCategories != null &&
+      (!isRecord(participant.statusCategories) ||
+       Object.entries(participant.statusCategories).some(([statusId, category]) =>
+         !(participant.statuses ?? []).includes(statusId) || !validateStatusCategory(category)))) {
+    throw new TypeError(`participants[${index}].statusCategories must map existing status IDs to supported categories`);
   }
   if (participant.statusSources != null && !Array.isArray(participant.statusSources)) {
     throw new TypeError(`participants[${index}].statusSources must be an array`);
@@ -181,7 +187,9 @@ export function createBattleState({
       items: participant.items ? participant.items.map(item => ({ ...item })) : [],
       guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {},
       statuses: participant.statuses ? [...participant.statuses] : [],
-      statusSources: participant.statusSources ? participant.statusSources.map(source => ({ ...source })) : []
+      statusCategories: participant.statusCategories ? { ...participant.statusCategories } : {},
+      statusSources: participant.statusSources ? participant.statusSources.map(source => ({ ...source })) : [],
+      statusCategories: participant.statusCategories ? { ...participant.statusCategories } : {}
     })),
     environment: cloneRecord(environment, 'environment'),
     events: [],
@@ -727,12 +735,19 @@ export function evaluateBattleAction(state, action, definition = {}) {
 const EFFECT_PARTICIPANT_FIELDS = new Set(['body', 'soul', 'aperture', 'knowledge']);
 const EFFECT_TYPES = new Set(['set_participant_field', 'set_environment_field', 'apply_participant_status', 'remove_participant_status']);
 
+const STATUS_CATEGORIES = new Set(['gu_effect', 'injury', 'movement_restriction', 'protection', 'other']);
+
+function validateStatusCategory(category) {
+  return typeof category === 'string' && STATUS_CATEGORIES.has(category);
+}
+
 function validateEffect(effect, state) {
   if (!isRecord(effect) || !EFFECT_TYPES.has(effect.type)) return 'unsupported_effect';
   if (effect.type === 'apply_participant_status' || effect.type === 'remove_participant_status') {
     if (typeof effect.participantId !== 'string' ||
         !state.participants.some(item => item.id === effect.participantId)) return 'effect_participant_not_found';
     if (typeof effect.statusInstanceId !== 'string' || !effect.statusInstanceId.trim()) return 'invalid_status_instance_id';
+    if (effect.category != null && !validateStatusCategory(effect.category)) return 'invalid_status_category';
     if (effect.source != null && (!isRecord(effect.source) ||
         !['gu', 'item', 'battle_action', 'environment', 'other'].includes(effect.source.type) ||
         typeof effect.source.id !== 'string' || !effect.source.id.trim())) return 'invalid_status_source';
@@ -757,7 +772,8 @@ export function validateBattleEffects(state, effects) {
   const statusSnapshot = new Map(state.participants.map(participant => [
     participant.id, {
       statuses: [...(participant.statuses ?? [])],
-      sources: (participant.statusSources ?? []).map(source => ({ ...source }))
+      sources: (participant.statusSources ?? []).map(source => ({ ...source })),
+      categories: { ...(participant.statusCategories ?? {}) }
     }
   ]));
   for (let index = 0; index < effects.length; index += 1) {
@@ -781,12 +797,14 @@ export function validateBattleEffects(state, effects) {
       }
       if (effect.type === 'apply_participant_status') {
         snapshot.statuses.push(effect.statusInstanceId);
+        if (effect.category) snapshot.categories[effect.statusInstanceId] = effect.category;
         if (effect.source) snapshot.sources.push({
           statusInstanceId: effect.statusInstanceId, type: effect.source.type, id: effect.source.id
         });
       } else {
         snapshot.statuses = snapshot.statuses.filter(id => id !== effect.statusInstanceId);
         snapshot.sources = snapshot.sources.filter(source => source.statusInstanceId !== effect.statusInstanceId);
+        delete snapshot.categories[effect.statusInstanceId];
       }
     }
   }
@@ -814,6 +832,10 @@ export function applyBattleEffects(state, effects, timestamp = Date.now()) {
       const participant = next.participants.find(item => item.id === effect.participantId);
       participant.statuses ??= [];
       participant.statuses.push(effect.statusInstanceId);
+      if (effect.category) {
+        participant.statusCategories ??= {};
+        participant.statusCategories[effect.statusInstanceId] = effect.category;
+      }
       if (effect.source) {
         participant.statusSources ??= [];
         participant.statusSources.push({
@@ -832,6 +854,7 @@ export function applyBattleEffects(state, effects, timestamp = Date.now()) {
       participant.statuses = (participant.statuses ?? []).filter(id => id !== effect.statusInstanceId);
       participant.statusSources = (participant.statusSources ?? [])
         .filter(source => source.statusInstanceId !== effect.statusInstanceId);
+      if (participant.statusCategories) delete participant.statusCategories[effect.statusInstanceId];
       next.events.push({
         id: next.events.length + 1, type: 'participant_status_removed',
         participantId: effect.participantId, statusInstanceId: effect.statusInstanceId,
@@ -1441,6 +1464,9 @@ export function getParticipantStatusHistory(state, filters = {}) {
     throw new TypeError('state must contain an events array');
   }
   if (!isRecord(filters)) throw new TypeError('filters must be an object');
+  if (filters.category != null && !validateStatusCategory(filters.category)) {
+    throw new TypeError('filters.category must be a supported status category');
+  }
   for (const field of ['participantId', 'statusInstanceId']) {
     if (filters[field] != null &&
         (typeof filters[field] !== 'string' || !filters[field].trim())) {
@@ -1451,7 +1477,8 @@ export function getParticipantStatusHistory(state, filters = {}) {
     .filter(event =>
       ['participant_status_applied', 'participant_status_removed'].includes(event.type) &&
       (filters.participantId == null || event.participantId === filters.participantId) &&
-      (filters.statusInstanceId == null || event.statusInstanceId === filters.statusInstanceId)
+      (filters.statusInstanceId == null || event.statusInstanceId === filters.statusInstanceId),
+      (filters.category == null || event.category === filters.category)
     )
     .map(event => ({ ...event, source: event.source ? { ...event.source } : null }));
 }
@@ -1496,9 +1523,10 @@ function validateStatusSource(source) {
   return { type: source.type, id: source.id };
 }
 
-function changeParticipantStatus(state, participantId, statusInstanceId, operation, timestamp, source) {
+function changeParticipantStatus(state, participantId, statusInstanceId, operation, timestamp, source, category) {
   if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
   const normalizedSource = validateStatusSource(source);
+  if (category != null && !validateStatusCategory(category)) throw new TypeError('unsupported status category');
   const evaluation = evaluateStatusChange(state, participantId, statusInstanceId, operation);
   if (evaluation.status !== 'ready') {
     const error = new Error(`Status change is not ready: ${evaluation.reason}`);
@@ -1510,6 +1538,10 @@ function changeParticipantStatus(state, participantId, statusInstanceId, operati
   participant.statuses ??= [];
   if (operation === 'apply') {
     participant.statuses.push(statusInstanceId);
+    if (category) {
+      participant.statusCategories ??= {};
+      participant.statusCategories[statusInstanceId] = category;
+    }
     if (normalizedSource) {
       participant.statusSources ??= [];
       participant.statusSources.push({ statusInstanceId, ...normalizedSource });
@@ -1522,6 +1554,7 @@ function changeParticipantStatus(state, participantId, statusInstanceId, operati
       throw error;
     }
     participant.statuses = participant.statuses.filter(id => id !== statusInstanceId);
+    if (participant.statusCategories) delete participant.statusCategories[statusInstanceId];
     participant.statusSources = (participant.statusSources ?? []).filter(item => item.statusInstanceId !== statusInstanceId);
   }
   next.events.push({
@@ -1530,6 +1563,7 @@ function changeParticipantStatus(state, participantId, statusInstanceId, operati
     participantId,
     statusInstanceId,
     source: normalizedSource,
+    category: operation === 'apply' ? (category ?? null) : null,
     timestamp
   });
   next.phase = operation === 'apply' ? 'status_applied' : 'status_removed';
@@ -1537,8 +1571,8 @@ function changeParticipantStatus(state, participantId, statusInstanceId, operati
   return next;
 }
 
-export function applyParticipantStatus(state, participantId, statusInstanceId, timestamp = Date.now(), source = null) {
-  return changeParticipantStatus(state, participantId, statusInstanceId, 'apply', timestamp, source);
+export function applyParticipantStatus(state, participantId, statusInstanceId, timestamp = Date.now(), source = null, category = null) {
+  return changeParticipantStatus(state, participantId, statusInstanceId, 'apply', timestamp, source, category);
 }
 
 export function removeParticipantStatus(state, participantId, statusInstanceId, timestamp = Date.now(), source = null) {
