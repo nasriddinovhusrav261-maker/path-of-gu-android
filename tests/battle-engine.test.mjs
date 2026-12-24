@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BATTLE_ENGINE_VERSION,
+  evaluateItemUse,
+  consumeBattleItem,
   evaluateTurnAction,
   createBattleState,
   validateBattleAction,
@@ -58,7 +60,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.14.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.15.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -825,11 +827,78 @@ test('unified turn action dispatcher explicitly rejects unsupported item use', (
   const state = beginParticipantTurn(createBattleState({ id: 'turn-dispatch-item', participants }), 'player', 1);
   assert.equal(evaluateTurnAction(state, {
     kind: 'item_use', actorId: 'player', itemId: 'unknown-item'
-  }).reason, 'item_use_not_implemented');
+  }).reason, 'item_not_owned_or_insufficient_quantity');
 });
 
 test('unified turn action dispatcher rejects malformed and unknown action kinds', () => {
   const state = beginParticipantTurn(createBattleState({ id: 'turn-dispatch-invalid', participants }), 'player', 1);
   assert.equal(evaluateTurnAction(state, { kind: 'battle_action', actorId: 'player', action: { type: 'strike', actorId: 'enemy' } }).reason, 'battle_action_actor_mismatch');
   assert.equal(evaluateTurnAction(state, { kind: 'teleport', actorId: 'player' }).reason, 'unsupported_turn_action_kind');
+});
+
+
+test('participant item inventories validate ids and positive stack quantities', () => {
+  assert.throws(() => createBattleState({ id: 'bad-item-inventory', participants: [
+    { ...participants[0], items: [{ id: 'herb', quantity: 0 }] }, participants[1]
+  ] }), /positive integer quantities/);
+  assert.throws(() => createBattleState({ id: 'duplicate-item-inventory', participants: [
+    { ...participants[0], items: [{ id: 'herb', quantity: 1 }, { id: 'herb', quantity: 2 }] }, participants[1]
+  ] }), /duplicate item ids/);
+});
+
+test('item use evaluation checks ownership and requested quantity without mutation', () => {
+  const state = createBattleState({ id: 'item-evaluation', participants: [
+    { ...participants[0], items: [{ id: 'herb', quantity: 3 }] }, participants[1]
+  ] });
+  const ready = evaluateItemUse(state, { actorId: 'player', itemId: 'herb', quantity: 2 });
+  assert.equal(ready.status, 'ready');
+  assert.equal(ready.available, 3);
+  assert.equal(evaluateItemUse(state, { actorId: 'player', itemId: 'herb', quantity: 4 }).reason,
+    'item_not_owned_or_insufficient_quantity');
+  assert.equal(state.participants[0].items[0].quantity, 3);
+});
+
+test('item use evaluation rejects malformed item ids and quantities', () => {
+  const state = createBattleState({ id: 'item-invalid-input', participants });
+  assert.equal(evaluateItemUse(state, { actorId: 'player', itemId: '' }).reason, 'item_id_required');
+  assert.equal(evaluateItemUse(state, { actorId: 'player', itemId: 'herb', quantity: 0 }).reason,
+    'item_quantity_must_be_positive_integer');
+});
+
+test('unified turn action dispatcher evaluates owned item stacks only on active turn', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'item-turn-dispatch', participants: [
+    { ...participants[0], items: [{ id: 'herb', quantity: 2 }] }, participants[1]
+  ] }), 'player', 1);
+  const ready = evaluateTurnAction(state, { kind: 'item_use', actorId: 'player', itemId: 'herb' });
+  assert.equal(ready.status, 'ready');
+  assert.equal(evaluateTurnAction(state, { kind: 'item_use', actorId: 'player', itemId: 'missing' }).status,
+    'failed');
+});
+
+test('confirmed item consumption decrements stacks immutably and records an event', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'item-consume', participants: [
+    { ...participants[0], items: [{ id: 'herb', quantity: 3 }, { id: 'pill', quantity: 1 }] },
+    participants[1]
+  ] }), 'player', 1);
+  const next = consumeBattleItem(state, 'player', 'herb', 2, 10);
+  assert.deepEqual(next.participants[0].items, [{ id: 'herb', quantity: 1 }, { id: 'pill', quantity: 1 }]);
+  assert.equal(next.events.at(-1).type, 'battle_item_consumed');
+  assert.equal(next.events.at(-1).remaining, 1);
+  assert.equal(state.participants[0].items[0].quantity, 3);
+});
+
+test('confirmed item consumption removes an empty stack and rejects insufficient stock', () => {
+  const state = beginParticipantTurn(createBattleState({ id: 'item-remove-stack', participants: [
+    { ...participants[0], items: [{ id: 'herb', quantity: 1 }] }, participants[1]
+  ] }), 'player', 1);
+  const next = consumeBattleItem(state, 'player', 'herb', 1, 11);
+  assert.deepEqual(next.participants[0].items, []);
+  assert.throws(() => consumeBattleItem(state, 'player', 'herb', 2), /not ready/);
+});
+
+test('item consumption requires the active participant turn', () => {
+  const state = createBattleState({ id: 'item-wrong-turn', participants: [
+    { ...participants[0], items: [{ id: 'herb', quantity: 1 }] }, participants[1]
+  ] });
+  assert.throws(() => consumeBattleItem(state, 'player', 'herb'), /active participant/);
 });

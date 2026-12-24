@@ -1,15 +1,15 @@
 /**
  * Path of Gu — Battle Engine.
  *
- * This module contains the accumulated v0.1.0–v0.14.0 foundation:
+ * This module contains the accumulated v0.1.0–v0.15.0 foundation:
  * battle state, explicit turns, action evaluation, resource reservations,
- * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, and unified turn-action evaluation.
+ * declarative effects, Gu activation availability, target-range evaluation, movement, line of sight, initiative ordering, and round-based turn queues, unified turn-action evaluation, and basic item inventory and use.
  *
  * It does not define damage formulas, initiative values, AI decisions,
  * Gu-specific power formulas, or database persistence.
  */
 
-export const BATTLE_ENGINE_VERSION = '0.14.0';
+export const BATTLE_ENGINE_VERSION = '0.15.0';
 
 const isRecord = value =>
   value !== null && typeof value === 'object' && !Array.isArray(value);
@@ -33,6 +33,7 @@ const cloneState = state => ({
     knowledge: participant.knowledge ? { ...participant.knowledge } : undefined,
     resources: participant.resources ? { ...participant.resources } : undefined,
     gu: participant.gu ? [...participant.gu] : undefined,
+    items: participant.items ? participant.items.map(item => ({ ...item })) : [],
     guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {}
   })),
   environment: { ...state.environment },
@@ -64,6 +65,19 @@ function validateParticipant(participant, index) {
   }
   if (participant.gu && new Set(participant.gu).size !== participant.gu.length) {
     throw new TypeError(`participants[${index}].gu must not contain duplicate Gu ids`);
+  }
+  if (participant.items != null && !Array.isArray(participant.items)) {
+    throw new TypeError(`participants[${index}].items must be an array`);
+  }
+  const itemIds = (participant.items ?? []).map(item => {
+    if (!isRecord(item) || typeof item.id !== 'string' || !item.id.trim() ||
+        !Number.isSafeInteger(item.quantity) || item.quantity < 1) {
+      throw new TypeError(`participants[${index}].items must contain item ids and positive integer quantities`);
+    }
+    return item.id;
+  });
+  if (new Set(itemIds).size !== itemIds.length) {
+    throw new TypeError(`participants[${index}].items must not contain duplicate item ids`);
   }
   if (participant.guAvailability != null && !isRecord(participant.guAvailability)) {
     throw new TypeError(`participants[${index}].guAvailability must be an object`);
@@ -136,6 +150,7 @@ export function createBattleState({
       knowledge: participant.knowledge ? { ...participant.knowledge } : undefined,
       resources: participant.resources ? { ...participant.resources } : undefined,
       gu: participant.gu ? [...participant.gu] : undefined,
+      items: participant.items ? participant.items.map(item => ({ ...item })) : [],
       guAvailability: participant.guAvailability ? { ...participant.guAvailability } : {}
     })),
     environment: cloneRecord(environment, 'environment'),
@@ -1203,6 +1218,67 @@ export function setGuAvailability(state, participantId, guId, status, reason = n
  * action.kind: battle_action | movement | movement_path | gu_activation | end_turn.
  * Item use is intentionally rejected until an item inventory/consumption model exists.
  */
+
+/**
+ * Check that an active participant owns enough copies of an item.
+ * Inventory entries are stacks keyed by item id; no item effects are inferred.
+ */
+export function evaluateItemUse(state, { actorId, itemId, quantity = 1 } = {}) {
+  const base = validateBattleAction(state, { type: 'use_item', actorId });
+  if (!base.valid) return { status: 'invalid', reason: base.reason, checks: [] };
+  if (typeof itemId !== 'string' || !itemId.trim()) {
+    return { status: 'invalid', reason: 'item_id_required', checks: [] };
+  }
+  if (!Number.isSafeInteger(quantity) || quantity < 1) {
+    return { status: 'invalid', reason: 'item_quantity_must_be_positive_integer', checks: [] };
+  }
+  const actor = state.participants.find(item => item.id === actorId);
+  const stack = (actor.items ?? []).find(item => item.id === itemId);
+  const available = stack?.quantity ?? 0;
+  const checks = [{ requirement: 'item_owned_and_available', passed: available >= quantity }];
+  if (available < quantity) {
+    return { status: 'failed', reason: 'item_not_owned_or_insufficient_quantity', checks, itemId, quantity, available };
+  }
+  return { status: 'ready', reason: null, checks, itemId, quantity, available };
+}
+
+/**
+ * Consume a caller-confirmed quantity of an owned item.
+ * This operation only changes inventory and records an event; it applies no item effects.
+ */
+export function consumeBattleItem(state, actorId, itemId, quantity = 1, timestamp = Date.now()) {
+  if (!isRecord(state) || state.status !== 'active') throw new Error('Only an active battle can consume items');
+  if (typeof actorId !== 'string' || !actorId.trim()) throw new TypeError('actorId is required');
+  if (state.activeParticipantId !== actorId) throw new Error('Only the active participant can use an item');
+  if (!Number.isSafeInteger(quantity) || quantity < 1) throw new TypeError('quantity must be a positive integer');
+  if (typeof itemId !== 'string' || !itemId.trim()) throw new TypeError('itemId is required');
+  if (!Number.isFinite(timestamp)) throw new TypeError('timestamp must be finite');
+  const evaluation = evaluateItemUse(state, { actorId, itemId, quantity });
+  if (evaluation.status !== 'ready') {
+    const error = new Error(`Item use is not ready: ${evaluation.reason}`);
+    error.code = evaluation.reason;
+    throw error;
+  }
+  const next = cloneState(state);
+  const actor = next.participants.find(item => item.id === actorId);
+  const stack = actor.items.find(item => item.id === itemId);
+  const remaining = stack.quantity - quantity;
+  if (remaining === 0) actor.items = actor.items.filter(item => item.id !== itemId);
+  else stack.quantity = remaining;
+  next.events.push({
+    id: next.events.length + 1,
+    type: 'battle_item_consumed',
+    actorId,
+    itemId,
+    quantity,
+    remaining,
+    timestamp
+  });
+  next.phase = 'item_consumed';
+  next.updatedAt = timestamp;
+  return next;
+}
+
 export function evaluateTurnAction(state, action, definitions = {}) {
   if (!isRecord(state) || state.status !== 'active') {
     return { status: 'invalid', reason: 'battle_not_active' };
@@ -1262,7 +1338,12 @@ export function evaluateTurnAction(state, action, definitions = {}) {
       break;
     }
     case 'item_use':
-      return { status: 'invalid', reason: 'item_use_not_implemented', kind: action.kind, actorId: action.actorId };
+      evaluation = evaluateItemUse(state, {
+        actorId: action.actorId,
+        itemId: action.itemId,
+        quantity: action.quantity ?? 1
+      });
+      break;
     default:
       return { status: 'invalid', reason: 'unsupported_turn_action_kind', kind: action.kind, actorId: action.actorId };
   }
