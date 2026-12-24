@@ -4,7 +4,7 @@ This registry distinguishes historical prototypes, design records, and code pres
 
 ## Unified engine
 
-Versions v0.1.0 through v0.16.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
+Versions v0.1.0 through v0.17.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -24,6 +24,7 @@ Versions v0.1.0 through v0.16.0 are successive stages of one evolving engine on 
 | v0.14.0 | Unified turn-owned evaluation for standard actions, movement, routes, Gu activation, and queued turn completion | Implemented; CI passed (53 tests and Android web-bundle build) |
 | v0.15.0 | Participant item stacks, ownership/quantity checks, unified item-use eligibility, and explicit immutable item consumption | Implemented; CI passed |
 | v0.16.0 | Validated item-effect application and item consumption in one immutable resolution operation | Implemented; CI passed (64 tests and Android web-bundle build) |
+| v0.17.0 | Opaque participant status-instance IDs, validation, read-only apply/remove evaluation, and explicit immutable status application/removal with events | Implemented; CI passed (GitHub Actions push and pull-request checks; tests and Android web-bundle build) |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -76,6 +77,13 @@ Versions v0.1.0 through v0.16.0 are successive stages of one evolving engine on 
 - Higher values sort first. Equal values retain the original participant order, giving deterministic tie handling without hidden bonuses or randomness.
 - Incapacitated and withdrawn participants are excluded; unknown IDs, missing values, and non-finite values are rejected.
 - Evaluation is read-only. It does not generate initiative values, start or advance turns, calculate speed, or define simultaneous actions. The caller selects the next participant through the existing explicit turn API.
+
+## v0.17.0 — Participant status-instance framework
+
+- Participants may have an optional `statuses` array of unique, non-empty status-instance IDs; it defaults to an empty array.
+- `evaluateStatusChange` checks whether an explicit `apply` or `remove` operation is valid without changing state.
+- `applyParticipantStatus` and `removeParticipantStatus` perform explicit immutable updates and record corresponding events.
+- IDs represent instance identity only. This version does not define status duration, stacking rules, gameplay modifiers, effects, automatic expiration, or status meanings.
 
 ## v0.16.0 — Item-use resolution
 
