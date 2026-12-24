@@ -5,7 +5,7 @@ import {
   evaluateItemUse,
   consumeBattleItem,
   evaluateStatusChange,
-  getParticipantStatusHistory,
+  getParticipantStatusHistory,\n  getParticipantStatuses,\n  summarizeParticipantStatuses,
   applyParticipantStatus,
   removeParticipantStatus,
   resolveBattleItemUse,
@@ -65,7 +65,7 @@ test('creates a neutral battle state without inventing combat statistics', () =>
     createdAt: 100
   });
 
-  assert.equal(BATTLE_ENGINE_VERSION, '0.21.0');
+  assert.equal(BATTLE_ENGINE_VERSION, '0.22.0');
   assert.equal(state.status, 'active');
   assert.equal(state.phase, 'awaiting_action');
   assert.equal(state.turn, 1);
@@ -1096,6 +1096,45 @@ test('status sources are recorded, cloned, and can be matched when removing a st
   assert.deepEqual(applied.participants[0].statusSources, [{
     statusInstanceId: 'burn-source-1', type: 'gu', id: 'fire-worm'
   }]);
+});
+
+test('active status snapshots group and count category metadata without mutating state', () => {
+  const state = createBattleState({ id: 'status-summary', participants: [
+    { ...participants[0], statuses: ['burn-1', 'slow-1', 'legacy-1'],
+      statusCategories: { 'burn-1': 'gu_effect', 'slow-1': 'movement_restriction' },
+      statusSources: [{ statusInstanceId: 'burn-1', type: 'gu', id: 'fire-worm' }] },
+    participants[1]
+  ] });
+  const before = structuredClone(state);
+  assert.deepEqual(getParticipantStatuses(state, 'player'), [
+    { statusInstanceId: 'burn-1', category: 'gu_effect', source: { type: 'gu', id: 'fire-worm' } },
+    { statusInstanceId: 'slow-1', category: 'movement_restriction', source: null },
+    { statusInstanceId: 'legacy-1', category: null, source: null }
+  ]);
+  assert.deepEqual(summarizeParticipantStatuses(state, 'player'), {
+    participantId: 'player',
+    total: 3,
+    byCategory: { gu_effect: 1, movement_restriction: 1, uncategorized: 1 },
+    groups: {
+      gu_effect: [{ statusInstanceId: 'burn-1', category: 'gu_effect',
+        source: { type: 'gu', id: 'fire-worm' } }],
+      movement_restriction: [{ statusInstanceId: 'slow-1', category: 'movement_restriction', source: null }],
+      uncategorized: [{ statusInstanceId: 'legacy-1', category: null, source: null }]
+    }
+  });
+  const snapshot = getParticipantStatuses(state, 'player');
+  snapshot[0].source.id = 'changed';
+  assert.equal(state.participants[0].statusSources[0].id, 'fire-worm');
+  assert.deepEqual(state, before);
+});
+
+test('active status summary handles no statuses and rejects invalid participant references', () => {
+  const state = createBattleState({ id: 'empty-status-summary', participants });
+  assert.deepEqual(summarizeParticipantStatuses(state, 'player'), {
+    participantId: 'player', total: 0, byCategory: {}, groups: {}
+  });
+  assert.throws(() => getParticipantStatuses(state, ''), /participantId/);
+  assert.throws(() => summarizeParticipantStatuses(state, 'missing'), /not found/);
 });
 
 test('status source metadata rejects malformed, duplicate, and orphan records', () => {
