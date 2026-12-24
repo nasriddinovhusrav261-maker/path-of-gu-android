@@ -15,7 +15,7 @@ Versions v0.1.0 through v0.9.0 are successive stages of one evolving engine on `
 | v0.5.0 | Allowlisted declarative effects; full-batch validation; atomic application on successful resolution | Implemented; CI passed |
 | v0.6.0 | Gu inventory IDs and read-only activation eligibility checks using ownership and available declared resources | Implemented; CI passed |
 | v0.7.0 | Explicit Gu availability states; activation rejects temporarily unavailable Gu; explicit reactivation | Implemented; CI passed |
-| v0.8.0 | Coordinate-based target distance and optional action-range enforcement using caller-supplied dimensions and maximum distance | Implemented; CI passed |\n| v0.9.0 | Explicit participant movement, caller-supplied distance limits, optional field bounds, immutable position updates and movement events | Implemented; CI pending |
+| v0.8.0 | Coordinate-based target distance and optional action-range enforcement using caller-supplied dimensions and maximum distance | Implemented; CI passed |\n| v0.9.0 | Explicit participant movement, caller-supplied distance limits, optional field bounds, immutable position updates and movement events | Implemented; CI passed |
 
 ## v0.6.0 — Gu activation eligibility
 
