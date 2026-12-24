@@ -4,7 +4,7 @@ This registry distinguishes historical prototypes, design records, and code pres
 
 ## Unified engine
 
-Versions v0.1.0 through v0.9.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
+Versions v0.1.0 through v0.10.0 are successive stages of one evolving engine on `battle-engine/integration`. They are not separate engines. The current implementation contains the accumulated work; earlier version labels remain as historical checkpoints.
 
 | Version | Scope | Repository status |
 |---|---|---|
@@ -16,6 +16,7 @@ Versions v0.1.0 through v0.9.0 are successive stages of one evolving engine on `
 | v0.6.0 | Gu inventory IDs and read-only activation eligibility checks using ownership and available declared resources | Implemented; CI passed |
 | v0.7.0 | Explicit Gu availability states; activation rejects temporarily unavailable Gu; explicit reactivation | Implemented; CI passed |
 | v0.8.0 | Coordinate-based target distance and optional action-range enforcement using caller-supplied dimensions and maximum distance | Implemented; CI passed |\n| v0.9.0 | Explicit participant movement, caller-supplied distance limits, optional field bounds, immutable position updates and movement events | Implemented; CI passed |
+| v0.10.0 | Multi-point movement routes, total segment-distance checks, caller-supplied rectangular obstacles, route-blockage detection and immutable path application | Implemented; CI pending |
 
 ## v0.6.0 — Gu activation eligibility
 
@@ -46,6 +47,14 @@ Versions v0.1.0 through v0.9.0 are successive stages of one evolving engine on `
 - The default movement dimensions are `x` and `y`; callers may explicitly include `elevation`.
 - Coordinates and distances remain abstract units. No speed, movement cost, terrain effects, obstacles, pathfinding, or automatic turn consumption is defined.
 - The movement API does not select whose turn begins or ends.
+
+## v0.10.0 — Multi-point movement paths
+
+- `evaluateMovementPath` checks a route made of one or more caller-supplied waypoints, beginning at the participant's current position.
+- The route distance is the sum of its straight-line segments and is compared with a caller-supplied maximum distance.
+- Optional obstacles are axis-aligned rectangles in the `x`/`y` plane. A route segment touching or crossing an obstacle is blocked; obstacle IDs are returned when supplied.
+- Optional field bounds are checked for every waypoint. `moveParticipantAlongPath` applies only a ready route, updates the final position immutably, and records all waypoints in the event log.
+- No grid, collision radius, terrain, pathfinding around obstacles, speed, movement cost, or automatic turn consumption is assumed. The caller supplies the route and any obstacle geometry.
 
 ## Current effect-model boundaries
 
