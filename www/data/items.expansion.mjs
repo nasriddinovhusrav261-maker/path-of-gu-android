@@ -9,7 +9,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -42,7 +42,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: настои и мази.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -54,7 +54,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -87,7 +87,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследование эссенции.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -99,7 +99,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -132,7 +132,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: алхимические исследования.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -144,7 +144,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -177,7 +177,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: растительные составы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -189,7 +189,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -222,7 +222,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: декоративные и алхимические составы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -234,7 +234,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -267,7 +267,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: травяные смеси.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -279,7 +279,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -312,7 +312,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: связующие и растительные смеси.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -324,7 +324,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -357,7 +357,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследовательские образцы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -369,7 +369,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -402,7 +402,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: красители и исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -414,7 +414,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -447,7 +447,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: пища и торговля.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -459,7 +459,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -492,7 +492,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: декоративные составы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -504,7 +504,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -537,7 +537,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: подстилки и ремесленные смеси.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -549,7 +549,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -582,7 +582,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследовательские составы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -594,7 +594,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -627,7 +627,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: пищевые приправы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -639,7 +639,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -672,7 +672,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: чайные смеси.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -684,7 +684,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -717,7 +717,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследовательские настои.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -729,7 +729,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -762,7 +762,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: настои и исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -774,7 +774,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -807,7 +807,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: пищевое исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -819,7 +819,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -852,7 +852,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследование токсичных растений.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -864,7 +864,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -897,7 +897,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: пища и сиропы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -909,7 +909,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -942,7 +942,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: редкие растительные смеси.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -954,7 +954,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -987,7 +987,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: декоративные и травяные составы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -999,7 +999,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1032,7 +1032,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: красители и исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -1044,7 +1044,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1077,7 +1077,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: пигменты.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -1089,7 +1089,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1122,7 +1122,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -1134,7 +1134,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1167,7 +1167,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: верёвки и растительные смеси.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -1179,7 +1179,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1212,7 +1212,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: ткань и шнуры.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -1224,7 +1224,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1257,7 +1257,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: дубильные и ремесленные составы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -1269,7 +1269,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1302,7 +1302,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: контейнеры и исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -1314,7 +1314,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1347,7 +1347,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: пигменты.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -1359,7 +1359,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1392,7 +1392,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: пищевое исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -1404,7 +1404,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1437,7 +1437,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследовательские смеси.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -1449,7 +1449,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1482,7 +1482,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: доски и ароматические составы.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -1494,7 +1494,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1527,7 +1527,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: смола и лак.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -1539,7 +1539,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1572,7 +1572,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: шнуры и хозяйственные изделия.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -1584,7 +1584,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1617,7 +1617,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -1629,7 +1629,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1662,7 +1662,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: пищевое исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -1674,7 +1674,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1707,7 +1707,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -1719,7 +1719,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1752,7 +1752,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: исследовательские проекты.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -1764,7 +1764,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Легендарная",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Туманные склоны",
@@ -1797,7 +1797,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Связь местной флоры с направлением: посадка и исследование.",
       "recipeStatus": "Точные рецепты, эффекты и сроки хранения требуют утверждения.",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Легендарная"
     }
   },
@@ -1809,7 +1809,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -1841,7 +1841,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Лесные опушки и горные тропы",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -1853,7 +1853,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -1885,7 +1885,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Склоны и охотничьи участки",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -1897,7 +1897,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -1929,7 +1929,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Лес и каменистые тропы",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -1941,7 +1941,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -1973,7 +1973,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Каменистые склоны",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -1985,7 +1985,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2017,7 +2017,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Верхние склоны",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2029,7 +2029,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2061,7 +2061,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Пещеры и каменистые участки",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2073,7 +2073,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2105,7 +2105,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Пещеры и склоны",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2117,7 +2117,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2149,7 +2149,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие участки первой горы",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2161,7 +2161,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2193,7 +2193,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Склоны и лесные переходы",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2205,7 +2205,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2237,7 +2237,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Каменистые склоны",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2249,7 +2249,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2281,7 +2281,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Пещерные ходы и склоны",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2293,7 +2293,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2325,7 +2325,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Пещерные ходы",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2337,7 +2337,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2369,7 +2369,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Каменистые склоны",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2381,7 +2381,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2413,7 +2413,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Охотничьи участки",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2425,7 +2425,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2457,7 +2457,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие участки горы",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2469,7 +2469,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2501,7 +2501,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Верхние склоны",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2513,7 +2513,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2545,7 +2545,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие находки и обмен",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2557,7 +2557,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2589,7 +2589,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Тёмные лесные участки и пещеры",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2601,7 +2601,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2633,7 +2633,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие горные находки",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2645,7 +2645,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2677,7 +2677,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие находки первой горы",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -2689,7 +2689,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2721,7 +2721,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Горные тропы",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -2733,7 +2733,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2765,7 +2765,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Скалистые участки",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -2777,7 +2777,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2809,7 +2809,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Мастерские и находки",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -2821,7 +2821,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2853,7 +2853,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Лесные тропы",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -2865,7 +2865,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2897,7 +2897,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Охотничьи участки",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -2909,7 +2909,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2941,7 +2941,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Высокие склоны",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -2953,7 +2953,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -2985,7 +2985,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Каменистые участки",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -2997,7 +2997,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3029,7 +3029,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Пещерные и болотистые участки",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -3041,7 +3041,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3073,7 +3073,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие горные находки",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -3085,7 +3085,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3117,7 +3117,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие каменистые участки",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -3129,7 +3129,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3161,7 +3161,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Пещерные ходы",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -3173,7 +3173,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3205,7 +3205,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие участки горы",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -3217,7 +3217,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3249,7 +3249,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Горные тропы",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -3261,7 +3261,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3293,7 +3293,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Охотничьи участки",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -3305,7 +3305,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3337,7 +3337,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Пещеры и горные тропы",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -3349,7 +3349,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3381,7 +3381,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие находки",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -3393,7 +3393,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3425,7 +3425,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие находки первой горы",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -3437,7 +3437,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3469,7 +3469,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Редкие находки и обмен",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -3481,7 +3481,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3513,7 +3513,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Болотистые участки",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -3525,7 +3525,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Легендарная",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Старый лес",
       "Каменистые склоны",
@@ -3557,7 +3557,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Точные рецепты и числовые эффекты требуют отдельного утверждения.",
       "habitat": "Горные и пещерные находки",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Легендарная"
     }
   },
@@ -3569,7 +3569,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -3602,7 +3602,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -3614,7 +3614,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -3647,7 +3647,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "плавильня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -3659,7 +3659,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -3692,7 +3692,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "плавильня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -3704,7 +3704,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -3737,7 +3737,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "плавильня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -3749,7 +3749,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -3782,7 +3782,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -3794,7 +3794,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -3827,7 +3827,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "плавильня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -3839,7 +3839,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -3872,7 +3872,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -3884,7 +3884,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -3917,7 +3917,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -3929,7 +3929,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -3962,7 +3962,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "камнерезная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -3974,7 +3974,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4007,7 +4007,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "стекольная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4019,7 +4019,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4052,7 +4052,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "минеральная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4064,7 +4064,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4097,7 +4097,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "исследовательская мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4109,7 +4109,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4142,7 +4142,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4154,7 +4154,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4187,7 +4187,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4199,7 +4199,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4232,7 +4232,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4244,7 +4244,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4277,7 +4277,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "плотницкая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4289,7 +4289,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4322,7 +4322,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "плотницкая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4334,7 +4334,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4367,7 +4367,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "угольная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4379,7 +4379,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4412,7 +4412,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "ремесленная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4424,7 +4424,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4457,7 +4457,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "ткацкая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4469,7 +4469,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4502,7 +4502,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "ткацкая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4514,7 +4514,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4547,7 +4547,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кожевенная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4559,7 +4559,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4592,7 +4592,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кожевенная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -4604,7 +4604,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4637,7 +4637,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "косторезная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -4649,7 +4649,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4682,7 +4682,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "косторезная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -4694,7 +4694,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4727,7 +4727,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "ремесленная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -4739,7 +4739,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4772,7 +4772,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "ремесленная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -4784,7 +4784,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4817,7 +4817,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -4829,7 +4829,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4862,7 +4862,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -4874,7 +4874,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4907,7 +4907,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "минеральная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -4919,7 +4919,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4952,7 +4952,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "алхимическая мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -4964,7 +4964,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -4997,7 +4997,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "гончарная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -5009,7 +5009,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5042,7 +5042,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "гончарная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -5054,7 +5054,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5087,7 +5087,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "стекольная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -5099,7 +5099,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5132,7 +5132,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "алхимическая мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -5144,7 +5144,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5177,7 +5177,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "ювелирная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -5189,7 +5189,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5222,7 +5222,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "исследовательская мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -5234,7 +5234,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5267,7 +5267,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кожевенная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -5279,7 +5279,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5312,7 +5312,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "кузница",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -5324,7 +5324,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5357,7 +5357,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "ремесленная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -5369,7 +5369,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5402,7 +5402,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "камнерезная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -5414,7 +5414,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5447,7 +5447,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "камнерезная мастерская",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -5459,7 +5459,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5492,7 +5492,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "ремесленная мастерская",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -5504,7 +5504,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5537,7 +5537,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "ткацкая мастерская",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -5549,7 +5549,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Легендарная",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерская ремесленника",
@@ -5582,7 +5582,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Концепция сырья, не утверждённый рецепт.",
       "workshop": "соответствующая мастерская",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Легендарная"
     }
   },
@@ -5594,7 +5594,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -5627,7 +5627,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "пекарня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -5639,7 +5639,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -5672,7 +5672,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -5684,7 +5684,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -5717,7 +5717,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -5729,7 +5729,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -5762,7 +5762,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -5774,7 +5774,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -5807,7 +5807,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "чайная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -5819,7 +5819,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -5852,7 +5852,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -5864,7 +5864,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -5897,7 +5897,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -5909,7 +5909,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -5942,7 +5942,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -5954,7 +5954,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -5987,7 +5987,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "пекарня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -5999,7 +5999,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6032,7 +6032,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6044,7 +6044,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6077,7 +6077,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "аптека деревни",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6089,7 +6089,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6122,7 +6122,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "аптека деревни",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6134,7 +6134,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6167,7 +6167,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6179,7 +6179,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6212,7 +6212,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "чайная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6224,7 +6224,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6257,7 +6257,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6269,7 +6269,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6302,7 +6302,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6314,7 +6314,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6347,7 +6347,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6359,7 +6359,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6392,7 +6392,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "аптека деревни",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6404,7 +6404,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6437,7 +6437,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6449,7 +6449,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6482,7 +6482,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -6494,7 +6494,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6527,7 +6527,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6539,7 +6539,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6572,7 +6572,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6584,7 +6584,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6617,7 +6617,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6629,7 +6629,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6662,7 +6662,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6674,7 +6674,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6707,7 +6707,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "исследовательская мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6719,7 +6719,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6752,7 +6752,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6764,7 +6764,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6797,7 +6797,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "поставки деревни",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6809,7 +6809,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6842,7 +6842,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6854,7 +6854,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6887,7 +6887,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6899,7 +6899,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6932,7 +6932,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "аптека деревни",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -6944,7 +6944,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -6977,7 +6977,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "ремесленная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -6989,7 +6989,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -7022,7 +7022,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "ремесленная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -7034,7 +7034,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -7067,7 +7067,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -7079,7 +7079,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -7112,7 +7112,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -7124,7 +7124,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -7157,7 +7157,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "алхимическая мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -7169,7 +7169,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -7202,7 +7202,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "ремесленная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -7214,7 +7214,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -7247,7 +7247,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "исследовательская мастерская",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -7259,7 +7259,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -7292,7 +7292,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "ремесленная мастерская",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -7304,7 +7304,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -7337,7 +7337,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -7349,7 +7349,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Легендарная",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановая кухня",
       "Алхимическая мастерская",
@@ -7382,7 +7382,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и баланса.",
       "workshop": "кухня клана",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Легендарная"
     }
   },
@@ -7394,7 +7394,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7426,7 +7426,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Деревенская мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7438,7 +7438,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7470,7 +7470,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7482,7 +7482,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7514,7 +7514,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7526,7 +7526,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7558,7 +7558,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7570,7 +7570,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7602,7 +7602,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Плотницкая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7614,7 +7614,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7646,7 +7646,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7658,7 +7658,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7690,7 +7690,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7702,7 +7702,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7734,7 +7734,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7746,7 +7746,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7778,7 +7778,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7790,7 +7790,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7822,7 +7822,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7834,7 +7834,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7866,7 +7866,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Алхимическая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7878,7 +7878,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7910,7 +7910,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Деревенская мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7922,7 +7922,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7954,7 +7954,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кухня",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -7966,7 +7966,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -7998,7 +7998,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ремесленная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -8010,7 +8010,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8042,7 +8042,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ткацкая мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -8054,7 +8054,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8086,7 +8086,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кузница",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -8098,7 +8098,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8130,7 +8130,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Исследовательская мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -8142,7 +8142,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8174,7 +8174,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Исследовательская мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -8186,7 +8186,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8218,7 +8218,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Исследовательская мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -8230,7 +8230,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8262,7 +8262,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ремесленная мастерская",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -8274,7 +8274,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8306,7 +8306,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ремесленная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -8318,7 +8318,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8350,7 +8350,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Кожевенная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -8362,7 +8362,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8394,7 +8394,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ювелирная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -8406,7 +8406,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8438,7 +8438,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Плотницкая мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -8450,7 +8450,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8482,7 +8482,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Камнерезная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -8494,7 +8494,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8526,7 +8526,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ремесленная мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -8538,7 +8538,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8570,7 +8570,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ткацкая мастерская",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -8582,7 +8582,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8614,7 +8614,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ремесленная мастерская",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -8626,7 +8626,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8658,7 +8658,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ремесленная мастерская",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -8670,7 +8670,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Мастерские деревни",
@@ -8702,7 +8702,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "recipeStatus": "Требует утверждения рецепта и механики.",
       "workshop": "Ткацкая мастерская",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -8714,7 +8714,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -8746,7 +8746,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для учеников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -8758,7 +8758,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -8790,7 +8790,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -8802,7 +8802,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -8834,7 +8834,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для ремесленников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -8846,7 +8846,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -8878,7 +8878,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -8890,7 +8890,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -8922,7 +8922,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для учеников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -8934,7 +8934,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -8966,7 +8966,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -8978,7 +8978,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9010,7 +9010,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9022,7 +9022,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9054,7 +9054,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для учеников клана в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9066,7 +9066,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9098,7 +9098,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для путешественников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9110,7 +9110,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9142,7 +9142,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для опытных бойцов в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9154,7 +9154,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9186,7 +9186,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей деревни в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9198,7 +9198,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9230,7 +9230,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для сильных бойцов в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9242,7 +9242,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9274,7 +9274,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9286,7 +9286,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9318,7 +9318,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9330,7 +9330,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9362,7 +9362,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для опытных бойцов в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9374,7 +9374,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9406,7 +9406,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для учеников клана в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9418,7 +9418,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9450,7 +9450,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9462,7 +9462,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9494,7 +9494,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для рыбаков в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9506,7 +9506,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9538,7 +9538,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для учеников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9550,7 +9550,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9582,7 +9582,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9594,7 +9594,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9626,7 +9626,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для жителей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9638,7 +9638,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9670,7 +9670,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для ремесленников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9682,7 +9682,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9714,7 +9714,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9726,7 +9726,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9758,7 +9758,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для дровосеков в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9770,7 +9770,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9802,7 +9802,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для бойцов в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9814,7 +9814,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9846,7 +9846,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для опытных бойцов в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9858,7 +9858,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9890,7 +9890,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9902,7 +9902,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9934,7 +9934,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -9946,7 +9946,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -9978,7 +9978,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для учеников клана в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -9990,7 +9990,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10022,7 +10022,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для горных охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10034,7 +10034,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10066,7 +10066,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для учеников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10078,7 +10078,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10110,7 +10110,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10122,7 +10122,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10154,7 +10154,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для разведчиков в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10166,7 +10166,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10198,7 +10198,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для разведчиков в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10210,7 +10210,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10242,7 +10242,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10254,7 +10254,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10286,7 +10286,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для опытных бойцов в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10298,7 +10298,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10330,7 +10330,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для опытных бойцов в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10342,7 +10342,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10374,7 +10374,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10386,7 +10386,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10418,7 +10418,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для ремесленников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10430,7 +10430,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10462,7 +10462,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для опытных бойцов в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10474,7 +10474,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10506,7 +10506,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10518,7 +10518,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10550,7 +10550,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -10562,7 +10562,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10594,7 +10594,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -10606,7 +10606,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10638,7 +10638,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для учеников клана в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -10650,7 +10650,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10682,7 +10682,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для исследователей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -10694,7 +10694,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10726,7 +10726,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для исследователей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -10738,7 +10738,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10770,7 +10770,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для исследователей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -10782,7 +10782,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10814,7 +10814,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для исследователей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -10826,7 +10826,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10858,7 +10858,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для учеников клана в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -10870,7 +10870,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10902,7 +10902,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для исследователей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -10914,7 +10914,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10946,7 +10946,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для представителей клана в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -10958,7 +10958,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -10990,7 +10990,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для горных стражей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -11002,7 +11002,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -11034,7 +11034,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -11046,7 +11046,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -11078,7 +11078,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для охотников в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -11090,7 +11090,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Легендарная",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Оружейная лавка",
@@ -11122,7 +11122,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная экипировка для исследователей в рамках первой горы; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Легендарная"
     }
   },
@@ -11134,7 +11134,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11166,7 +11166,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: одежда верхней части тела; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11178,7 +11178,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11210,7 +11210,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: одежда верхней части тела; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11222,7 +11222,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11254,7 +11254,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: одежда верхней части тела; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11266,7 +11266,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11298,7 +11298,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: одежда верхней части тела; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11310,7 +11310,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11342,7 +11342,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: одежда верхней части тела; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11354,7 +11354,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11386,7 +11386,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: одежда верхней части тела; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11398,7 +11398,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11430,7 +11430,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: одежда верхней части тела; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11442,7 +11442,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11474,7 +11474,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11486,7 +11486,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11518,7 +11518,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11530,7 +11530,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11562,7 +11562,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11574,7 +11574,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11606,7 +11606,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11618,7 +11618,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11650,7 +11650,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11662,7 +11662,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11694,7 +11694,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11706,7 +11706,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11738,7 +11738,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11750,7 +11750,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11782,7 +11782,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11794,7 +11794,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11826,7 +11826,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11838,7 +11838,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11870,7 +11870,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита корпуса; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11882,7 +11882,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11914,7 +11914,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: наплечники; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11926,7 +11926,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -11958,7 +11958,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: наплечники; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -11970,7 +11970,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12002,7 +12002,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: наручи; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -12014,7 +12014,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12046,7 +12046,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: наручи; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -12058,7 +12058,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12090,7 +12090,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: перчатки; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -12102,7 +12102,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12134,7 +12134,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: перчатки; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -12146,7 +12146,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12178,7 +12178,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: перчатки; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -12190,7 +12190,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12222,7 +12222,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: пояс; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -12234,7 +12234,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12266,7 +12266,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: пояс; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -12278,7 +12278,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12310,7 +12310,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: пояс; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -12322,7 +12322,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12354,7 +12354,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: поножи; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -12366,7 +12366,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12398,7 +12398,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: поножи; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12410,7 +12410,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12442,7 +12442,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: поножи; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12454,7 +12454,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12486,7 +12486,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: сапоги; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12498,7 +12498,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12530,7 +12530,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: сапоги; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12542,7 +12542,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12574,7 +12574,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: сапоги; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12586,7 +12586,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12618,7 +12618,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита головы или лица; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12630,7 +12630,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12662,7 +12662,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита головы или лица; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12674,7 +12674,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12706,7 +12706,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита головы или лица; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12718,7 +12718,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12750,7 +12750,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита головы или лица; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12762,7 +12762,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12794,7 +12794,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита головы или лица; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12806,7 +12806,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12838,7 +12838,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита головы или лица; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12850,7 +12850,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12882,7 +12882,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: защита головы или лица; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12894,7 +12894,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12926,7 +12926,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: плащ; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12938,7 +12938,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -12970,7 +12970,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: плащ; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -12982,7 +12982,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13014,7 +13014,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: плащ; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -13026,7 +13026,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13058,7 +13058,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: плащ; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -13070,7 +13070,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13102,7 +13102,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: щит; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -13114,7 +13114,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13146,7 +13146,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: щит; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -13158,7 +13158,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13190,7 +13190,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: щит; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -13202,7 +13202,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13234,7 +13234,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: щит; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -13246,7 +13246,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13278,7 +13278,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: щит; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -13290,7 +13290,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13322,7 +13322,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: наколенники; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -13334,7 +13334,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13366,7 +13366,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: налокотники; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -13378,7 +13378,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13410,7 +13410,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: наплечники; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -13422,7 +13422,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13454,7 +13454,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: комплект или особый доспех; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -13466,7 +13466,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13498,7 +13498,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: комплект или особый доспех; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -13510,7 +13510,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Легендарная",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Кузница клана",
       "Кожевенная мастерская",
@@ -13542,7 +13542,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальное снаряжение первой горы: комплект или особый доспех; доступность и баланс не подтверждены.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Легендарная"
     }
   },
@@ -13554,7 +13554,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13585,7 +13585,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: украшение пальца в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13597,7 +13597,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13628,7 +13628,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: украшение пальца в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13640,7 +13640,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13671,7 +13671,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: ценное украшение в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13683,7 +13683,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13714,7 +13714,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: нефритовое украшение в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13726,7 +13726,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13757,7 +13757,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: знак охотника в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13769,7 +13769,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13800,7 +13800,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: украшение запястья в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13812,7 +13812,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13843,7 +13843,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: украшение запястья в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13855,7 +13855,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13886,7 +13886,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: нефритовое украшение запястья в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13898,7 +13898,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13929,7 +13929,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: украшение или символ в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13941,7 +13941,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -13972,7 +13972,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: символическая защитная тематика без подтверждённого эффекта в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -13984,7 +13984,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14015,7 +14015,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: декоративная подвеска в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14027,7 +14027,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14058,7 +14058,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: подвеска с кристаллом в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14070,7 +14070,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14101,7 +14101,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: украшение из звериных материалов в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14113,7 +14113,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14144,7 +14144,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: декоративная брошь в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -14156,7 +14156,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14187,7 +14187,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: клановая символика в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -14199,7 +14199,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14230,7 +14230,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: знак ученика в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -14242,7 +14242,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14273,7 +14273,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: семейная принадлежность в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -14285,7 +14285,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14316,7 +14316,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: украшение волос в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -14328,7 +14328,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14359,7 +14359,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: украшение волос в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -14371,7 +14371,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14402,7 +14402,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: памятный аксессуар путешественника в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -14414,7 +14414,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14445,7 +14445,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: символ источника в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -14457,7 +14457,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14488,7 +14488,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: предмет навигационной тематики без подтверждённой функции в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -14500,7 +14500,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14531,7 +14531,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: памятная подвеска в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -14543,7 +14543,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14574,7 +14574,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: профессиональный знак в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -14586,7 +14586,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 3,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Ювелирная мастерская",
       "Рынок деревни",
@@ -14617,7 +14617,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальная роль: запечатанная реликвия с неизвестными свойствами в поселении или исследовании; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 3,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -14629,7 +14629,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -14660,7 +14660,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: печать с неустановленной символикой; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14672,7 +14672,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -14703,7 +14703,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: сосуд с трещиной; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14715,7 +14715,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -14746,7 +14746,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: табличка с нерасшифрованными сведениями; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14758,7 +14758,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -14789,7 +14789,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: компас с неизвестной точностью; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14801,7 +14801,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -14832,7 +14832,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: фонарь с закрытым содержимым; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14844,7 +14844,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -14875,7 +14875,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: пластина с неизвестной надписью; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14887,7 +14887,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -14918,7 +14918,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: часть механизма без подтверждённого устройства; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14930,7 +14930,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -14961,7 +14961,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: оболочка без установленного содержимого; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -14973,7 +14973,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -15004,7 +15004,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: чаша неизвестного назначения; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -15016,7 +15016,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -15047,7 +15047,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: зеркало с каменной вставкой; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -15059,7 +15059,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -15090,7 +15090,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: пластина неизвестного применения; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -15102,7 +15102,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -15133,7 +15133,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: повреждённая печать; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -15145,7 +15145,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -15176,7 +15176,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: носитель неизвестных сведений; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -15188,7 +15188,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -15219,7 +15219,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: контейнер неизвестного содержимого; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -15231,7 +15231,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Заброшенные руины",
       "Скрытые пещеры",
@@ -15262,7 +15262,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: центральный компонент неизвестного механизма; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   },
@@ -15274,7 +15274,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15306,7 +15306,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: картографические сведения; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -15318,7 +15318,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15350,7 +15350,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: описание горных троп; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -15362,7 +15362,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15394,7 +15394,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: неутверждённая схема изготовления; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -15406,7 +15406,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15438,7 +15438,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: неутверждённая схема приготовления; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -15450,7 +15450,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15482,7 +15482,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: учебные сведения кузнеца; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -15494,7 +15494,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15526,7 +15526,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: учебные сведения алхимика; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -15538,7 +15538,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15570,7 +15570,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: талисман неизвестной механики; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -15582,7 +15582,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Обычная",
     "rank": 1,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15614,7 +15614,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: талисман неизвестной механики; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 1,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Обычная"
     }
   },
@@ -15626,7 +15626,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15658,7 +15658,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: талисман неизвестной механики; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -15670,7 +15670,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15702,7 +15702,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: талисман неизвестной механики; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -15714,7 +15714,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15746,7 +15746,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: документ принадлежности; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -15758,7 +15758,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Необычная",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15790,7 +15790,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: документ разрешительной тематики; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Необычная"
     }
   },
@@ -15802,7 +15802,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15834,7 +15834,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: условия сделки неизвестны; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -15846,7 +15846,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Редкая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15878,7 +15878,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: содержание неизвестно; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Редкая"
     }
   },
@@ -15890,7 +15890,7 @@ export const EXPANSION_ITEMS = Object.freeze([
     "rarity": "Эпическая",
     "rank": 2,
     "qualityMin": 1,
-    "qualityMax": 6,
+    "qualityMax": 7,
     "locations": [
       "Клановый зал",
       "Архив",
@@ -15922,7 +15922,7 @@ export const EXPANSION_ITEMS = Object.freeze([
       "firstMountainRole": "Потенциальный сюжетный или исследовательский объект: нерасшифрованная запись; доступность не подтверждена.",
       "recipeStatus": "Не утверждено",
       "rank": 2,
-      "qualityRange": "1–6",
+      "qualityRange": "1–7",
       "rarity": "Эпическая"
     }
   }
