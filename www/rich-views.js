@@ -16,6 +16,10 @@
   };
 
   let toastTimer = null;
+  // In-memory training encounter only; never written to the game database.
+  let trainingBattleState = null;
+  let selectedCatalogItemId = null;
+  let selectedMonsterId = null;
 
   function escapeHtml(value) {
     return String(value ?? "")
@@ -188,20 +192,94 @@
       `;
     }
 
-    if (has(key, "аппертура")) {
-      const ess = p?.essence ?? 100;
-      const max = p?.max_essence ?? 100;
+    if (has(key, "первобытная сущность", "эссенция")) {
+      const rank = Number(p?.rank ?? 1);
+      const stage = Number(p?.stage ?? 1);
+      const essence = Number(p?.essence ?? 0);
+      const maxEssence = Number(p?.max_essence ?? 0);
+      const rankEssence = {
+        1: ["Зелёная медная", "зелёная", "Начальный ранг смертного пути"],
+        2: ["Красная стальная", "красная", "Эссенция второго ранга"],
+        3: ["Белая серебряная", "серебристо-белая", "Эссенция третьего ранга"],
+        4: ["Жёлтая золотая", "золотая", "Эссенция четвёртого ранга"],
+        5: ["Пурпурная кристальная", "пурпурная", "Вершина смертного пути"]
+      };
+      const current = rankEssence[rank] || ["Бессмертная эссенция", "особая", "Отдельная система бессмертного пути"];
+      const stageNames = ["Начальная", "Средняя", "Поздняя", "Пиковая"];
+      const multipliers = {1:"×1",2:"×10",3:"×100",4:"×1 000",5:"×10 000"};
+      const stageText = stageNames[Math.max(0, Math.min(3, stage - 1))];
+      return `
+        ${heading("Первобытная сущность персонажа")}
+        <div class="card-grid">
+          ${metricCard("Текущий запас", `${essence} / ${maxEssence}`, "Значения из текущего игрового сохранения", maxEssence ? essence / maxEssence * 100 : 0, "gold", true)}
+          ${metricCard("Вид эссенции", current[0], `Цвет: ${current[1]}`, null, "accent")}
+          ${metricCard("Стадия", stageText, "Качество эссенции внутри текущего ранга")}
+          ${metricCard("Талант", p?.talent ?? "Не определён", "Влияет на природные возможности апертуры")}
+        </div>
+        ${heading("Пять видов смертной эссенции")}
+        <div class="card-grid wide">
+          ${Object.entries(rankEssence).map(([r, info]) => infoCard(
+            `Ранг ${r} · ${info[0]}`,
+            `Основной цвет: ${info[1]}. ${info[2]}.`,
+            Number(r) === rank ? [["Текущий ранг", "gold"]] : []
+          )).join("")}
+        </div>
+        ${heading("Четыре стадии качества")}
+        <div class="card-grid wide">
+          ${stageNames.map((name, i) => infoCard(
+            `${i + 1}. ${name}`,
+            i === 0 && rank === 1
+              ? "Зелёная медная эссенция находится на начальной стадии."
+              : i === 3 && rank === 1
+                ? "На пике первого ранга зелёная медная эссенция приобретает чёрно-зелёный оттенок."
+                : "По мере продвижения стадия повышает качество и концентрацию эссенции. Точный оттенок отображается как визуальный переход, а не отдельный вид эссенции.",
+            i + 1 === stage ? [["Текущая стадия", "gold"]] : []
+          )).join("")}
+        </div>
+        ${heading("Эквивалентная сила эссенции")}
+        <div class="card-grid">
+          ${Object.entries(multipliers).map(([r, value]) => infoCard(
+            `Ранг ${r}`,
+            `${value} относительно базовой единицы первого ранга.`,
+            Number(r) === rank ? [["Текущий ранг", "gold"]] : []
+          )).join("")}
+        </div>
+        <div class="panel-card">
+          <div class="card-title">Как это влияет на Гу</div>
+          <div class="card-desc">Ранг и качество самого Гу не повышаются автоматически вместе со стадией владельца. Качество эссенции влияет на возможность активации, расход, поддержание и эффективность способности — только в тех пределах, которые предусмотрены конкретным Гу.</div>
+        </div>
+        ${heading("Восстановление, камни и передача")}
+        <div class="card-grid wide">
+          ${infoCard("Естественное восстановление", "Эссенция постепенно восстанавливается в апертуре. Скорость зависит от таланта и состояния апертуры. При полном запасе восстановление прекращается; в бою оно не должно мгновенно восполнять большие расходы.", [["Пассивный процесс", "green"]])}
+          ${infoCard("Первобытные камни", "Камень содержит ограниченный запас природной эссенции. При поглощении запас камня уменьшается; пустой камень нельзя выдать за полный. Поглощение не может превысить свободную вместимость апертуры.", [["Конечный ресурс", "gold"]])}
+          ${infoCard("Передача между культиваторами", "Свободная передача чужой эссенции не считается базовым действием. Нужен совместимый метод или особый Гу; метод определяет потери и ограничения. Передача не повышает ранг получателя.", [["Требуется метод", ""]])}
+          ${infoCard("После смерти владельца", "Остаток эссенции не превращается автоматически в первобытные камни. Он рассеивается или становится непригодным для обычного использования, если особая способность не задаёт иной результат.", [["Без автоматической добычи", ""]])}
+        </div>
+        <div class="panel-card">
+          <div class="card-title">Важно о рангах VI–IX</div>
+          <div class="card-desc">После пятого смертного ранга начинается бессмертный путь. Бессмертная эссенция — отдельная система, её нельзя считать простым продолжением смертной цветовой шкалы.</div>
+        </div>
+      `;
+    }
+
+    if (has(key, "аппертура", "состояние апертуры")) {
+      const ess = p?.essence ?? 0;
+      const max = p?.max_essence ?? 0;
+      const rank = p?.rank ?? 1;
+      const stage = p?.stage ?? 1;
       return `
         ${heading("Внутренняя апертура")}
         <div class="card-grid">
-          ${metricCard("Первобытное море", `${ess} / ${max}`, `Ранг ${p?.rank ?? 1} · Ступень ${p?.stage ?? 1}/4`, max ? Math.round((ess / max) * 100) : 0, "gold", true)}
-          ${metricCard("Плотность стен", `${(p?.stage ?? 1) * 25}%`, "Укрепляются при каждом прорыве", (p?.stage ?? 1) * 25)}
-          ${metricCard("Вместимость Гу", "0 / 3", "Свободных слотов в апертуре: 3", 0)}
+          ${metricCard("Первобытное море", `${ess} / ${max}`, `Ранг ${rank} · ${["Начальная","Средняя","Поздняя","Пиковая"][stage - 1] || "Стадия не определена"} стадия`, max ? Math.round((ess / max) * 100) : 0, "gold", true)}
+          ${metricCard("Талант", p?.talent ?? "Не определён", "Влияет на природную вместимость и восстановление")}
+          ${metricCard("Состояние апертуры", "Не проверено", "Повреждения и особые изменения будут показаны после подключения диагностики")}
         </div>
-        ${heading("Состояние стенок")}
+        ${heading("Как устроено первобытное море")}
         <div class="card-grid wide">
-          ${infoCard("Мембрана апертуры", "Удерживает давление первобытного моря. Для перехода на новый ранг стены нужно пробить.", [["Стабильна", ""]])}
-          ${infoCard("Отзвук сущности", "Чем выше талант, тем быстрее восстанавливается уровень моря.", [[`Талант: ${p?.talent ?? "Не определён"}`, "gold"]])}
+          ${infoCard("Вместимость", "Это предел эссенции, которую может удерживать апертура. Она зависит от таланта, состояния апертуры и специальных методов. Стадия сама по себе не увеличивает вместимость автоматически.", [["Отдельно от качества", "gold"]])}
+          ${infoCard("Текущий запас", "Число показывает, сколько эссенции доступно сейчас. Расход на активацию Гу и культивацию уменьшает именно текущий запас.", [["Динамическое значение", ""]])}
+          ${infoCard("Скорость восстановления", "Естественное восстановление идёт со временем. Его скорость зависит от таланта и состояния апертуры; особые Гу и методы могут менять её при наличии соответствующего эффекта.", [["Со временем", "green"]])}
+          ${infoCard("Стены апертуры", "Стены удерживают первобытное море. Повреждение или нестабильность апертуры может ограничить хранение и восстановление эссенции. Числовые эффекты повреждений пока не заданы.", [["Без выдуманных чисел", ""]])}
         </div>
       `;
     }
@@ -527,6 +605,69 @@
     };
 
     const matchedKey = Object.keys(sections).find((k) => has(key, k));
+    if (matchedKey === "существа") {
+      const bestiary = window.__PATH_OF_GU_BESTIARY__;
+      const monsters = bestiary?.ALL_MONSTERS || [];
+      const guEntries = bestiary?.ALL_GU || [];
+      const selected = monsters.find((entry) => entry.id === selectedMonsterId) || null;
+      const guForSelected = selected
+        ? guEntries.filter((entry) => selected.guIds.includes(entry.id))
+        : [];
+      const list = monsters.map((entry) => `
+        <button class="panel-card" type="button" data-monster-id="${escapeHtml(entry.id)}" style="text-align:left;width:100%;cursor:pointer">
+          <div class="card-title">${escapeHtml(entry.id)} · ${escapeHtml(entry.name)}</div>
+          <div class="card-desc">Ранг ${entry.rank} · ${escapeHtml(entry.speciesRarity)} · ${escapeHtml(entry.aspects.join(", "))}</div>
+          <div class="card-meta"><span class="tag">${escapeHtml(entry.habitat[0] || "Среда не указана")}</span><span class="tag">${entry.guIds.length} связанных Гу</span></div>
+        </button>`).join("");
+      const detail = selected ? `
+        ${heading(selected.name)}
+        <div class="panel-card">
+          <div class="card-meta"><span class="tag gold">${escapeHtml(selected.id)}</span><span class="tag">Ранг ${selected.rank}</span><span class="tag">${escapeHtml(selected.speciesRarity)}</span><span class="tag">Качество 1–7</span></div>
+          <p class="card-desc"><b>Биология:</b> ${escapeHtml(selected.biology)}</p>
+          <p class="card-desc"><b>Аспекты:</b> ${escapeHtml(selected.aspects.join(", "))}</p>
+          <p class="card-desc"><b>Места обитания:</b> ${escapeHtml(selected.habitat.join("; "))}</p>
+          <p class="card-desc"><b>Питание:</b> ${escapeHtml(selected.diet)}</p>
+          <p class="card-desc"><b>Размножение и социальная структура:</b> ${escapeHtml(selected.reproductionAndSocial)}</p>
+          <p class="card-desc"><b>Поведение в бою:</b> ${escapeHtml(selected.combatBehavior)}</p>
+          <p class="card-desc"><b>Качество и редкость:</b> ${escapeHtml(selected.dossier.qualityAndRarity)}</p>
+          <p class="card-desc"><b>Анатомия:</b> ${escapeHtml(selected.dossier.anatomy)}</p>
+          <p class="card-desc"><b>Характеристики:</b> ${escapeHtml(selected.dossier.characteristics)}</p>
+          <p class="card-desc"><b>Культивация:</b> ${escapeHtml(selected.dossier.cultivation)}</p>
+          <p class="card-desc"><b>Врождённые способности:</b> ${escapeHtml(selected.dossier.innateAbilities)}</p>
+          <p class="card-desc"><b>Сопротивления:</b> ${escapeHtml(selected.dossier.resistances)}</p>
+          <p class="card-desc"><b>Слабости:</b> ${escapeHtml(selected.dossier.weaknesses)}</p>
+          <p class="card-desc"><b>Экология:</b> ${escapeHtml(selected.dossier.ecology)}</p>
+          <p class="card-desc"><b>Размножение:</b> ${escapeHtml(selected.dossier.reproduction)}</p>
+          <p class="card-desc"><b>Социальная структура:</b> ${escapeHtml(selected.dossier.socialStructure)}</p>
+          <p class="card-desc"><b>Боевой ИИ:</b> ${escapeHtml(selected.dossier.combatAI)}</p>
+          <p class="card-desc"><b>Добыча:</b> ${escapeHtml(selected.drops.join("; "))}</p>
+          <p class="card-desc"><b>Приручение:</b> ${escapeHtml(selected.dossier.taming)}</p>
+          <p class="card-desc"><b>Эволюция:</b> ${escapeHtml(selected.dossier.evolution)}</p>
+          <p class="card-desc"><b>События мира:</b> ${escapeHtml(selected.dossier.worldEvents)}</p>
+          <p class="card-desc"><b>Роль в игре:</b> ${escapeHtml(selected.dossier.gameplayRole)}</p>
+          <p class="card-desc"><b>Статус:</b> Каталожное досье; боевые числа и баланс не утверждены.</p>
+        </div>
+        ${heading("Связанные Гу")}
+        <div class="card-grid wide">
+          ${guForSelected.map((gu) => infoCard(
+            `${gu.id} · ${gu.name}`,
+            `Эффект: ${gu.function} Классификация: ${gu.dossier.classification} Питание: ${gu.dossier.foodType} Количество: ${gu.dossier.foodAmount} Интервал: ${gu.dossier.feedingInterval} Хранение: ${gu.dossier.storageTime} Синтез: ${gu.dossier.synthesis} Содержание: ${gu.dossier.upkeep} Активация: ${gu.dossier.activation} Совместимость: ${gu.dossier.compatibility} Использование человеком: ${gu.dossier.usesByHumans} Животными: ${gu.dossier.usesByAnimals} Другими монстрами: ${gu.dossier.usesByMonsters} Ограничения: ${gu.dossier.limitations}`,
+            [[`Связанный вид: ${selected.id}`, "gold"], [gu.rarity, ""]]
+          )).join("")}
+        </div>
+        <div class="engine-strip"><button class="engine-btn secondary" type="button" data-clear-monster>← К списку существ</button></div>
+      ` : "";
+      return `
+        ${heading("Бестиарий первой горы · Ранги I–II")}
+        <div class="card-grid">
+          ${metricCard("Виды существ", String(monsters.length), "Каталог BST-001–BST-055", null, "gold", true)}
+          ${metricCard("Связанные Гу", String(guEntries.length), "Каталог GU-001–GU-098")}
+          ${metricCard("Баланс", "Черновой", "Числа и активация не утверждены")}
+        </div>
+        ${detail}
+        ${selected ? "" : `<div class="card-grid wide">${list}</div>`}
+      `;
+    }
     if (matchedKey) {
       return `
         ${heading(`Энциклопедия · ${matchedKey}`)}
@@ -554,43 +695,147 @@
   // ── 8. INVENTORY ──────────────────────────────────────────────────────────
   function buildInventoryView(state, key) {
     const p = state?.player;
-    const stones = p?.stones ?? 500;
+    const stones = p?.stones ?? 0;
     const herbs = p?.herbs ?? 0;
     const meat = p?.meat ?? 0;
+    const catalog = window.__PATH_OF_GU_ITEM_CATALOG__;
+    const allItems = catalog?.ITEMS ?? [];
+    const category = has(key, "минералы") ? "mineral"
+      : has(key, "растительные", "травы") ? "plant"
+      : has(key, "материалы существ") ? "creature"
+      : has(key, "материалы производства", "обработанные материалы") ? "processed"
+      : has(key, "расходные", "еда", "лекарства") ? "consumable"
+      : has(key, "инструменты", "снаряжение") ? "tool"
+      : has(key, "оружие") ? "weapon"
+      : has(key, "броня", "защита") ? "armor"
+      : has(key, "украшения", "аксессуары") ? "accessory"
+      : has(key, "артефакты", "реликвии") ? "artifact"
+      : has(key, "свитки", "талисманы") ? "scroll"
+      : null;
+    const items = category ? (catalog?.getItems({ category }) ?? []) : allItems;
+    const selected = catalog?.getItemById(selectedCatalogItemId) ?? null;
 
     if (has(key, "хранилище")) {
       return `
         ${heading("Личное хранилище")}
         <div class="card-grid">
-          ${metricCard("Свободные ячейки", "12 / 20", "Дорожная сумка путника", 60, "gold", true)}
-          ${metricCard("Общий вес", "Лёгкий", "Скорость передвижения не снижена", 25)}
+          ${metricCard("Свободные ячейки", "Не подключено", "Вместимость хранилища ещё не утверждена")}
+          ${metricCard("Предметы в сохранении", "Не подключено", "Каталог не добавляет вещи персонажу автоматически")}
         </div>
-        ${infoCard("Сортировка", "Храни редкие материалы отдельно от расходников для быстрого доступа в бою.", [["Удобство", ""]])}
+        ${infoCard("Безопасность сохранения", "Каталог описывает виды предметов. Фактические запасы персонажа будут подключены отдельно после проектирования инвентарной базы.", [["Сохранение не изменяется", "gold"]])}
       `;
     }
 
     if (has(key, "расходные")) {
       return `
-        ${heading("Расходные предметы")}
+        ${heading("Еда, лекарства и расходники")}
         <div class="card-grid wide">
-          ${metricCard("Травы", `${herbs}`, "Используются для лечения ран и алхимии", null, "accent")}
-          ${metricCard("Мясо", `${meat}`, "Восстанавливает силы и кормит плотоядных Гу")}
+          ${metricCard("Травы", `${herbs}`, "Текущее значение из сохранения")}
+          ${metricCard("Мясо", `${meat}`, "Текущее значение из сохранения")}
+        </div>
+        ${selected ? renderCatalogItemDetails(selected) : ""}
+        <div class="catalog-grid">${(catalog?.getItems({ category: "consumable" }) ?? []).map(renderCatalogItem).join("")}</div>
+        <p class="muted">Каталог не выдаёт эти предметы персонажу автоматически. Игровые эффекты и рецепты утверждаются отдельно.</p>
+      `;
+    }
+
+    if (has(key, "особые")) {
+      const specialItems = (catalog?.getItems({ category: "artifact" }) ?? []).concat(catalog?.getItems({ category: "scroll" }) ?? []);
+      return `
+        ${heading("Артефакты, реликвии, свитки и талисманы")}
+        ${selected ? renderCatalogItemDetails(selected) : ""}
+        <div class="catalog-grid">${specialItems.map(renderCatalogItem).join("")}</div>
+      `;
+    }
+
+    if (category && !has(key, "все предметы")) {
+      return `
+        ${heading(category === "mineral" ? "Минералы и материалы первой горы" : "Каталог: " + (items[0]?.categoryLabel ?? "предметы"))}
+        <div class="catalog-summary">
+          <span>Записей в этой категории: ${items.length}</span>
+          <span>Общий план: ${catalog?.ITEM_CATALOG_TARGET ?? 400}</span>
+        </div>
+        ${selected ? renderCatalogItemDetails(selected) : ""}
+        <div class="catalog-grid">
+          ${items.length ? items.map(renderCatalogItem).join("") : '<div class="hint-box">В этой подкатегории пока нет записей. Материалы будут добавляться по мере разработки каталога.</div>'}
         </div>
       `;
     }
 
     return `
-      ${heading("Личные запасы")}
+      ${heading("Каталог предметов первой горы")}
       <div class="card-grid">
-        ${metricCard("Первобытные камни", `${stones}`, "Основная валюта и источник эссенции", null, "gold", true)}
-        ${metricCard("Травы", `${herbs}`, "Для лечения и алхимии")}
-        ${metricCard("Мясо", `${meat}`, "Питание в дороге и для Гу")}
-        ${metricCard("Свободные ячейки", "12 / 20", "Место в дорожной сумке", 60)}
+        ${metricCard("Добавлено в каталог", String(allItems.length), "Все категории каталога", null, "gold", true)}
+        ${metricCard("Цель каталога", String(catalog?.ITEM_CATALOG_TARGET ?? 400), "Предметы и снаряжение")}
+        ${metricCard("Предметы у персонажа", "Не подключено", "Каталог не выдаёт предметы в инвентарь")}
       </div>
-      ${heading("Быстрое действие")}
-      <div class="engine-strip">
-        <button class="engine-btn secondary" type="button" data-engine-action="inventory">▧ Сверить запасы</button>
+      <div class="catalog-summary">
+        <span>Редкость · ранг · качество</span>
+        <span>Качество предметного экземпляра: 1–6</span>
       </div>
+      ${selected ? renderCatalogItemDetails(selected) : ""}
+      <div class="catalog-grid">
+        ${allItems.map(renderCatalogItem).join("")}
+      </div>
+      <p class="muted">Каталог содержит 400 типов предметов. Выбор карточки открывает подробное досье; записи каталога не означают, что предмет уже принадлежит персонажу.</p>
+    `;
+  }
+
+  function renderCatalogItem(item) {
+    const rarityClass = ({
+      "Обычная": "",
+      "Необычная": "green",
+      "Редкая": "blue",
+      "Эпическая": "purple",
+      "Легендарная": "gold",
+      "Мифическая": "red"
+    })[item.rarity] ?? "";
+    return `
+      <button class="catalog-item" type="button" data-item-id="${escapeHtml(item.id)}">
+        <span class="catalog-item-id">${escapeHtml(item.id)}</span>
+        <strong>${escapeHtml(item.name)}</strong>
+        <span class="catalog-tags">
+          <span class="tag ${rarityClass}">${escapeHtml(item.rarity)}</span>
+          <span class="tag">Ранг ${item.rank}</span>
+          <span class="tag">Качество 1–6</span>
+        </span>
+      </button>
+    `;
+  }
+
+  function renderCatalogItemDetails(item) {
+    return `
+      <article class="catalog-detail">
+        <div class="catalog-detail-head">
+          <div><span class="catalog-item-id">${escapeHtml(item.id)}</span><h3>${escapeHtml(item.name)}</h3></div>
+          <button class="engine-btn secondary" type="button" data-close-item>Закрыть</button>
+        </div>
+        <p>${escapeHtml(item.description)}</p>
+        <div class="catalog-tags">
+          <span class="tag gold">${escapeHtml(item.rarity)} редкость</span>
+          <span class="tag">Ранг ${item.rank}</span>
+          <span class="tag">Качество 1–6</span>
+        </div>
+        <p><b>Места обнаружения:</b> ${item.locations.map(escapeHtml).join(", ")}</p>
+        <p><b>Использование:</b> ${item.uses.map(escapeHtml).join(", ")}</p>
+        <p><b>Особенность:</b> ${escapeHtml(item.property)}</p>
+        <h4>Полное досье</h4>
+        <p><b>Внешний вид:</b> ${escapeHtml(item.dossier?.appearance)}</p>
+        <p><b>Происхождение:</b> ${escapeHtml(item.dossier?.origin)}</p>
+        <p><b>Получение:</b> ${escapeHtml(item.dossier?.acquisition)}</p>
+        <p><b>Обработка:</b> ${escapeHtml(item.dossier?.processing)}</p>
+        <p><b>Рецепты и изготовление:</b> ${escapeHtml(item.dossier?.recipes)}</p>
+        <p><b>Применение:</b> ${escapeHtml(item.dossier?.usage)}</p>
+        <p><b>Свойства:</b> ${escapeHtml(item.dossier?.properties)}</p>
+        <p><b>Ограничения и совместимость:</b> ${escapeHtml(item.dossier?.limitations)}</p>
+        <p><b>Хранение:</b> ${escapeHtml(item.dossier?.storage)}</p>
+        <p><b>Торговля:</b> ${escapeHtml(item.dossier?.economy)}</p>
+        <p><b>Ремонт и переработка:</b> ${escapeHtml(item.dossier?.maintenance)}</p>
+        <p><b>Связанные системы:</b> ${escapeHtml(item.dossier?.linked)}</p>
+        <p><b>Роль на первой горе:</b> ${escapeHtml(item.dossier?.firstMountainRole)}</p>
+        <p class="muted">${escapeHtml(item.dossier?.recipeStatus)}</p>
+        <p class="muted">Это запись каталога. Предмет не добавлен в личные запасы персонажа.</p>
+      </article>
     `;
   }
 
@@ -662,28 +907,57 @@
   // ── 11. BATTLE ────────────────────────────────────────────────────────────
   function buildBattleView(state, key) {
     const p = state?.player;
+    const engine = window.__PATH_OF_GU_BATTLE_ENGINE__;
+    const version = engine?.BATTLE_ENGINE_VERSION || "не подключён";
+
     if (has(key, "тактика")) {
       return `
-        ${heading("Боевые принципы")}
+        ${heading("Текущий статус боевых правил")}
         <div class="card-grid wide">
-          ${infoCard("Оценка противника", "Всегда учитывай ранг и количество Гу врага до начала схватки.", [["Разведка", "gold"]])}
-          ${infoCard("Сохранение эссенции", "Мастер Гу без сущности — обычная цель. Не трать всё на первый удар.", [["Ресурсы", ""]])}
-          ${infoCard("Отступление", "Побег ради выживания — обычная мудрость на пути бессмертного.", [["Выживание", "warn"]])}
+          ${infoCard("Тактические правила", "Финальные правила урона, стоимости действий, боевых дистанций и поведения противников ещё не утверждены. Поэтому игра не будет подставлять выдуманные значения.", [["Правила не утверждены", "warn"]])}
+          ${infoCard("Безопасность сохранения", "Тренировочное столкновение существует только в памяти интерфейса. Оно не записывает изменения в SQLite и сохранение персонажа.", [["Сохранение не изменяется", "gold"]])}
         </div>
       `;
     }
+
+    const battle = trainingBattleState;
+    const player = battle?.participants.find(item => item.id === "training-player");
+    const opponent = battle?.participants.find(item => item.id === "training-opponent");
+    const active = battle?.activeParticipantId === "training-player";
+    const opponentActive = battle?.activeParticipantId === "training-opponent";
+    const log = (battle?.events ?? []).filter(event => event.type === "action_recorded");
+    const logHtml = log.length
+      ? log.map((event, index) => {
+          const actorName = event.actorId === "training-player" ? "Игрок" : "Противник";
+          return `<div class="list-row"><span>${index + 1}. ${actorName}: ${escapeHtml(event.payload.label || event.actionType)}</span><span class="muted">Действие</span></div>`;
+        }).join("")
+      : '<p class="muted">Пока нет записанных действий.</p>';
+
     return `
-      ${heading("Боевая готовность")}
+      ${heading("Тренировочное столкновение")}
       <div class="card-grid">
-        ${metricCard("Здоровье", `${p?.health ?? 100} / 100`, "Состояние тела", p?.health ?? 100)}
-        ${metricCard("Эссенция", `${p?.essence ?? 100} / ${p?.max_essence ?? 100}`, "Топливо для Гу", p?.max_essence ? Math.round(((p.essence ?? 0) / p.max_essence) * 100) : 100, "gold")}
-        ${metricCard("Активные Гу", "0 / 3", "Слоты свободны", 0, "danger")}
+        ${metricCard("Версия ядра", version, "Подключённый модуль", null, "gold", true)}
+        ${metricCard("Состояние", !battle ? "Не начат" : active ? "Ход игрока" : opponentActive ? "Ход противника" : "Ход не активен", "Только тестовый режим")}
+        ${metricCard("Записанные действия", String(log.length), "Без урона и затрат")}
       </div>
-      ${heading("Подготовка")}
       <div class="card-grid wide">
-        ${infoCard("Боевой план", "Назначь атакующих и защитных Гу в разделе «Управление Gu» перед опасными походами.", [["Рекомендация", "gold"]], true)}
-        ${infoCard("История сражений", "Победы, поражения и отступления будут записываться автоматически.", [["Схваток: 0", ""]])}
+        ${infoCard("Игрок", escapeHtml(player?.name || p?.name || "Игрок"), [["Левая сторона", "gold"]])}
+        ${infoCard("Учебный противник", escapeHtml(opponent?.name || "Противник"), [["Правая сторона", ""]])}
       </div>
+      <div class="section-actions">
+        ${!battle ? '<button class="engine-btn" type="button" data-training-action="start">Начать тренировочный бой</button>' : ""}
+        ${battle && active ? `
+          <button class="engine-btn" type="button" data-training-action="observe">Осмотреть противника</button>
+          <button class="engine-btn secondary" type="button" data-training-action="prepare">Подготовиться</button>
+          <button class="engine-btn secondary" type="button" data-training-action="end">Завершить ход</button>
+        ` : ""}
+        ${battle && opponentActive ? '<button class="engine-btn" type="button" data-training-action="enemy-end">Завершить тестовый ход противника</button>' : ""}
+        ${battle && !active && !opponentActive ? '<button class="engine-btn" type="button" data-training-action="next">Продолжить ход игрока</button>' : ""}
+        ${battle ? '<button class="engine-btn secondary" type="button" data-training-action="reset">Сбросить тренировку</button>' : ""}
+      </div>
+      ${heading("Журнал тренировочного боя")}
+      <div class="content-card">${logHtml}</div>
+      <p class="muted">Это проверка переключения ходов и записи событий. Противник пока не действует самостоятельно. Урон, здоровье, эссенция и исход боя не рассчитываются. Данные существуют только до перезагрузки приложения.</p>
     `;
   }
 
@@ -899,6 +1173,31 @@
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
 
+    const monsterBtn = target.closest("[data-monster-id]");
+    if (monsterBtn) {
+      selectedMonsterId = monsterBtn.dataset.monsterId;
+      renderRichView(document.body.dataset.currentScreen || "encyclopedia", window.__PATH_OF_GU_STATE__ || null);
+      return;
+    }
+    if (target.closest("[data-clear-monster]")) {
+      selectedMonsterId = null;
+      renderRichView(document.body.dataset.currentScreen || "encyclopedia", window.__PATH_OF_GU_STATE__ || null);
+      return;
+    }
+
+    const itemBtn = target.closest("[data-item-id]");
+    if (itemBtn) {
+      selectedCatalogItemId = itemBtn.dataset.itemId;
+      renderRichView(document.body.dataset.currentScreen || "inventory", window.__PATH_OF_GU_STATE__ || null);
+      return;
+    }
+
+    if (target.closest("[data-close-item]")) {
+      selectedCatalogItemId = null;
+      renderRichView(document.body.dataset.currentScreen || "inventory", window.__PATH_OF_GU_STATE__ || null);
+      return;
+    }
+
     const jumpBtn = target.closest("[data-jump-screen]");
     if (jumpBtn && typeof window.setScreen === "function") {
       window.setScreen(jumpBtn.dataset.jumpScreen);
@@ -907,6 +1206,49 @@
 
     if (target.closest("[data-clear-chronicle]")) {
       clearChronicle();
+      return;
+    }
+
+    const trainingBtn = target.closest("[data-training-action]");
+    if (trainingBtn) {
+      const action = trainingBtn.dataset.trainingAction;
+      const core = window.__PATH_OF_GU_BATTLE_ENGINE__;
+      try {
+        if (!core) throw new Error("Боевой движок не подключён");
+        if (action === "start") {
+          trainingBattleState = core.createBattleState({
+            id: `training-${Date.now()}`,
+            participants: [
+              { id: "training-player", name: window.__PATH_OF_GU_STATE__?.player?.name || "Игрок", team: "player" },
+              { id: "training-opponent", name: "Учебный противник", team: "opponent" }
+            ]
+          });
+          trainingBattleState = core.beginParticipantTurn(trainingBattleState, "training-player");
+        } else if (action === "observe" || action === "prepare") {
+          if (!trainingBattleState || trainingBattleState.activeParticipantId !== "training-player") return;
+          trainingBattleState = core.recordBattleAction(trainingBattleState, {
+            type: action === "observe" ? "observe" : "prepare",
+            actorId: "training-player",
+            payload: { label: action === "observe" ? "Осмотр противника" : "Подготовка" }
+          });
+        } else if (action === "end") {
+          if (!trainingBattleState || trainingBattleState.activeParticipantId !== "training-player") return;
+          trainingBattleState = core.endParticipantTurn(trainingBattleState, "training-player");
+          trainingBattleState = core.beginParticipantTurn(trainingBattleState, "training-opponent");
+        } else if (action === "enemy-end") {
+          if (!trainingBattleState || trainingBattleState.activeParticipantId !== "training-opponent") return;
+          trainingBattleState = core.endParticipantTurn(trainingBattleState, "training-opponent");
+          trainingBattleState = core.beginParticipantTurn(trainingBattleState, "training-player");
+        } else if (action === "next") {
+          if (!trainingBattleState || trainingBattleState.activeParticipantId !== null) return;
+          trainingBattleState = core.beginParticipantTurn(trainingBattleState, "training-player");
+        } else if (action === "reset") {
+          trainingBattleState = null;
+        }
+        renderRichView(document.body.dataset.currentScreen || "battle", window.__PATH_OF_GU_STATE__ || null);
+      } catch (error) {
+        showToast(`Не удалось выполнить действие: ${error.message}`);
+      }
       return;
     }
 

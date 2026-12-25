@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - main
+      - "battle-engine/integration"
   workflow_dispatch:
 
 permissions:
@@ -38,6 +39,9 @@ jobs:
 
       - name: Install Node dependencies
         run: npm ci
+
+      - name: Validate rank-one bestiary catalog
+        run: node --test tests/bestiary.test.mjs
 
       - name: Build Path of Gu engine
         run: npm run build
