@@ -1215,3 +1215,155 @@ body[data-current-screen^="chronicle"] {
 .tag.blue { color: #9cc7f3; border-color: rgba(90, 140, 210, .4); }
 .tag.purple { color: #c7a5ed; border-color: rgba(150, 100, 205, .4); }
 .tag.red { color: #f0a7a2; border-color: rgba(198, 100, 95, .45); }
+
+
+/* ── TEST BUILD: spacious section pages ─────────────────────────────────── */
+/* Inner sections behave as dedicated pages; the player card belongs only
+   to the home screen. */
+body[data-current-screen]:not([data-current-screen="home"]) .player-info {
+  display: none !important;
+}
+
+body[data-current-screen]:not([data-current-screen="home"]) .world-status {
+  display: none !important;
+}
+
+body[data-current-screen]:not([data-current-screen="home"]) .bottom-nav {
+  display: none !important;
+}
+
+body[data-current-screen]:not([data-current-screen="home"]) .game-layout {
+  padding-top: 8px;
+  padding-bottom: max(8px, var(--safe-bottom));
+}
+
+body[data-current-screen]:not([data-current-screen="home"]) .page-workspace {
+  display: flex;
+  flex-direction: column;
+}
+
+body[data-current-screen]:not([data-current-screen="home"]) .section-sidebar {
+  flex: 0 0 auto;
+  min-height: 0;
+  padding: 7px 10px;
+  border-right: 0;
+  border-bottom: 1px solid rgba(183, 154, 92, 0.24);
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+body[data-current-screen]:not([data-current-screen="home"]) .sidebar-label {
+  display: none;
+}
+
+body[data-current-screen]:not([data-current-screen="home"]) .scene-actions {
+  flex-direction: row;
+  width: max-content;
+  min-width: 100%;
+  gap: 8px;
+}
+
+body[data-current-screen]:not([data-current-screen="home"]) .action-button {
+  width: auto;
+  min-width: max-content;
+  min-height: 38px;
+  padding: 8px 14px;
+}
+
+body[data-current-screen]:not([data-current-screen="home"]) .page-body {
+  flex: 1 1 auto;
+  padding: clamp(12px, 2.5vw, 24px);
+}
+
+@media (max-width: 700px) {
+  .topbar {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 7px;
+    padding: 6px 9px;
+  }
+
+  .brand-subtitle {
+    display: none;
+  }
+
+  .resources {
+    gap: 6px;
+    padding: 6px 7px;
+  }
+
+  .resource {
+    font-size: 9px;
+  }
+
+  .world-time {
+    font-size: 9px;
+  }
+
+  .world-time span {
+    display: none;
+  }
+
+  .game-layout {
+    padding: 6px;
+  }
+
+  .world-status {
+    grid-template-columns: 1fr;
+  }
+
+  .world-events {
+    display: none;
+  }
+
+  .section-page {
+    border-radius: 4px;
+  }
+
+  .page-header {
+    padding: 10px 12px;
+  }
+
+  .page-header h1 {
+    font-size: clamp(17px, 5vw, 22px);
+  }
+
+  .page-subtitle {
+    white-space: normal;
+  }
+
+  .page-back {
+    padding: 8px 11px;
+  }
+
+  .page-body {
+    padding: 12px;
+  }
+
+  .bottom-nav {
+    flex: 0 0 auto;
+    display: flex;
+    overflow-x: auto;
+    gap: 5px;
+    padding: 5px max(6px, env(safe-area-inset-left)) max(5px, var(--safe-bottom));
+    scrollbar-width: none;
+  }
+
+  .bottom-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bottom-nav .menu-button {
+    flex: 0 0 76px;
+    min-width: 76px;
+    min-height: 48px;
+    font-size: 9px;
+  }
+
+  body[data-current-screen]:not([data-current-screen="home"]) .page-body {
+    padding: 12px;
+  }
+
+  body[data-current-screen]:not([data-current-screen="home"]) .page-header {
+    padding: 12px;
+  }
+}
