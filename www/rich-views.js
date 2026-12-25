@@ -868,7 +868,8 @@
         ${metricCard("В пути", `${s.activeTrips}`, "Активные путешествия NPC")}
       </div>` : ""}
       <div class="engine-strip">
-        <button class="engine-btn" type="button" data-engine-action="travel">◇ Отправиться в путь (+1 день)</button>
+        <button class="engine-btn" type="button" onclick="window.location.href='map-preview.html'">山 Открыть карту «Первая гора»</button>
+        <button class="engine-btn secondary" type="button" data-engine-action="travel">◇ Отправиться в путь (+1 день)</button>
       </div>
     `;
   }
