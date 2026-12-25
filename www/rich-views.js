@@ -19,6 +19,7 @@
   // In-memory training encounter only; never written to the game database.
   let trainingBattleState = null;
   let selectedCatalogItemId = null;
+  let selectedCatalogTab = "overview";
   let selectedMonsterId = null;
 
   function escapeHtml(value) {
@@ -804,38 +805,37 @@
   }
 
   function renderCatalogItemDetails(item) {
+    const tabs = [
+      ["overview", "Обзор"],
+      ["use", "Использование"],
+      ["origin", "Происхождение"],
+      ["properties", "Свойства"],
+      ["storage", "Хранение"],
+      ["craft", "Изготовление"]
+    ];
+    const d = item.dossier || {};
+    const content = {
+      overview: `<p>${escapeHtml(item.description)}</p><p><b>Редкость:</b> ${escapeHtml(item.rarity)} · <b>Ранг:</b> ${escapeHtml(item.rank)}</p><p><b>Внешний вид:</b> ${escapeHtml(d.appearance || "Сведения пока не изучены.")}</p><p><b>Особенность:</b> ${escapeHtml(item.property || "Не установлена.")}</p>`,
+      use: `<p><b>Основное применение:</b> ${escapeHtml(d.usage || item.uses?.join(", ") || "Неизвестно.")}</p><p><b>Способы использования:</b> ${escapeHtml((item.uses || []).join(", ") || "Нет подтверждённых сведений.")}</p><p><b>Ограничения:</b> ${escapeHtml(d.limitations || "Не установлены.")}</p>`,
+      origin: `<p><b>Происхождение:</b> ${escapeHtml(d.origin || "Неизвестно.")}</p><p><b>Места обнаружения:</b> ${escapeHtml((item.locations || []).join(", ") || "Неизвестны.")}</p><p><b>Получение:</b> ${escapeHtml(d.acquisition || "Сведения отсутствуют.")}</p>`,
+      properties: `<p><b>Свойства:</b> ${escapeHtml(d.properties || item.property || "Не исследованы.")}</p><p><b>Совместимость и требования:</b> ${escapeHtml(d.limitations || "Пока не определены.")}</p><p><b>Связанные системы:</b> ${escapeHtml(d.linked || "Нет данных.")}</p>`,
+      storage: `<p><b>Хранение:</b> ${escapeHtml(d.storage || "Правила хранения пока не определены.")}</p><p><b>Торговля:</b> ${escapeHtml(d.economy || "Торговые сведения отсутствуют.")}</p><p><b>Обслуживание:</b> ${escapeHtml(d.maintenance || "Не требуется или не изучено.")}</p>`,
+      craft: `<p><b>Обработка:</b> ${escapeHtml(d.processing || "Не изучена.")}</p><p><b>Рецепты и изготовление:</b> ${escapeHtml(d.recipes || "Рецепты пока неизвестны.")}</p><p class="muted">${escapeHtml(d.recipeStatus || "Статус рецепта не определён.")}</p>`
+    };
     return `
-      <article class="catalog-detail">
-        <div class="catalog-detail-head">
-          <div><span class="catalog-item-id">${escapeHtml(item.id)}</span><h3>${escapeHtml(item.name)}</h3></div>
-          <button class="engine-btn secondary" type="button" data-close-item>Закрыть</button>
-        </div>
-        <p>${escapeHtml(item.description)}</p>
-        <div class="catalog-tags">
-          <span class="tag gold">${escapeHtml(item.rarity)} редкость</span>
-          <span class="tag">Ранг ${item.rank}</span>
-          <span class="tag">Качество 1–6</span>
-        </div>
-        <p><b>Места обнаружения:</b> ${item.locations.map(escapeHtml).join(", ")}</p>
-        <p><b>Использование:</b> ${item.uses.map(escapeHtml).join(", ")}</p>
-        <p><b>Особенность:</b> ${escapeHtml(item.property)}</p>
-        <h4>Полное досье</h4>
-        <p><b>Внешний вид:</b> ${escapeHtml(item.dossier?.appearance)}</p>
-        <p><b>Происхождение:</b> ${escapeHtml(item.dossier?.origin)}</p>
-        <p><b>Получение:</b> ${escapeHtml(item.dossier?.acquisition)}</p>
-        <p><b>Обработка:</b> ${escapeHtml(item.dossier?.processing)}</p>
-        <p><b>Рецепты и изготовление:</b> ${escapeHtml(item.dossier?.recipes)}</p>
-        <p><b>Применение:</b> ${escapeHtml(item.dossier?.usage)}</p>
-        <p><b>Свойства:</b> ${escapeHtml(item.dossier?.properties)}</p>
-        <p><b>Ограничения и совместимость:</b> ${escapeHtml(item.dossier?.limitations)}</p>
-        <p><b>Хранение:</b> ${escapeHtml(item.dossier?.storage)}</p>
-        <p><b>Торговля:</b> ${escapeHtml(item.dossier?.economy)}</p>
-        <p><b>Ремонт и переработка:</b> ${escapeHtml(item.dossier?.maintenance)}</p>
-        <p><b>Связанные системы:</b> ${escapeHtml(item.dossier?.linked)}</p>
-        <p><b>Роль на первой горе:</b> ${escapeHtml(item.dossier?.firstMountainRole)}</p>
-        <p class="muted">${escapeHtml(item.dossier?.recipeStatus)}</p>
-        <p class="muted">Это запись каталога. Предмет не добавлен в личные запасы персонажа.</p>
-      </article>
+      <div class="item-inspect-backdrop" data-close-item>
+        <section class="item-inspect" role="dialog" aria-modal="true" aria-label="Информация о предмете" data-item-dialog>
+          <header class="item-inspect-header">
+            <div><span class="catalog-item-id">${escapeHtml(item.id)}</span><h3>${escapeHtml(item.name)}</h3><div class="catalog-tags"><span class="tag gold">${escapeHtml(item.rarity)}</span><span class="tag">Ранг ${item.rank}</span></div></div>
+            <button class="engine-btn secondary" type="button" data-close-item aria-label="Закрыть">✕</button>
+          </header>
+          <nav class="item-inspect-tabs" aria-label="Информация о предмете">
+            ${tabs.map(([id,label]) => `<button type="button" class="item-inspect-tab ${selectedCatalogTab === id ? "active" : ""}" data-item-tab="${id}" aria-selected="${selectedCatalogTab === id}">${label}</button>`).join("")}
+          </nav>
+          <div class="item-inspect-content">${content[selectedCatalogTab] || content.overview}</div>
+          <footer class="item-inspect-footer"><span class="muted">Запись каталога · Не означает владение предметом</span><button class="engine-btn secondary" type="button" data-close-item>Закрыть</button></footer>
+        </section>
+      </div>
     `;
   }
 
@@ -1188,6 +1188,14 @@
     const itemBtn = target.closest("[data-item-id]");
     if (itemBtn) {
       selectedCatalogItemId = itemBtn.dataset.itemId;
+      selectedCatalogTab = "overview";
+      renderRichView(document.body.dataset.currentScreen || "inventory", window.__PATH_OF_GU_STATE__ || null);
+      return;
+    }
+
+    const itemTab = target.closest("[data-item-tab]");
+    if (itemTab) {
+      selectedCatalogTab = itemTab.dataset.itemTab;
       renderRichView(document.body.dataset.currentScreen || "inventory", window.__PATH_OF_GU_STATE__ || null);
       return;
     }
