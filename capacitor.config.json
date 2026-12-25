@@ -1,5 +1,5 @@
 {
-  "appId": "com.pathofgu.game",
-  "appName": "Path of Gu",
+  "appId": "com.pathofgu.game.test",
+  "appName": "Path of Gu Test",
   "webDir": "www"
 }
