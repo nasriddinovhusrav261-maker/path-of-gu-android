@@ -3,6 +3,9 @@
 export const GAME_BALANCE_VERSION = 1;
 
 export const GAME_BALANCE = Object.freeze({
+  progression: Object.freeze({
+    maxRank: 9
+  }),
   cultivation: Object.freeze({
     // Chance is stored as a ratio: 0.65 = 65%.
     successChance: 0.65,
@@ -14,6 +17,12 @@ export const GAME_BALANCE = Object.freeze({
 });
 
 export function validateGameBalance(balance = GAME_BALANCE) {
+  const progression = balance?.progression;
+  const maxRank = Number(progression?.maxRank);
+  if (!Number.isSafeInteger(maxRank) || maxRank < 1 || maxRank > 9) {
+    throw new Error('Максимальный ранг должен быть от 1 до 9');
+  }
+
   const rules = balance?.cultivation;
   if (!rules) throw new Error('Отсутствуют настройки культивации');
 
