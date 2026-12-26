@@ -137,7 +137,7 @@
     const stats = state?.statistics;
     const rank = p.rank ?? "—", stage = p.stage ?? "—";
     const essence = p.essence, maxEssence = p.max_essence, health = p.health, stones = p.stones;
-    const location = state?.location?.name || state?.world?.location_name || "Местоположение уточняется";
+    const location = p.location ? `${p.region || ""} · ${p.location}` : "Местоположение уточняется";
     const playerName = p.name || "Путник";
     const essenceText = essence == null || maxEssence == null ? "Нет данных" : `${essence} / ${maxEssence}`;
     const healthText = health == null ? "Нет данных" : (health >= 75 ? "Хорошее состояние" : health >= 40 ? "Нужен отдых" : "Требуется помощь");
