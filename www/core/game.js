@@ -107,6 +107,7 @@ export function getCultivationInfo(player, balance = GAME_BALANCE) {
     essence,
     successChance: balance.cultivation.successChance,
     stagesPerRank: balance.cultivation.stagesPerRank,
+    maxRank: balance.progression.maxRank,
     canCultivate: essence >= cost,
     missingEssence: Math.max(0, cost - essence),
     message: essence < cost
