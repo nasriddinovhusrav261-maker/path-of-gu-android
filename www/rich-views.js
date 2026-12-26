@@ -318,20 +318,19 @@
     }
 
     if (has(key, "ступени", "ранги")) {
-      const ranks = [
-        [1, "Начальный мастер Гу", "Зелёная медь"],
-        [2, "Мастер Гу", "Красное железо"],
-        [3, "Опытный мастер Гу", "Белое серебро"],
-        [4, "Великий мастер Гу", "Жёлтое золото"],
-        [5, "Вершина смертного пути", "Пурпурный кристалл"]
-      ];
+      const maxRank = cultivation?.maxRank ?? null;
+      const ranks = maxRank
+        ? Array.from({ length: maxRank }, (_, index) => index + 1)
+        : [];
       return `
         ${heading("Лестница смертных рангов")}
         <div class="card-grid">
-          ${ranks.map(([r, name, ess]) => infoCard(
-            `Ранг ${r} · ${name}`,
-            `Эссенция: ${ess}`,
-            r === rank ? [["Текущий", "gold"], [`Ступень ${stage}/${stagesPerRank ?? "—"}`, ""]] : r < rank ? [["Пройден", ""]] : [["Впереди", ""]],
+          ${ranks.map(r => infoCard(
+            `Ранг ${r} · ${rankName(r)}`,
+            r === rank
+              ? `Текущая ступень: ${stage}/${stagesPerRank ?? "—"}`
+              : r < rank ? "Этот ранг уже пройден." : "Следующий этап пути.",
+            r === rank ? [["Текущий", "gold"]] : r < rank ? [["Пройден", ""]] : [["Впереди", ""]],
             r === rank
           )).join("")}
         </div>
@@ -383,7 +382,7 @@
       ${heading("Состояние апертуры")}
       <div class="card-grid">
         ${metricCard("Ранг", `${rank}`, rankName(rank), null, "gold", true)}
-        ${metricCard("Ступень", `${stage} / 4`, "Внутри текущего ранга", stage * 25)}
+        ${metricCard("Ступень", `${stage} / ${stagesPerRank ?? "—"}`, "Внутри текущего ранга", stagesPerRank ? Math.round(stage / stagesPerRank * 100) : null)}
         ${metricCard("Первобытная эссенция", `${essence} / ${maxEssence}`, `Попытка: ${cost === null ? "не рассчитана" : cost + " эссенции"}`, pctEss)}
         ${metricCard("Шанс успеха", successPct === null ? "—" : `${successPct}%`, canCultivate ? "Можно начинать попытку" : "Недостаточно эссенции", successPct, canCultivate ? "accent" : "danger")}
       </div>
