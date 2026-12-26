@@ -168,7 +168,7 @@
   function buildCharacterView(state, key) {
     const p = state?.player;
     const known = (value) => value !== null && value !== undefined && value !== "";
-    const show = (value, suffix = "") => known(value) ? `${escapeHtml(value)}${suffix}` : "—";
+    const show = (value, suffix = "") => known(value) ? `${value}${suffix}` : "—";
     const statFields = [
       ["Сила", "strength"],
       ["Ловкость", "agility"],
