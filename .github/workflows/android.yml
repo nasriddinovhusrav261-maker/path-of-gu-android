@@ -40,6 +40,9 @@ jobs:
       - name: Install Node dependencies
         run: npm ci
 
+      - name: Run game balance tests
+        run: npm test
+
       - name: Build Path of Gu engine
         run: npm run build
 
