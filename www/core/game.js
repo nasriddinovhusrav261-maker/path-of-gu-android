@@ -80,7 +80,8 @@ export function cultivationCost(player, balance = GAME_BALANCE) {
   const stage = Number(player.stage);
   const rules = balance.cultivation;
 
-  if (!Number.isInteger(rank) || rank < 1 || rank > balance.progression.maxRank) {
+  const maxRank = Number(balance.progression.maxRank);
+  if (!Number.isInteger(rank) || rank < 1 || rank > maxRank) {
     throw new Error('Некорректный ранг');
   }
 
@@ -107,12 +108,15 @@ export function getCultivationInfo(player, balance = GAME_BALANCE) {
     essence,
     successChance: balance.cultivation.successChance,
     stagesPerRank: balance.cultivation.stagesPerRank,
-    maxRank: balance.progression.maxRank,
-    canCultivate: essence >= cost,
+    maxRank: Number(balance.progression.maxRank),
+    atMaxRank: Number(player.rank) >= Number(balance.progression.maxRank) && Number(player.stage) >= Number(balance.cultivation.stagesPerRank),
+    canCultivate: !(Number(player.rank) >= Number(balance.progression.maxRank) && Number(player.stage) >= Number(balance.cultivation.stagesPerRank)) && essence >= cost,
     missingEssence: Math.max(0, cost - essence),
-    message: essence < cost
-      ? `Недостаточно эссенции. Нужно ${cost}, у тебя ${essence}.`
-      : `Для культивации потребуется ${cost} эссенции.`
+    message: (Number(player.rank) >= Number(balance.progression.maxRank) && Number(player.stage) >= Number(balance.cultivation.stagesPerRank))
+      ? 'Достигнута максимальная ступень текущей системы рангов.'
+      : essence < cost
+        ? `Недостаточно эссенции. Нужно ${cost}, у тебя ${essence}.`
+        : `Для культивации потребуется ${cost} эссенции.`
   };
 }
 
@@ -574,8 +578,7 @@ async function cultivateInternal(db, rng = Math.random, balance = GAME_BALANCE) 
   const info = getCultivationInfo(player, balance);
   const cost = info.cost;
 
-  if (player.rank === balance.progression.maxRank &&
-      player.stage === info.stagesPerRank) {
+  if (info.atMaxRank) {
     return {
       message: 'Достигнута максимальная ступень текущей системы рангов.',
       cost: 0,
@@ -626,9 +629,6 @@ async function cultivateInternal(db, rng = Math.random, balance = GAME_BALANCE) 
     }
   }
 
-  // ВНИМАНИЕ: в оригинальном Python-ядре нет ограничения
-  // максимального ранга. Переносим поведение как есть,
-  // решение по лимиту рангов примем отдельно.
   const essence = player.essence - cost;
 
   await updatePlayer(db, { essence, stage, rank });
