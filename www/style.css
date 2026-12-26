@@ -1158,3 +1158,6 @@ body[data-current-screen^="chronicle"] {
   .home-hero { padding:13px; }
   .home-life-grid .panel-card { min-height:0; }
 }
+
+/* Do not display placeholder player/world values from the old static header. */
+.player-info, .resources, .world-time, .world-status { display:none !important; }
