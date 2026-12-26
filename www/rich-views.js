@@ -295,13 +295,13 @@
     const cost = Number.isFinite(Number(cultivation?.cost)) ? Number(cultivation.cost) : null;
     const successChance = Number.isFinite(Number(cultivation?.successChance)) ? Number(cultivation.successChance) : null;
     const successPct = successChance === null ? null : Math.round(successChance * 100);
-    const stagesPerRank = cultivation?.stagesPerRank ?? 4;
+    const stagesPerRank = cultivation?.stagesPerRank ?? null;
     const pctEss = maxEssence > 0 ? Math.round((essence / maxEssence) * 100) : 0;
     const canCultivate = cost !== null && essence >= cost;
 
     const actionStrip = `
       <div class="engine-strip">
-        <button class="engine-btn" type="button" data-engine-action="cultivate">✧ Культивировать (${cost} эсс.)</button>
+        <button class="engine-btn" type="button" data-engine-action="cultivate">✧ Культивировать (${cost === null ? "—" : cost} эсс.)</button>
         <button class="engine-btn secondary" type="button" data-jump-screen="gu">❖ Перейти к Гу</button>
       </div>`;
 
@@ -331,7 +331,7 @@
           ${ranks.map(([r, name, ess]) => infoCard(
             `Ранг ${r} · ${name}`,
             `Эссенция: ${ess}`,
-            r === rank ? [["Текущий", "gold"], [`Ступень ${stage}/4`, ""]] : r < rank ? [["Пройден", ""]] : [["Впереди", ""]],
+            r === rank ? [["Текущий", "gold"], [`Ступень ${stage}/${stagesPerRank ?? "—"}`, ""]] : r < rank ? [["Пройден", ""]] : [["Впереди", ""]],
             r === rank
           )).join("")}
         </div>
@@ -342,7 +342,7 @@
       return `
         ${heading("Условия для прорыва")}
         <div class="card-grid">
-          ${metricCard("Эссенция", `${essence} / ${maxEssence}`, canCultivate ? "Достаточно для попытки" : `Не хватает ${cost - essence}`, pctEss, canCultivate ? "" : "danger")}
+          ${metricCard("Эссенция", `${essence} / ${maxEssence}`, canCultivate ? "Достаточно для попытки" : `Не хватает ${cost === null ? "—" : cost - essence}`, pctEss, canCultivate ? "" : "danger")}
           ${metricCard("Здоровье тела", `${p?.health ?? 100} / 100`, "Стабильное состояние повышает безопасность", p?.health ?? 100)}
           ${metricCard("Стоимость шага", `${cost === null ? "—" : cost + " эсс."}`, "Текущий расход на 1 попытку", null, "gold")}
         </div>
@@ -358,7 +358,7 @@
             `${rankName(rank)} · Ступень ${stage} → ${stage < stagesPerRank ? stage + 1 : "новый ранг"}`,
             canCultivate
               ? `Апертура готова к попытке прорыва. Требуется ${cost} первобытной эссенции. Шанс успеха: ${successPct === null ? "не рассчитан" : successPct + "%"}.`
-              : `Недостаточно эссенции. Накопи ещё ${cost - essence} ед. перед прорывом.`,
+              : `Недостаточно эссенции. Накопи ещё ${cost === null ? "—" : cost - essence} ед. перед прорывом.`,
             [canCultivate ? ["Готово", "gold"] : ["Нужна эссенция", "warn"], [successPct === null ? "Шанс не рассчитан" : `Шанс ${successPct}%`, ""]],
             canCultivate
           )}
