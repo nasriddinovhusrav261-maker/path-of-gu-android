@@ -133,28 +133,84 @@
 
   // ── 1. HOME ───────────────────────────────────────────────────────────────
   function buildHomeView(state) {
-    const p = state?.player;
+    const p = state?.player || {};
     const stats = state?.statistics;
-    const stones = p?.stones ?? 500;
-    const essence = p?.essence ?? 100;
-    const maxEssence = p?.max_essence ?? 100;
-    const health = p?.health ?? 100;
-    const pctEss = maxEssence ? Math.round((essence / maxEssence) * 100) : 0;
-
+    const rank = p.rank ?? "—", stage = p.stage ?? "—";
+    const essence = p.essence, maxEssence = p.max_essence, health = p.health, stones = p.stones;
+    const location = state?.location?.name || state?.world?.location_name || "Местоположение уточняется";
+    const playerName = p.name || "Путник";
+    const essenceText = essence == null || maxEssence == null ? "Нет данных" : `${essence} / ${maxEssence}`;
+    const healthText = health == null ? "Нет данных" : (health >= 75 ? "Хорошее состояние" : health >= 40 ? "Нужен отдых" : "Требуется помощь");
     return `
-      ${heading("Краткая сводка")}
+      <section class="home-hero">
+        <div class="home-hero-copy">
+          <div class="card-label">ТВОЙ ПУТЬ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+          <h2>${escapeHtml(playerName)}</h2>
+          <p>Ранг ${escapeHtml(rank)} · Ступень ${escapeHtml(stage)} из 4</p>
+          <p class="home-location">◇ ${escapeHtml(location)}</p>
+        </div>
+        <div class="home-hero-seal" aria-hidden="true">道</div>
+      </section>
+      ${heading("Состояние персонажа")}
       <div class="card-grid">
-        ${metricCard("Камни сущности", `${stones}`, "Валюта культиваторов", null, "gold", true)}
-        ${metricCard("Эссенция", `${essence} / ${maxEssence}`, "Готова к питанию Гу и культивации", pctEss)}
-        ${metricCard("Здоровье", `${health} / 100`, health >= 70 ? "Тело в хорошем состоянии" : "Требуется отдых", health, health < 45 ? "danger" : "")}
-        ${stats ? metricCard("Живой мир", `${stats.alive} NPC`, `Семей: ${stats.families} · В пути: ${stats.activeTrips}`) : metricCard("Локация", "Рынок трёх дорог", "Восточные равнины")}
+        ${metricCard("Камни сущности", stones == null ? "—" : String(stones), "Торговля и расчёты", null, "gold", true)}
+        ${metricCard("Первобытная сущность", essenceText, "Ресурс для управления Гу", essence == null || !maxEssence ? null : Math.round((essence / maxEssence) * 100))}
+        ${metricCard("Состояние тела", healthText, "Подробности в досье персонажа", health == null ? null : health)}
+        ${stats ? metricCard("Живой мир", `${stats.alive ?? "—"} жителей`, `Семей: ${stats.families ?? "—"} · В пути: ${stats.activeTrips ?? "—"}`) : metricCard("Текущая область", location, "Окружающий мир и поселения")}
+      </div>
+      ${heading("Выбери, чем заняться")}
+      <div class="card-grid wide home-life-grid">
+        <article class="panel-card highlight">
+          <div class="card-title">Повседневная жизнь</div>
+          <p class="card-desc">Ищи работу, зарабатывай средства, торгуй, собирай материалы и развивай ремесло. Культивация и сражения не обязательны для такого пути.</p>
+          <div class="engine-strip"><button class="engine-btn" type="button" data-jump-screen="more">Все занятия и системы →</button></div>
+        </article>
+        <article class="panel-card">
+          <div class="card-title">Исследование мира</div>
+          <p class="card-desc">Изучай окрестности, открывай дороги, поселения и места добычи.</p>
+          <div class="engine-strip"><button class="engine-btn secondary" type="button" data-jump-screen="map">Открыть карту</button></div>
+        </article>
+        <article class="panel-card">
+          <div class="card-title">Развитие персонажа</div>
+          <p class="card-desc">Следи за состоянием тела, характеристиками, апертурой и личными ресурсами.</p>
+          <div class="engine-strip"><button class="engine-btn secondary" type="button" data-jump-screen="character">Открыть досье</button></div>
+        </article>
       </div>
       ${heading("Быстрые переходы")}
       <div class="engine-strip">
-        <button class="engine-btn" type="button" data-engine-action="cultivate">✧ Медитировать</button>
-        <button class="engine-btn secondary" type="button" data-engine-action="travel">◇ Отправиться в путь</button>
-        <button class="engine-btn secondary" type="button" data-jump-screen="gu">❖ Управление Gu</button>
-        <button class="engine-btn secondary" type="button" data-jump-screen="chronicle">錄 Летопись (${chronicleEntries.length})</button>
+        <button class="engine-btn secondary" type="button" data-jump-screen="inventory">▧ Инвентарь</button>
+        <button class="engine-btn secondary" type="button" data-jump-screen="professions">⚒ Работа и ремесло</button>
+        <button class="engine-btn secondary" type="button" data-jump-screen="npcs">♙ Жители</button>
+        <button class="engine-btn secondary" type="button" data-jump-screen="chronicle">Летопись</button>
+      </div>
+    `;
+  }
+
+  function buildMoreView() {
+    const entries = [
+      ["Экипировка", "Оружие, одежда, аксессуары и артефакты.", "equipment", "⚔"],
+      ["Летопись", "Хронология мира и личные события персонажа.", "chronicle", "▤"],
+      ["Энциклопедия", "Сведения о Гу, существах, материалах и местах.", "encyclopedia", "▧"],
+      ["Профессии и работа", "Заработок, ремесло, добыча и исследования.", "professions", "⚒"],
+      ["Семья и клан", "Родственные связи, имущество и отношения.", "clan", "♧"],
+      ["Жители мира", "NPC, знакомые, организации и события.", "npcs", "♙"],
+      ["Строительство", "Владения, постройки, проекты и работники.", "construction", "⌂"],
+      ["Задания и события", "Контракты, открытия, путешествия и расследования.", "journal", "✦"],
+      ["Коллекция Гу", "Обнаруженные виды и сведения о находках.", "collection", "❖"],
+      ["Помощник", "Поиск сведений и планирование действий.", "assistant", "✧"],
+      ["Настройки", "Параметры интерфейса и игрового процесса.", "settings", "⚙"]
+    ];
+    return `
+      ${heading("Дополнительные разделы")}
+      <p class="card-desc more-intro">Эти разделы сохранены, но убраны из основной панели навигации. Некоторые системы ещё находятся в разработке.</p>
+      <div class="card-grid wide more-grid">
+        ${entries.map(([title, desc, screen, icon]) => `
+          <button class="more-entry" type="button" data-jump-screen="${screen}">
+            <span class="more-entry-icon">${icon}</span>
+            <span class="more-entry-copy"><b>${escapeHtml(title)}</b><small>${escapeHtml(desc)}</small></span>
+            <span class="more-entry-arrow">›</span>
+          </button>
+        `).join("")}
       </div>
     `;
   }
@@ -863,6 +919,7 @@
 
     const builders = {
       home: () => buildHomeView(state),
+      more: () => buildMoreView(),
       character: () => buildCharacterView(state, key),
       cultivation: () => buildCultivationView(state, key),
       collection: () => buildCollectionView(key),
