@@ -174,12 +174,12 @@ Object.assign(screens, {
     actions: [["Посмотреть события", "primary"]]
   },
   assistant: {
-    title: "Помощник",
-    kicker: "ПУТЬ К ЗНАНИЯМ",
-    category: "ПОМОЩЬ И ПОИСК",
-    description: "Помощь в поиске мест, сведений, возможностей и путей развития.",
-    activity: "Помощник пока не подключён к игровым данным.",
-    actions: [["Открыть помощника", "primary"]]
+    title: "Ещё",
+    kicker: "ДОПОЛНИТЕЛЬНЫЕ СИСТЕМЫ",
+    category: "СПРАВОЧНИКИ · ИСТОРИЯ · УПРАВЛЕНИЕ",
+    description: "Дополнительные разделы мира. Основные игровые действия остаются на главной панели.",
+    activity: "Выбери дополнительный раздел. Недоступные системы будут обозначены честно, без имитации работающих функций.",
+    actions: []
   }
 });
 
@@ -227,6 +227,11 @@ function gameAction(action) {
 elements.actions.addEventListener("click", (event) => {
   const button = event.target.closest("button");
   if (!button || !elements.actions.contains(button)) return;
+
+  if (button.dataset.rootScreen) {
+    setScreen(button.dataset.rootScreen);
+    return;
+  }
 
   if (button.dataset.subscreen) {
     navigateTo(button.dataset.subscreen);
@@ -766,7 +771,31 @@ function renderScreen(screenId) {
 
   const children = node ? node.children : navigationTree[screenId];
 
-  if (children && children.length) {
+  if (screenId === "assistant" && !node) {
+    const extraSections = [
+      ["equipment", "Экипировка", "Слоты и надетые предметы"],
+      ["journal", "Журнал", "Задания, контракты и открытия"],
+      ["chronicle", "Летопись", "История персонажа и мира"],
+      ["collection", "Коллекция Гу", "Известные и обнаруженные Гу"],
+      ["encyclopedia", "Энциклопедия", "Существа, материалы и места"],
+      ["professions", "Профессии", "Работа, ремесло и добыча"],
+      ["shop", "Торговля", "Рынки и торговые предложения"],
+      ["npcs", "Мир и NPC", "Жители, семьи и отношения"],
+      ["clan", "Семья и клан", "Родственные связи и организация"],
+      ["construction", "Строительство", "Владения и постройки"],
+      ["skills", "Навыки", "Освоенные умения"],
+      ["settings", "Настройки", "Интерфейс и параметры"]
+    ];
+
+    extraSections.forEach(([id, title, description]) => {
+      const button = document.createElement("button");
+      button.className = "action-button";
+      button.textContent = title;
+      button.title = description;
+      button.dataset.rootScreen = id;
+      elements.actions.appendChild(button);
+    });
+  } else if (children && children.length) {
     children.forEach(child => {
       const button = document.createElement("button");
       button.className = "action-button";
