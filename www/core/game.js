@@ -80,7 +80,7 @@ export function cultivationCost(player, balance = GAME_BALANCE) {
   const stage = Number(player.stage);
   const rules = balance.cultivation;
 
-  if (!Number.isInteger(rank) || rank < 1) {
+  if (!Number.isInteger(rank) || rank < 1 || rank > balance.progression.maxRank) {
     throw new Error('Некорректный ранг');
   }
 
@@ -573,6 +573,22 @@ async function cultivateInternal(db, rng = Math.random, balance = GAME_BALANCE) 
   const player = await getPlayer((sql, values) => db.query(sql, values));
   const info = getCultivationInfo(player, balance);
   const cost = info.cost;
+
+  if (player.rank === balance.progression.maxRank &&
+      player.stage === info.stagesPerRank) {
+    return {
+      message: 'Достигнута максимальная ступень текущей системы рангов.',
+      cost: 0,
+      success: false,
+      rankUp: false,
+      changed: false,
+      player: {
+        essence: player.essence,
+        stage: player.stage,
+        rank: player.rank
+      }
+    };
+  }
 
   if (player.essence < cost) {
     return {
