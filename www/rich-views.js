@@ -289,11 +289,15 @@
     const p = state?.player;
     const rank = p?.rank ?? 1;
     const stage = p?.stage ?? 1;
-    const essence = p?.essence ?? 100;
-    const maxEssence = p?.max_essence ?? 100;
-    const cost = state?.cultivation?.cost ?? (12 + rank * 7 + stage * 3);
-    const pctEss = maxEssence ? Math.round((essence / maxEssence) * 100) : 0;
-    const canCultivate = essence >= cost;
+    const essence = p?.essence ?? 0;
+    const maxEssence = p?.max_essence ?? 0;
+    const cultivation = state?.cultivation;
+    const cost = Number.isFinite(Number(cultivation?.cost)) ? Number(cultivation.cost) : null;
+    const successChance = Number.isFinite(Number(cultivation?.successChance)) ? Number(cultivation.successChance) : null;
+    const successPct = successChance === null ? null : Math.round(successChance * 100);
+    const stagesPerRank = cultivation?.stagesPerRank ?? 4;
+    const pctEss = maxEssence > 0 ? Math.round((essence / maxEssence) * 100) : 0;
+    const canCultivate = cost !== null && essence >= cost;
 
     const actionStrip = `
       <div class="engine-strip">
@@ -340,7 +344,7 @@
         <div class="card-grid">
           ${metricCard("Эссенция", `${essence} / ${maxEssence}`, canCultivate ? "Достаточно для попытки" : `Не хватает ${cost - essence}`, pctEss, canCultivate ? "" : "danger")}
           ${metricCard("Здоровье тела", `${p?.health ?? 100} / 100`, "Стабильное состояние повышает безопасность", p?.health ?? 100)}
-          ${metricCard("Стоимость шага", `${cost} эсс.`, "Текущий расход на 1 попытку", null, "gold")}
+          ${metricCard("Стоимость шага", `${cost === null ? "—" : cost + " эсс."}`, "Текущий расход на 1 попытку", null, "gold")}
         </div>
         ${actionStrip}
       `;
@@ -351,11 +355,11 @@
         ${heading("Оценка прорыва")}
         <div class="card-grid wide">
           ${infoCard(
-            `${rankName(rank)} · Ступень ${stage} → ${stage < 4 ? stage + 1 : "новый ранг"}`,
+            `${rankName(rank)} · Ступень ${stage} → ${stage < stagesPerRank ? stage + 1 : "новый ранг"}`,
             canCultivate
-              ? `Апертура готова к попытке прорыва. Требуется ${cost} первобытной эссенции. Шанс успеха: 65%.`
+              ? `Апертура готова к попытке прорыва. Требуется ${cost} первобытной эссенции. Шанс успеха: ${successPct === null ? "не рассчитан" : successPct + "%"}.`
               : `Недостаточно эссенции. Накопи ещё ${cost - essence} ед. перед прорывом.`,
-            [canCultivate ? ["Готово", "gold"] : ["Нужна эссенция", "warn"], ["Шанс ~65%", ""]],
+            [canCultivate ? ["Готово", "gold"] : ["Нужна эссенция", "warn"], [successPct === null ? "Шанс не рассчитан" : `Шанс ${successPct}%`, ""]],
             canCultivate
           )}
           ${infoCard("Стены апертуры", "При каждой удачной попытке стенки укрепляются, приближая переход на следующую ступень.", [["Прогресс", ""]])}
@@ -380,8 +384,8 @@
       <div class="card-grid">
         ${metricCard("Ранг", `${rank}`, rankName(rank), null, "gold", true)}
         ${metricCard("Ступень", `${stage} / 4`, "Внутри текущего ранга", stage * 25)}
-        ${metricCard("Первобытная эссенция", `${essence} / ${maxEssence}`, `Попытка: ${cost} эссенции`, pctEss)}
-        ${metricCard("Шанс успеха", "65%", canCultivate ? "Можно начинать попытку" : "Недостаточно эссенции", 65, canCultivate ? "accent" : "danger")}
+        ${metricCard("Первобытная эссенция", `${essence} / ${maxEssence}`, `Попытка: ${cost === null ? "не рассчитана" : cost + " эссенции"}`, pctEss)}
+        ${metricCard("Шанс успеха", successPct === null ? "—" : `${successPct}%`, canCultivate ? "Можно начинать попытку" : "Недостаточно эссенции", successPct, canCultivate ? "accent" : "danger")}
       </div>
       ${actionStrip}
     `;
