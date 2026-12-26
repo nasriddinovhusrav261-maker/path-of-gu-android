@@ -1131,3 +1131,30 @@ body[data-current-screen^="chronicle"] {
     transition: none !important;
   }
 }
+
+/* First-version navigation and home screen */
+.bottom-nav .menu-button { flex:1 1 0; min-width:0; padding-left:3px; padding-right:3px; font-size:clamp(8px,1.05vw,10px); }
+.home-hero { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:clamp(14px,2.5vw,24px); border:1px solid rgba(183,154,92,.38); border-radius:6px; background:radial-gradient(ellipse at 85% 20%,rgba(77,126,91,.3),transparent 48%),linear-gradient(115deg,#142c21,#0b1914 75%); }
+.home-hero-copy { min-width:0; }
+.home-hero h2 { margin:3px 0 4px; color:#f2e6c8; font-size:clamp(20px,3vw,29px); font-weight:normal; }
+.home-hero p { color:var(--jade-soft); font-size:11px; line-height:1.5; }
+.home-hero .home-location { margin-top:8px; color:var(--gold-bright); }
+.home-hero-seal { width:clamp(48px,8vw,72px); height:clamp(48px,8vw,72px); flex:0 0 auto; display:grid; place-items:center; border:1px solid rgba(225,199,127,.5); border-radius:50%; color:var(--gold-bright); font-size:clamp(22px,4vw,34px); background:radial-gradient(circle,#294b38,#0c1b15 72%); }
+.home-life-grid .panel-card { min-height:130px; }
+.home-life-grid .engine-strip { margin-top:10px; }
+.more-intro { margin-bottom:2px; }
+.more-grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); }
+.more-entry { min-width:0; display:flex; align-items:center; gap:11px; padding:12px; text-align:left; border:1px solid rgba(183,154,92,.25); border-radius:5px; background:linear-gradient(145deg,rgba(20,42,34,.86),rgba(9,20,16,.9)); }
+.more-entry:active { background:#203b2d; }
+.more-entry-icon { width:30px; flex:0 0 30px; color:var(--gold-bright); text-align:center; font-size:19px; }
+.more-entry-copy { min-width:0; display:flex; flex-direction:column; gap:4px; }
+.more-entry-copy b { color:#f0e4c4; font-size:12px; }
+.more-entry-copy small { color:var(--muted); font-size:10px; line-height:1.35; }
+.more-entry-arrow { margin-left:auto; color:var(--gold); font-size:20px; }
+@media (max-width:560px) and (orientation:portrait) {
+  .bottom-nav { gap:1px; padding-left:3px; padding-right:3px; }
+  .bottom-nav .menu-button { min-height:42px; gap:3px; font-size:7.5px; }
+  .nav-icon { font-size:13px; }
+  .home-hero { padding:13px; }
+  .home-life-grid .panel-card { min-height:0; }
+}
