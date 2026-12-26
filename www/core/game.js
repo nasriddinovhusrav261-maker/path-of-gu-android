@@ -1,4 +1,5 @@
 // PATH OF GU
+import { GAME_BALANCE, validateGameBalance } from './game-balance.js';
 // Game Core — Android Solo
 // Read-only game state and cultivation rules
 
@@ -73,9 +74,11 @@ export function makeBar(value, maximum, size = 10) {
     + '▱'.repeat(size - filled);
 }
 
-export function cultivationCost(player) {
+export function cultivationCost(player, balance = GAME_BALANCE) {
+  validateGameBalance(balance);
   const rank = Number(player.rank);
   const stage = Number(player.stage);
+  const rules = balance.cultivation;
 
   if (!Number.isInteger(rank) || rank < 1) {
     throw new Error('Некорректный ранг');
@@ -83,15 +86,16 @@ export function cultivationCost(player) {
 
   if (!Number.isInteger(stage) ||
       stage < 1 ||
-      stage > 4) {
+      stage > rules.stagesPerRank) {
     throw new Error('Некорректная ступень');
   }
 
-  return 12 + rank * 7 + stage * 3;
+  return rules.baseCost + rank * rules.rankCost + stage * rules.stageCost;
 }
 
-export function getCultivationInfo(player) {
-  const cost = cultivationCost(player);
+export function getCultivationInfo(player, balance = GAME_BALANCE) {
+  validateGameBalance(balance);
+  const cost = cultivationCost(player, balance);
   const essence = Number(player.essence);
 
   if (!Number.isFinite(essence) || essence < 0) {
@@ -101,7 +105,8 @@ export function getCultivationInfo(player) {
   return {
     cost,
     essence,
-    successChance: 0.65,
+    successChance: balance.cultivation.successChance,
+    stagesPerRank: balance.cultivation.stagesPerRank,
     canCultivate: essence >= cost,
     missingEssence: Math.max(0, cost - essence),
     message: essence < cost
@@ -563,9 +568,9 @@ async function advanceWorldDayInternal(db) {
   return day;
 }
 
-async function cultivateInternal(db, rng = Math.random) {
+async function cultivateInternal(db, rng = Math.random, balance = GAME_BALANCE) {
   const player = await getPlayer((sql, values) => db.query(sql, values));
-  const info = getCultivationInfo(player);
+  const info = getCultivationInfo(player, balance);
   const cost = info.cost;
 
   if (player.essence < cost) {
@@ -589,7 +594,7 @@ async function cultivateInternal(db, rng = Math.random) {
     throw new Error('Некорректное случайное значение');
   }
 
-  const success = roll < 0.65;
+  const success = roll < info.successChance;
   let stage = player.stage;
   let rank = player.rank;
   let rankUp = false;
@@ -597,7 +602,7 @@ async function cultivateInternal(db, rng = Math.random) {
   if (success) {
     stage += 1;
 
-    if (stage > 4) {
+    if (stage > info.stagesPerRank) {
       stage = 1;
       rank += 1;
       rankUp = true;
@@ -713,10 +718,10 @@ export async function advanceWorldDay(db) {
   );
 }
 
-export async function cultivate(db, rng = Math.random) {
+export async function cultivate(db, rng = Math.random, balance = GAME_BALANCE) {
   return withTransaction(
     db,
-    tx => cultivateInternal(tx, rng)
+    tx => cultivateInternal(tx, rng, balance)
   );
 }
 
