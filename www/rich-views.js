@@ -292,16 +292,17 @@
     const essence = p?.essence ?? 0;
     const maxEssence = p?.max_essence ?? 0;
     const cultivation = state?.cultivation;
-    const cost = Number.isFinite(Number(cultivation?.cost)) ? Number(cultivation.cost) : null;
-    const successChance = Number.isFinite(Number(cultivation?.successChance)) ? Number(cultivation.successChance) : null;
+    const cost = cultivation?.cost != null && Number.isFinite(Number(cultivation.cost)) ? Number(cultivation.cost) : null;
+    const successChance = cultivation?.successChance != null && Number.isFinite(Number(cultivation.successChance)) ? Number(cultivation.successChance) : null;
     const successPct = successChance === null ? null : Math.round(successChance * 100);
     const stagesPerRank = cultivation?.stagesPerRank ?? null;
     const pctEss = maxEssence > 0 ? Math.round((essence / maxEssence) * 100) : 0;
-    const canCultivate = cost !== null && essence >= cost;
+    const canCultivate = cultivation?.canCultivate === true;
+    const atMaxRank = cultivation?.atMaxRank === true;
 
     const actionStrip = `
       <div class="engine-strip">
-        <button class="engine-btn" type="button" data-engine-action="cultivate">✧ Культивировать (${cost === null ? "—" : cost} эсс.)</button>
+        <button class="engine-btn" type="button" data-engine-action="cultivate" ${canCultivate ? "" : "disabled"}>${atMaxRank ? "Максимальный ранг достигнут" : `✧ Культивировать (${cost === null ? "—" : cost} эсс.)`}</button>
         <button class="engine-btn secondary" type="button" data-jump-screen="gu">❖ Перейти к Гу</button>
       </div>`;
 
@@ -309,9 +310,9 @@
       return `
         ${heading("Методы культивации")}
         <div class="card-grid wide">
-          ${infoCard("Дыхание первобытного моря", "Базовая техника очищения стенок апертуры за счёт циркуляции первобытной эссенции.", [["Активен", "gold"], ["Ранг 1", ""]], true)}
-          ${infoCard("Погружение в апертуру", "Ускоряет восстановление сущности во время спокойного отдыха и медитации.", [["Доступен", ""], ["Восстановление", ""]])}
-          ${infoCard("Натиск волны", "Интенсивная тренировка стен апертуры. Выше шанс прорыва, но выше расход сущности.", [["Подготовка", "gold"], ["Риск: средний", "warn"]])}
+          ${infoCard("Дыхание первобытного моря", "Планируемая базовая техника. Пока не реализована и не влияет на шанс или стоимость культивации.", [["Активен", "gold"], ["Ранг 1", ""]], true)}
+          ${infoCard("Погружение в апертуру", "Планируемый метод. Восстановление эссенции ещё не подключено.", [["Доступен", ""], ["Восстановление", ""]])}
+          ${infoCard("Натиск волны", "Планируемый метод. Отдельные модификаторы шанса и расхода пока не реализованы.", [["Подготовка", "gold"], ["Риск: средний", "warn"]])}
         </div>
         ${actionStrip}
       `;
@@ -342,7 +343,7 @@
         ${heading("Условия для прорыва")}
         <div class="card-grid">
           ${metricCard("Эссенция", `${essence} / ${maxEssence}`, canCultivate ? "Достаточно для попытки" : `Не хватает ${cost === null ? "—" : cost - essence}`, pctEss, canCultivate ? "" : "danger")}
-          ${metricCard("Здоровье тела", `${p?.health ?? 100} / 100`, "Стабильное состояние повышает безопасность", p?.health ?? 100)}
+          ${metricCard("Здоровье тела", `${p?.health ?? "—"}${p?.health == null ? "" : " / 100"}`, p?.health == null ? "Данные о состоянии тела не загружены" : "Текущее значение из сохранения", p?.health ?? null)}
           ${metricCard("Стоимость шага", `${cost === null ? "—" : cost + " эсс."}`, "Текущий расход на 1 попытку", null, "gold")}
         </div>
         ${actionStrip}
@@ -371,9 +372,9 @@
       return `
         ${heading("Восстановление сил")}
         <div class="card-grid wide">
-          ${infoCard("Медитация тишины", "Мягко восстанавливает первобытную эссенцию в море апертуры.", [["Эссенция +", ""]])}
-          ${infoCard("Отдых с травами", `Запас трав: ${p?.herbs ?? 0}. Помогают укрепить тело и восстановить здоровье.`, [["Здоровье +", "gold"]])}
-          ${infoCard("Укрепление души", "После тяжёлых сражений или прорывов душа требует покоя.", [["Душа", ""]])}
+          ${infoCard("Медитация тишины", "Планируемая механика. Сейчас не восстанавливает эссенцию.", [["Эссенция +", ""]])}
+          ${infoCard("Отдых с травами", `Запас трав: ${p?.herbs ?? "—"}. Влияние трав на здоровье ещё не реализовано.`, [["Здоровье +", "gold"]])}
+          ${infoCard("Укрепление души", "Планируемая механика. Восстановление души пока не подключено.", [["Душа", ""]])}
         </div>
       `;
     }
