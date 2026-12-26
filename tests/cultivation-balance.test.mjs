@@ -5,9 +5,9 @@ import { cultivationCost, getCultivationInfo, cultivate } from '../www/core/game
 
 function mockDb(initial) {
   const player = { ...initial };
-  return {
+  const db = {
     player,
-    transaction: async action => action(this),
+    transaction: async action => action(db),
     query: async (sql) => {
       if (sql.includes('FROM players')) return [{ ...player }];
       throw new Error('Unexpected query: ' + sql);
@@ -22,6 +22,7 @@ function mockDb(initial) {
       throw new Error('Unexpected SQL: ' + sql);
     }
   };
+  return db;
 }
 
 const playerSeed = { name:'Test', age:20, family:'Test', talent:'Test', rank:1, stage:1, essence:100, max_essence:100, health:100, stones:0, herbs:0, meat:0, strength:1, agility:1, constitution:1, intelligence:1, perception:1, spirit:1, luck:1, region:'Восточные равнины', location:'Торговая деревня Линь' };
