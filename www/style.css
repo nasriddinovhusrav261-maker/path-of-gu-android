@@ -1131,3 +1131,138 @@ body[data-current-screen^="chronicle"] {
     transition: none !important;
   }
 }
+
+
+/* ── UI review: touch-first navigation and readable section layout ─────── */
+.bottom-nav {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 4px;
+  overflow: visible;
+  padding-left: max(8px, env(safe-area-inset-left));
+  padding-right: max(8px, env(safe-area-inset-right));
+}
+
+.bottom-nav .menu-button {
+  min-width: 0;
+  width: 100%;
+  min-height: 46px;
+  padding: 5px 3px;
+  font-size: clamp(8px, 1.05vw, 10px);
+  white-space: normal;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.bottom-nav .menu-button span:last-child {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.bottom-nav .menu-button.active {
+  border-bottom-color: var(--gold-bright);
+}
+
+.section-sidebar {
+  overscroll-behavior: contain;
+}
+
+.action-button {
+  min-height: 40px;
+  font-size: 12px;
+}
+
+.action-button:focus-visible,
+.engine-btn:focus-visible,
+.bottom-nav .menu-button:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 2px;
+}
+
+.page-body {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.panel-card {
+  min-width: 0;
+}
+
+@media (max-width: 700px) {
+  .bottom-nav {
+    grid-template-columns: repeat(8, minmax(64px, 1fr));
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+
+  .bottom-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .bottom-nav .menu-button {
+    min-height: 48px;
+    font-size: 9px;
+  }
+
+  .action-button {
+    min-height: 42px;
+    padding: 8px 10px;
+  }
+}
+
+@media (max-width: 560px) and (orientation: portrait) {
+  .bottom-nav {
+    grid-template-columns: repeat(8, minmax(68px, 1fr));
+    padding-top: 5px;
+    padding-bottom: calc(5px + var(--safe-bottom));
+  }
+
+  .section-sidebar {
+    max-height: min(34vh, 230px);
+  }
+
+  .scene-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .page-body {
+    padding: 12px 12px calc(16px + var(--safe-bottom));
+  }
+
+  .page-header {
+    gap: 8px;
+    padding: 10px 12px;
+  }
+
+  .page-header h1 {
+    font-size: 18px;
+  }
+
+  .page-subtitle {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .card-grid,
+  .card-grid.wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stat-row {
+    grid-template-columns: minmax(78px, 0.8fr) minmax(50px, 1fr) 34px;
+    gap: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .card-grid,
+  .card-grid.wide {
+    grid-template-columns: 1fr;
+  }
+
+  .scene-actions {
+    grid-template-columns: 1fr;
+  }
+}
