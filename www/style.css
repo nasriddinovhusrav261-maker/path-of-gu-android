@@ -1266,3 +1266,52 @@ body[data-current-screen^="chronicle"] {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ── Character dossier: compact, readable facts without fake stat bars ── */
+.character-stat-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 38px;
+  padding: 7px 2px;
+  border-bottom: 1px solid rgba(183, 154, 92, 0.14);
+}
+
+.character-stat-row:last-child {
+  border-bottom: 0;
+}
+
+.character-stat-row span {
+  color: var(--text-muted, #a99e87);
+  font-size: 12px;
+}
+
+.character-stat-row strong {
+  color: var(--text-primary, #eee4ce);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+body[data-current-screen^="character"] .page-body {
+  gap: 12px;
+}
+
+body[data-current-screen^="character"] .hint-box {
+  line-height: 1.5;
+}
+
+@media (max-width: 560px) {
+  .character-stat-row {
+    min-height: 42px;
+  }
+
+  .character-stat-row span {
+    font-size: 13px;
+  }
+
+  .character-stat-row strong {
+    font-size: 14px;
+  }
+}
