@@ -167,108 +167,119 @@
   // ── 2. CHARACTER ──────────────────────────────────────────────────────────
   function buildCharacterView(state, key) {
     const p = state?.player;
-    const stats = [
-      ["Сила", p?.strength ?? 10],
-      ["Ловкость", p?.agility ?? 10],
-      ["Телосложение", p?.constitution ?? 10],
-      ["Интеллект", p?.intelligence ?? 10],
-      ["Восприятие", p?.perception ?? 10],
-      ["Дух", p?.spirit ?? 10],
-      ["Удача", p?.luck ?? 10]
+    const known = (value) => value !== null && value !== undefined && value !== "";
+    const show = (value, suffix = "") => known(value) ? `${escapeHtml(value)}${suffix}` : "—";
+    const statFields = [
+      ["Сила", "strength"],
+      ["Ловкость", "agility"],
+      ["Телосложение", "constitution"],
+      ["Интеллект", "intelligence"],
+      ["Восприятие", "perception"],
+      ["Дух", "spirit"],
+      ["Удача", "luck"]
     ];
+    const availableStats = p
+      ? statFields.filter(([, field]) => known(p[field]))
+      : [];
+    const statList = availableStats.length
+      ? `<div class="panel-card"><div class="stat-list">${availableStats.map(([label, field]) => `
+          <div class="character-stat-row">
+            <span>${escapeHtml(label)}</span>
+            <strong>${show(p[field])}</strong>
+          </div>`).join("")}</div></div>`
+      : infoCard("Характеристики не загружены", "Когда игровые данные персонажа будут доступны, здесь появятся подтверждённые значения.");
 
-    if (has(key, "душа")) {
+    if (!p) {
       return `
-        ${heading("Состояние души")}
-        <div class="card-grid">
-          ${metricCard("Основа души", "Спокойная", "Ясность ума помогает контролировать Гу", 82, "accent", true)}
-          ${metricCard("Дух", `${p?.spirit ?? 10}`, "Устойчивость к духовному давлению", ((p?.spirit ?? 10) / 25) * 100)}
-          ${metricCard("Восприятие", `${p?.perception ?? 10}`, "Чуткость к аномалиям и засадам", ((p?.perception ?? 10) / 25) * 100, "gold")}
-        </div>
-        ${heading("Развитие души")}
+        ${heading("Досье персонажа")}
         <div class="card-grid wide">
-          ${infoCard("Закалка воли", "Концентрация во время медитации и опасных боёв укрепляет душу.", [["Доступно", "gold"]])}
-          ${infoCard("Шрамы души", "Тяжёлые поражения и срывы прорыва ослабляют контроль над Гу.", [["Нет повреждений", ""]])}
+          ${infoCard("Нет данных персонажа", "Сохранение ещё не передало сведения в этот раздел. Перезагрузи игру или проверь загрузку сохранения.", [["Ожидание данных", "warn"]], true)}
         </div>
       `;
     }
 
-    if (has(key, "аппертура")) {
-      const ess = p?.essence ?? 100;
-      const max = p?.max_essence ?? 100;
+    if (has(key, "душа")) {
+      const soulStats = availableStats.filter(([, field]) => field === "spirit" || field === "perception");
       return `
-        ${heading("Внутренняя апертура")}
+        ${heading("Духовные характеристики")}
+        ${soulStats.length ? `
+          <div class="card-grid">
+            ${soulStats.map(([label, field]) => metricCard(label, show(p[field]), "Значение из данных персонажа")).join("")}
+          </div>
+        ` : infoCard("Нет подтверждённых данных", "Отдельный уровень души и её повреждения пока не хранятся в профиле персонажа. Здесь не показываются вымышленные показатели.")}
+        ${heading("Состояние души")}
+        ${infoCard("Система повреждений души", "Покажет травмы, восстановление и влияние на контроль Гу после подключения соответствующих игровых данных.", [["Информация пока не подключена", "warn"]])}
+      `;
+    }
+
+    if (has(key, "аппертура")) {
+      const essence = p.essence;
+      const maxEssence = p.max_essence;
+      const pct = Number.isFinite(Number(essence)) && Number(maxEssence) > 0
+        ? Math.max(0, Math.min(100, Number(essence) / Number(maxEssence) * 100))
+        : null;
+      return `
+        ${heading("Сведения об апертуре")}
         <div class="card-grid">
-          ${metricCard("Первобытное море", `${ess} / ${max}`, `Ранг ${p?.rank ?? 1} · Ступень ${p?.stage ?? 1}/4`, max ? Math.round((ess / max) * 100) : 0, "gold", true)}
-          ${metricCard("Плотность стен", `${(p?.stage ?? 1) * 25}%`, "Укрепляются при каждом прорыве", (p?.stage ?? 1) * 25)}
-          ${metricCard("Вместимость Гу", "0 / 3", "Свободных слотов в апертуре: 3", 0)}
+          ${metricCard("Ранг", known(p.rank) ? rankName(Number(p.rank)) : "—", "Текущий ранг культиватора", null, "gold", true)}
+          ${metricCard("Ступень", show(p.stage, " / 4"), "Ступень внутри текущего ранга")}
+          ${metricCard("Первобытная эссенция", known(essence) && known(maxEssence) ? `${show(essence)} / ${show(maxEssence)}` : "—", "Текущий запас", pct)}
+          ${metricCard("Талант", show(p.talent), "Значение из профиля персонажа")}
         </div>
-        ${heading("Состояние стенок")}
-        <div class="card-grid wide">
-          ${infoCard("Мембрана апертуры", "Удерживает давление первобытного моря. Для перехода на новый ранг стены нужно пробить.", [["Стабильна", ""]])}
-          ${infoCard("Отзвук сущности", "Чем выше талант, тем быстрее восстанавливается уровень моря.", [[`Талант: ${p?.talent ?? "Не определён"}`, "gold"]])}
+        <div class="hint-box">Управление медитацией, расходом эссенции и прорывом находится в разделе «Культивация». Здесь отображаются только сведения о персонаже.</div>
+        <div class="engine-strip">
+          <button class="engine-btn" type="button" data-jump-screen="cultivation">Перейти к культивации</button>
         </div>
       `;
     }
 
     if (has(key, "тело")) {
-      const hp = p?.health ?? 100;
       return `
         ${heading("Физическое состояние")}
         <div class="card-grid">
-          ${metricCard("Здоровье", `${hp} / 100`, hp >= 70 ? "Раны отсутствуют" : "Требуется лечение", hp, hp < 45 ? "danger" : "")}
-          ${metricCard("Сила", `${p?.strength ?? 10}`, "Физический натиск и выносливость", ((p?.strength ?? 10) / 25) * 100, "gold")}
-          ${metricCard("Ловкость", `${p?.agility ?? 10}`, "Скорость реакции и уклонения", ((p?.agility ?? 10) / 25) * 100)}
-          ${metricCard("Телосложение", `${p?.constitution ?? 10}`, "Запас сил и сопротивление ядам", ((p?.constitution ?? 10) / 25) * 100)}
+          ${metricCard("Здоровье", show(p.health, " / 100"), "Текущее значение из сохранения", known(p.health) ? Math.max(0, Math.min(100, Number(p.health))) : null, known(p.health) && Number(p.health) < 45 ? "danger" : "")}
         </div>
-        ${heading("Особенности и трансформации")}
-        <div class="card-grid wide">
-          ${infoCard("Смертное тело", "Обычное тело культиватора, способное вмещать и питать Гу.", [["Норма", ""]])}
-          ${infoCard("Трансформации", "Особые Гу и техники способны навсегда менять плоть и кости.", [["Нет активных", ""]])}
-        </div>
+        ${heading("Физические характеристики")}
+        ${availableStats.length ? `
+          <div class="card-grid">
+            ${availableStats.filter(([, field]) => ["strength", "agility", "constitution"].includes(field)).map(([label, field]) => metricCard(label, show(p[field]), "Значение из данных персонажа")).join("") || infoCard("Нет данных", "Физические характеристики ещё не заполнены.")}
+          </div>
+        ` : infoCard("Нет данных", "Физические характеристики ещё не загружены.")}
+        ${heading("Травмы и эффекты")}
+        ${infoCard("Сведения о травмах", "Подробные травмы, болезни и временные эффекты появятся здесь после подключения этих данных к профилю.", [["Не подключено", "warn"]])}
       `;
     }
 
     if (has(key, "внешность")) {
       return `
-        ${heading("Облик персонажа")}
-        <div class="card-grid wide">
-          ${infoCard(p?.name ?? "Путник", `Возраст: ${p?.age ?? 15} лет. Одежда простого странника, незаметная среди торговцев и клановых учеников.`, [["Неприметный вид", ""], ["Ранг 1", "gold"]], true)}
-          ${infoCard("Осанка и взгляд", "Спокойный взгляд и ровное дыхание выдают дисциплинированного ученика.", [["Аура скрыта", ""]])}
-        </div>
+        ${heading("Внешность персонажа")}
+        ${infoCard("Внешний облик", "В текущем сохранении нет структурированных данных о лице, телосложении, одежде и внешних особенностях. Не буду подменять их случайным описанием.", [["Ожидает систему внешности", "warn"]], true)}
       `;
     }
 
     if (has(key, "характеристики")) {
       return `
-        ${heading("Все характеристики")}
-        <div class="panel-card">
-          <div class="stat-list">
-            ${stats.map(([label, val]) => statRow(label, val, 25)).join("")}
-          </div>
-        </div>
-        <div class="engine-strip">
-          <button class="engine-btn secondary" type="button" data-engine-action="profile">◉ Обновить досье</button>
-        </div>
+        ${heading("Характеристики")}
+        ${statList}
+        <div class="hint-box">Здесь отображаются только значения, которые действительно получены из сохранения. Шкалы и скрытые пределы не предполагаются.</div>
       `;
     }
 
+    const location = [p.region, p.location].filter(known).join(" · ");
     return `
-      ${heading("Профиль культиватора")}
+      ${heading("Досье культиватора")}
       <div class="card-grid">
-        ${metricCard("Имя", p?.name ?? "Путник", p?.family ? `Род: ${p.family}` : "Свободный путник", null, "gold", true)}
-        ${metricCard("Возраст", `${p?.age ?? 15} лет`, `Талант: ${p?.talent ?? "Не определён"}`)}
-        ${metricCard("Ранг", rankName(p?.rank ?? 1), `Ступень ${p?.stage ?? 1} / 4`)}
-        ${metricCard("Здоровье", `${p?.health ?? 100} / 100`, "Физическое состояние", p?.health ?? 100)}
+        ${metricCard("Имя", show(p.name), known(p.family) ? `Семья: ${escapeHtml(p.family)}` : "Семья не указана", null, "gold", true)}
+        ${metricCard("Возраст", show(p.age, " лет"), "Возраст персонажа")}
+        ${metricCard("Талант", show(p.talent), "Показатель из сохранения")}
+        ${metricCard("Ранг", known(p.rank) ? rankName(Number(p.rank)) : "—", known(p.stage) ? `Ступень ${show(p.stage)} / 4` : "Ступень не указана")}
+        ${metricCard("Здоровье", show(p.health, " / 100"), "Физическое состояние", known(p.health) ? Math.max(0, Math.min(100, Number(p.health))) : null)}
+        ${metricCard("Местоположение", location || "—", "Текущий регион и локация")}
       </div>
-      ${heading("Базовые параметры")}
-      <div class="panel-card">
-        <div class="stat-list">
-          ${stats.map(([label, val]) => statRow(label, val, 25)).join("")}
-        </div>
-      </div>
+      ${heading("Базовые характеристики")}
+      ${statList}
       <div class="engine-strip">
-        <button class="engine-btn secondary" type="button" data-engine-action="profile">◉ Обновить досье</button>
+        <button class="engine-btn secondary" type="button" data-engine-action="profile">Открыть текстовое досье</button>
       </div>
     `;
   }
