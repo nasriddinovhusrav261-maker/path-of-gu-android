@@ -135,19 +135,24 @@
   function buildHomeView(state) {
     const p = state?.player;
     const stats = state?.statistics;
-    const stones = p?.stones ?? 500;
-    const essence = p?.essence ?? 100;
-    const maxEssence = p?.max_essence ?? 100;
-    const health = p?.health ?? 100;
-    const pctEss = maxEssence ? Math.round((essence / maxEssence) * 100) : 0;
+    const stones = p?.stones;
+    const essence = p?.essence;
+    const maxEssence = p?.max_essence;
+    const health = p?.health;
+    const pctEss = Number.isFinite(Number(essence)) && Number(maxEssence) > 0
+      ? Math.round((Number(essence) / Number(maxEssence)) * 100)
+      : null;
+    const location = p?.location || "Местоположение не загружено";
+    const region = p?.region || "Регион не загружен";
 
     return `
-      ${heading("Краткая сводка")}
+      ${heading("Состояние персонажа")}
       <div class="card-grid">
-        ${metricCard("Камни сущности", `${stones}`, "Валюта культиваторов", null, "gold", true)}
-        ${metricCard("Эссенция", `${essence} / ${maxEssence}`, "Готова к питанию Гу и культивации", pctEss)}
-        ${metricCard("Здоровье", `${health} / 100`, health >= 70 ? "Тело в хорошем состоянии" : "Требуется отдых", health, health < 45 ? "danger" : "")}
-        ${stats ? metricCard("Живой мир", `${stats.alive} NPC`, `Семей: ${stats.families} · В пути: ${stats.activeTrips}`) : metricCard("Локация", "Рынок трёх дорог", "Восточные равнины")}
+        ${metricCard("Первобытные камни", stones ?? "—", p ? "Доступная валюта" : "Игровые данные не загружены", null, "gold", true)}
+        ${metricCard("Эссенция", p ? `${essence} / ${maxEssence}` : "—", p ? "Запас первобытной эссенции" : "Нет данных сохранения", pctEss)}
+        ${metricCard("Состояние тела", health ?? "—", p ? (health >= 70 ? "Состояние стабильное" : "Требуется восстановление") : "Нет данных сохранения", p ? health : null, p && health < 45 ? "danger" : "")}
+        ${metricCard("Местоположение", location, region)}
+        ${stats ? metricCard("Жители мира", `${stats.alive} NPC`, `Семей: ${stats.families} · В пути: ${stats.activeTrips}`) : metricCard("Живой мир", "—", "Статистика мира не загружена")}
       </div>
       ${heading("Быстрые переходы")}
       <div class="engine-strip">
