@@ -723,19 +723,19 @@ const navigationTree = Object.fromEntries(
   ])
 );
 
-function findNavigationNode(screenId) {
-  const parts = screenId.split(".");
-  let nodes = navigationTree[parts[0]];
-  let found = null;
-
-  for (let i = 1; i < parts.length; i++) {
-    if (!nodes) return null;
-    found = nodes.find(node => node.id === parts.slice(0, i + 1).join("."));
-    if (!found) return null;
-    nodes = found.children;
+// Stable IDs are looked up directly: translated labels must never determine
+// whether a button opens. This also supports nested IDs with arbitrary depth.
+const navigationNodes = new Map();
+function indexNavigation(nodes) {
+  for (const node of nodes) {
+    navigationNodes.set(node.id, node);
+    indexNavigation(node.children || []);
   }
+}
+Object.values(navigationTree).forEach(indexNavigation);
 
-  return parts.length === 1 ? null : found;
+function findNavigationNode(screenId) {
+  return navigationNodes.get(String(screenId)) || null;
 }
 
 function renderScreen(screenId) {
@@ -820,7 +820,14 @@ function renderScreen(screenId) {
   }
 
   if (typeof window.renderRichView === "function") {
-    window.renderRichView(screenId, window.__PATH_OF_GU_STATE__ || null, node);
+    try {
+      window.renderRichView(screenId, window.__PATH_OF_GU_STATE__ || null, node);
+    } catch (error) {
+      console.error("[Path of Gu] Ошибка раздела", screenId, error);
+      const content = document.getElementById("rich-content");
+      if (content) content.textContent = "Не удалось отобразить раздел. Данные сохранения не изменены.";
+      elements.activity.textContent = "Ошибка отображения: " + (error?.message || "неизвестная ошибка");
+    }
   }
 
   document.querySelectorAll("[data-screen]").forEach(button => {
