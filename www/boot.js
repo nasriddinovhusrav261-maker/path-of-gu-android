@@ -228,6 +228,10 @@ async function openGame(menuAction, menuButton) {
       'Оно не перезаписывалось. ' +
       (error?.message || '');
 
+    const startMenu = document.getElementById('start-menu');
+    const gameApp = document.getElementById('game-app');
+    if (startMenu) startMenu.hidden = false;
+    if (gameApp) gameApp.hidden = true;
     showLog(message);
     window.alert(message);
   } finally {
