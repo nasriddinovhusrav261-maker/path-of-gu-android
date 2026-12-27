@@ -692,7 +692,8 @@ const nestedNavigation = {
 };
 
 function makeNavigationNode(parentId, id, title, rootId = parentId) {
-  const oldFullId = `${parentId}.${id}`;
+  // Historical stable-ID key contains a spelling variant; keep it only for lookup.
+  const oldFullId = `${parentId}.${id}`.replace("character.апертура", "character.аппертура");
   const stableIds = window.PATH_OF_GU_NAVIGATION_IDS;
 
   if (!stableIds || !stableIds[oldFullId]) {
