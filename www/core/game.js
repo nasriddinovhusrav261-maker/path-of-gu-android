@@ -259,6 +259,15 @@ export async function loadGameState(query) {
   };
 }
 
+export function calculateMeditation(player, balance = GAME_BALANCE) {
+  validateGameBalance(balance);
+  const current = Number(player?.essence);
+  const max = Number(player?.max_essence);
+  if (!Number.isSafeInteger(current) || !Number.isSafeInteger(max) || current < 0 || max < 0 || current > max) throw new Error('Некорректная эссенция персонажа');
+  const recovered = Math.min(max - current, balance.cultivation.meditationRecovery);
+  return { before: current, after: current + recovered, recovered, changed: recovered > 0 };
+}
+
 // ============================================================
 // Порт записывающей логики из ~/path_of_gu_core
 // bot/game.py: cultivate(), travel()
@@ -733,6 +742,15 @@ export async function advanceWorldDay(db) {
     db,
     tx => advanceWorldDayInternal(tx)
   );
+}
+
+export async function meditate(db, balance = GAME_BALANCE) {
+  return withTransaction(db, async tx => {
+    const player = await getPlayer((sql, values) => tx.query(sql, values));
+    const result = calculateMeditation(player, balance);
+    if (result.changed) await updatePlayer(tx, { essence: result.after });
+    return { ...result, message: result.changed ? `Медитация восстановила ${result.recovered} эссенции. Запас: ${result.after}/${player.max_essence}.` : 'Апертура полностью заполнена.' };
+  });
 }
 
 export async function cultivate(db, rng = Math.random, balance = GAME_BALANCE) {

@@ -12,7 +12,8 @@ export const GAME_BALANCE = Object.freeze({
     baseCost: 12,
     rankCost: 7,
     stageCost: 3,
-    stagesPerRank: 4
+    stagesPerRank: 4,
+    meditationRecovery: 10
   })
 });
 
@@ -37,5 +38,6 @@ export function validateGameBalance(balance = GAME_BALANCE) {
       throw new Error(`Некорректная настройка баланса: ${key}`);
     }
   }
+  if (typeof rules.meditationRecovery !== 'number' || !Number.isSafeInteger(rules.meditationRecovery) || rules.meditationRecovery < 1) throw new Error('Некорректное восстановление медитации');
   return true;
 }

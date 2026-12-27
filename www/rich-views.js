@@ -156,7 +156,7 @@
       </div>
       ${heading("Быстрые переходы")}
       <div class="engine-strip">
-        <button class="engine-btn" type="button" data-engine-action="cultivate">✧ Медитировать</button>
+        <button class="engine-btn" type="button" data-engine-action="meditate">✧ Медитировать</button>
         <button class="engine-btn secondary" type="button" data-engine-action="travel">◇ Отправиться в путь</button>
         <button class="engine-btn secondary" type="button" data-jump-screen="gu">❖ Управление Gu</button>
         <button class="engine-btn secondary" type="button" data-jump-screen="chronicle">錄 Летопись (${chronicleEntries.length})</button>
@@ -302,6 +302,7 @@
 
     const actionStrip = `
       <div class="engine-strip">
+        <button class="engine-btn secondary" type="button" data-engine-action="meditate" ${p && Number(p.essence) < Number(p.max_essence) ? "" : "disabled"}>Медитация</button>
         <button class="engine-btn" type="button" data-engine-action="cultivate" ${canCultivate ? "" : "disabled"}>${atMaxRank ? "Максимальный ранг достигнут" : `✧ Культивировать (${cost === null ? "—" : cost} эсс.)`}</button>
         <button class="engine-btn secondary" type="button" data-jump-screen="gu">❖ Перейти к Гу</button>
       </div>`;
@@ -477,52 +478,12 @@
   }
 
   // ── 6. EQUIPMENT ──────────────────────────────────────────────────────────
-  function buildEquipmentView(key) {
-    if (has(key, "оружие")) {
-      return `
-        ${heading("Слоты оружия")}
-        <div class="card-grid wide">
-          ${infoCard("Правая рука · Пусто", "Клинок, жезл или посох для усиления атак в ближнем бою.", [["Основное", "gold"]])}
-          ${infoCard("Левая рука · Пусто", "Лёгкий кинжал, щит или вспомогательный фокус.", [["Дополнительное", ""]])}
-        </div>
-      `;
-    }
-    if (has(key, "одежда")) {
-      return `
-        ${heading("Слоты одежды")}
-        <div class="card-grid wide">
-          ${infoCard("Верхняя одежда · Походный халат", "Простая ткань путника, защищает от ветра и дорожной пыли.", [["Обычное", ""]], true)}
-          ${infoCard("Нижняя одежда · Дорожные сапоги", "Удобная обувь для долгих переходов по равнинам.", [["Обычное", ""]])}
-        </div>
-      `;
-    }
-    if (has(key, "артефакты", "аксессуары")) {
-      return `
-        ${heading("Аксессуары и артефакты")}
-        <div class="card-grid wide">
-          ${infoCard("Амулет · Пусто", "Талисманы оберегают душу или ускоряют восстановление эссенции.", [["Слот", "gold"]])}
-          ${infoCard("Кольцо · Пусто", "Редкие кольца расширяют хранилище или дают скрытые бонусы.", [["Слот", ""]])}
-        </div>
-      `;
-    }
-    return `
-      ${heading("Сводка экипировки")}
-      <div class="card-grid">
-        ${metricCard("Экипировано", "2 / 6", "Базовая одежда путника", 33, "gold", true)}
-        ${metricCard("Защита", "Низкая", "Улучшается одеждой и Гу")}
-        ${metricCard("Артефакты", "0", "Не обнаружены")}
-      </div>
-      ${heading("Активные слоты")}
-      <div class="card-grid wide">
-        ${infoCard("Оружие · Не выбрано", "Можно приобрести у кузнеца на рынке трёх дорог.", [["Свободно", ""]])}
-        ${infoCard("Одежда · Походный халат", "Лёгкая, неприметная, подходит для странствий.", [["Надето", "gold"]])}
-        ${infoCard("Аксессуары · Пусто", "Амулеты, кольца и знаки принадлежности к клану.", [["Свободно", ""]])}
-      </div>
-    `;
+  function buildEquipmentView(state, key) {
+    return `${heading("Экипировка")}${infoCard("Данные экипировки", "Система принадлежности и слотов ещё не подключена. Предметы не назначаются автоматически.", [["Не реализовано", "warn"]])}`;
   }
 
-  // ── 7. ENCYCLOPEDIA ───────────────────────────────────────────────────────
-  function buildEncyclopediaView(key) {
+
+    function buildEncyclopediaView(key) {
     const sections = {
       существа: [
         ["Дикий вепрь", "Обычный зверь равнин. Опасен стаями, источник мяса.", ["Опасность: низкая", ""]],
@@ -574,82 +535,18 @@
   // ── 8. INVENTORY ──────────────────────────────────────────────────────────
   function buildInventoryView(state, key) {
     const p = state?.player;
-    const stones = p?.stones ?? 500;
-    const herbs = p?.herbs ?? 0;
-    const meat = p?.meat ?? 0;
-
-    if (has(key, "хранилище")) {
-      return `
-        ${heading("Личное хранилище")}
-        <div class="card-grid">
-          ${metricCard("Свободные ячейки", "12 / 20", "Дорожная сумка путника", 60, "gold", true)}
-          ${metricCard("Общий вес", "Лёгкий", "Скорость передвижения не снижена", 25)}
-        </div>
-        ${infoCard("Сортировка", "Храни редкие материалы отдельно от расходников для быстрого доступа в бою.", [["Удобство", ""]])}
-      `;
-    }
-
-    if (has(key, "расходные")) {
-      return `
-        ${heading("Расходные предметы")}
-        <div class="card-grid wide">
-          ${metricCard("Травы", `${herbs}`, "Используются для лечения ран и алхимии", null, "accent")}
-          ${metricCard("Мясо", `${meat}`, "Восстанавливает силы и кормит плотоядных Гу")}
-        </div>
-      `;
-    }
-
-    return `
-      ${heading("Личные запасы")}
-      <div class="card-grid">
-        ${metricCard("Первобытные камни", `${stones}`, "Основная валюта и источник эссенции", null, "gold", true)}
-        ${metricCard("Травы", `${herbs}`, "Для лечения и алхимии")}
-        ${metricCard("Мясо", `${meat}`, "Питание в дороге и для Гу")}
-        ${metricCard("Свободные ячейки", "12 / 20", "Место в дорожной сумке", 60)}
-      </div>
-      ${heading("Быстрое действие")}
-      <div class="engine-strip">
-        <button class="engine-btn secondary" type="button" data-engine-action="inventory">▧ Сверить запасы</button>
-      </div>
-    `;
+    const show = v => v == null ? "—" : escapeHtml(v);
+    return `${heading("Личные запасы")}${p ? `<div class="card-grid">${metricCard("Первобытные камни", show(p.stones), "Из сохранения")}${metricCard("Травы", show(p.herbs), "Из сохранения")}${metricCard("Мясо", show(p.meat), "Из сохранения")}</div>` : infoCard("Нет данных", "Сохранение персонажа не загружено.")}${infoCard("Хранилище", "Вместимость и вес пока не рассчитываются.", [["Не реализовано", "warn"]])}`;
   }
 
-  // ── 9. MAP / TRAVEL ───────────────────────────────────────────────────────
-  function buildMapView(state, key) {
-    const s = state?.statistics;
-    if (has(key, "маршруты", "путешествия")) {
-      return `
-        ${heading("Доступные маршруты")}
-        <div class="card-grid wide">
-          ${infoCard("Тракт к рынку", "Утоптанная дорога, охраняется патрулями мелких кланов.", [["1 день пути", "gold"], ["Низкий риск", ""]], true)}
-          ${infoCard("Тропа через перевал", "Быстрее, но встречаются дикие звери и горный туман.", [["1 день пути", ""], ["Средний риск", "warn"]])}
-        </div>
-        <div class="engine-strip">
-          <button class="engine-btn" type="button" data-engine-action="travel">◇ Отправиться в путь (+1 день)</button>
-        </div>
-      `;
-    }
 
-    return `
-      ${heading("Известные земли")}
-      <div class="card-grid wide">
-        ${infoCard("Восточные равнины", "Широкие торговые пути, зелёные холмы и множество мелких кланов.", [["Текущий регион", "gold"], ["Безопасно", ""]], true)}
-        ${infoCard("Рынок трёх дорог", "Шумный перекрёсток, где встречаются странствующие культиваторы и торговцы.", [["Поселение", ""]])}
-        ${infoCard("Горные перевалы", "Туманные тропы, скрывающие редкие травы и диких Гу.", [["Опасность: средняя", "warn"]])}
-      </div>
-      ${s ? `<div class="card-grid">
-        ${metricCard("Живых NPC", `${s.alive}`, "Действуют в мире")}
-        ${metricCard("Семей", `${s.families}`, "Роды и кланы")}
-        ${metricCard("В пути", `${s.activeTrips}`, "Активные путешествия NPC")}
-      </div>` : ""}
-      <div class="engine-strip">
-        <button class="engine-btn" type="button" data-engine-action="travel">◇ Отправиться в путь (+1 день)</button>
-      </div>
-    `;
+    function buildMapView(state, key) {
+    const p = state?.player;
+    return `${heading("Текущее местоположение")}${p ? infoCard(p.location ?? "—", p.region ?? "Регион не загружен", [["Из сохранения", "gold"]]) : infoCard("Нет данных", "Местоположение не загружено.")}${infoCard("Карта и маршруты", "Выбор маршрута на карте пока не подключён.", [["Не реализовано", "warn"]])}`;
   }
 
-  // ── 10. JOURNAL ───────────────────────────────────────────────────────────
-  function buildJournalView(key) {
+
+    function buildJournalView(key) {
     if (has(key, "контракты")) {
       return `
         ${heading("Контракты и поручения")}
@@ -682,33 +579,12 @@
   // ── 11. BATTLE ────────────────────────────────────────────────────────────
   function buildBattleView(state, key) {
     const p = state?.player;
-    if (has(key, "тактика")) {
-      return `
-        ${heading("Боевые принципы")}
-        <div class="card-grid wide">
-          ${infoCard("Оценка противника", "Всегда учитывай ранг и количество Гу врага до начала схватки.", [["Разведка", "gold"]])}
-          ${infoCard("Сохранение эссенции", "Мастер Гу без сущности — обычная цель. Не трать всё на первый удар.", [["Ресурсы", ""]])}
-          ${infoCard("Отступление", "Побег ради выживания — обычная мудрость на пути бессмертного.", [["Выживание", "warn"]])}
-        </div>
-      `;
-    }
-    return `
-      ${heading("Боевая готовность")}
-      <div class="card-grid">
-        ${metricCard("Здоровье", `${p?.health ?? 100} / 100`, "Состояние тела", p?.health ?? 100)}
-        ${metricCard("Эссенция", `${p?.essence ?? 100} / ${p?.max_essence ?? 100}`, "Топливо для Гу", p?.max_essence ? Math.round(((p.essence ?? 0) / p.max_essence) * 100) : 100, "gold")}
-        ${metricCard("Активные Гу", "0 / 3", "Слоты свободны", 0, "danger")}
-      </div>
-      ${heading("Подготовка")}
-      <div class="card-grid wide">
-        ${infoCard("Боевой план", "Назначь атакующих и защитных Гу в разделе «Управление Gu» перед опасными походами.", [["Рекомендация", "gold"]], true)}
-        ${infoCard("История сражений", "Победы, поражения и отступления будут записываться автоматически.", [["Схваток: 0", ""]])}
-      </div>
-    `;
+    const show = v => v == null ? "—" : escapeHtml(v);
+    return `${heading("Боевая готовность")}${p ? `<div class="card-grid">${metricCard("Состояние тела", show(p.health), "Из сохранения")}${metricCard("Эссенция", `${show(p.essence)} / ${show(p.max_essence)}`, "Из сохранения")}</div>` : infoCard("Нет данных", "Персонаж не загружен.")}${infoCard("Сражение", "Боевой экран не подключён к этому состоянию.", [["Не реализовано", "warn"]])}`;
   }
 
-  // ── 12. PROFESSIONS ───────────────────────────────────────────────────────
-  function buildProfessionsView(key) {
+
+    function buildProfessionsView(key) {
     if (has(key, "рецепты")) {
       return `
         ${heading("Рецепты и схемы")}
@@ -885,7 +761,7 @@
       cultivation: () => buildCultivationView(state, key),
       collection: () => buildCollectionView(key),
       gu: () => buildGuView(key),
-      equipment: () => buildEquipmentView(key),
+      equipment: () => buildEquipmentView(state, key),
       encyclopedia: () => buildEncyclopediaView(key),
       inventory: () => buildInventoryView(state, key),
       map: () => buildMapView(state, key),

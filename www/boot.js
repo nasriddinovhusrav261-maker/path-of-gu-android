@@ -331,7 +331,9 @@ function onDocumentClick(event) {
     const engineAction = engineBtn.dataset.engineAction;
     let action = null;
 
-    if (engineAction === 'cultivate') {
+    if (engineAction === 'meditate') {
+      action = async () => (await Game.meditate(database)).message;
+    } else if (engineAction === 'cultivate') {
       action = async () => {
         const result = await Game.cultivate(database);
         return result.message;
