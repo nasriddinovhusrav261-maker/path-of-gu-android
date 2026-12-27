@@ -1,3 +1,8 @@
+(() => {
+"use strict";
+
+// Initialize navigation before any event handler can call it.
+const navigationStack = [];
 const elements = {
   title: document.getElementById("view-title"),
   description: document.getElementById("view-description"),
@@ -718,8 +723,6 @@ const navigationTree = Object.fromEntries(
   ])
 );
 
-const navigationStack = [];
-
 function findNavigationNode(screenId) {
   const parts = screenId.split(".");
   let nodes = navigationTree[parts[0]];
@@ -886,3 +889,5 @@ document.querySelectorAll("[data-menu-action]").forEach(button => {
 
 window.goBack = goBack;
 setScreen("home");
+
+})();
