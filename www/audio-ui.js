@@ -8,14 +8,17 @@
     if(!samples[kind] || typeof ctx.decodeAudioData !== 'function' || typeof atob !== 'function') return false;
     if(!cache.has(kind)){
       const bytes=Uint8Array.from(atob(samples[kind]), c=>c.charCodeAt(0));
-      cache.set(kind,ctx.decodeAudioData(bytes.buffer).catch(()=>null));
+      const pending=Promise.resolve().then(()=>ctx.decodeAudioData(bytes.buffer));
+      cache.set(kind,pending);
+      pending.catch(()=>{if(cache.get(kind)===pending)cache.delete(kind);});
     }
     cache.get(kind).then(buffer=>{
-      if(!buffer || !settings.enabled || !(Number(settings.volume)>0)) return;
+      if(!settings.enabled || !(Number(settings.volume)>0)) return;
+      if(!buffer){fallback(kind,ctx.currentTime);return;}
       const node=ctx.createBufferSource(), gain=ctx.createGain();
       node.buffer=buffer; gain.gain.value=Math.min(1,Number(settings.volume));
       node.connect(gain).connect(ctx.destination); node.start();
-    }).catch(()=>{});
+    }).catch(()=>{try{if(settings.enabled && Number(settings.volume)>0)fallback(kind,ctx.currentTime);}catch{}});
     return true;
   }
   const key = 'path-of-gu-audio-v1';
@@ -32,6 +35,10 @@
       if(kind==='click' && t-last<0.07)return;
       last=t;
       if(sample(kind)) return;
+      fallback(kind,t);
+    } catch {}
+  }
+  function fallback(kind,t){
       const notes={click:[360,240,.045],back:[420,180,.09],open:[300,560,.10],confirm:[520,780,.13],error:[180,110,.14],item:[620,940,.09],event:[440,660,.18]};
       const [from,to,duration]=notes[kind]||notes.click;
       const osc=ctx.createOscillator(), gain=ctx.createGain();
@@ -43,7 +50,6 @@
       gain.gain.exponentialRampToValueAtTime(.001,t+duration);
       osc.connect(gain).connect(ctx.destination);
       osc.start(t); osc.stop(t+duration+.01);
-    } catch {}
   }
   function kindFor(el){
     if(el.matches('[data-back-home],#page-back') || /назад|закрыть/i.test(el.textContent))return 'back';
