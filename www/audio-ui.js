@@ -8,6 +8,7 @@
   function play(kind='click'){
     if(!settings.enabled || !window.AudioContext && !window.webkitAudioContext) return;
     try {
+      if (!(Number(settings.volume)>0)) return;
       ctx ||= new (window.AudioContext || window.webkitAudioContext)();
       if(ctx.state==='suspended') ctx.resume().catch(()=>{});
       const t=ctx.currentTime;
