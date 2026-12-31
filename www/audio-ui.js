@@ -84,38 +84,69 @@
 (() => {
   const key='path-of-gu-ambience-v1';
   const scenes={village:{cutoff:850,gain:.045},mountain:{cutoff:350,gain:.065},forest:{cutoff:1200,gain:.04},cave:{cutoff:220,gain:.035}};
-  let prefs={enabled:false,volume:.25},ctx,active,scene=null,epoch=0;
+  const fade=.65;
+  let prefs={enabled:false,volume:.25},ctx,active=null,scene=null,epoch=0,started=false;
+  const voices=new Set();
   try {const saved=JSON.parse(localStorage.getItem(key)||'{}');prefs.enabled=saved.enabled===true;if(Number.isFinite(saved.volume))prefs.volume=Math.max(0,Math.min(1,saved.volume));} catch {}
   function save(){try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}}
-  function stop(){epoch++;if(!active)return;try{active.source.stop();}catch{}try{active.source.disconnect();active.filter.disconnect();active.gain.disconnect();}catch{}active=null;}
-  function update(){if(active)active.gain.gain.value=scenes[scene].gain*prefs.volume;}
-  async function start(){
-    stop();if(!scene||!prefs.enabled||prefs.volume<=0||document.hidden)return false;
+  function target(){return scene&&prefs.enabled?scenes[scene].gain*prefs.volume:0;}
+  function ramp(param,value,time,duration=fade){
+    if(typeof param.cancelAndHoldAtTime==='function')param.cancelAndHoldAtTime(time);
+    else {param.cancelScheduledValues(time);param.setValueAtTime(param.value,time);}
+    param.linearRampToValueAtTime(value,time+duration);
+  }
+  function dispose(v){voices.delete(v);try{v.source.disconnect();v.filter.disconnect();v.gain.disconnect();}catch{}}
+  function retire(v,immediate=false){
+    if(!v||v.retiring)return;
+    v.retiring=true;
+    try{
+      if(immediate){v.source.stop();dispose(v);}
+      else {const t=ctx.currentTime;ramp(v.gain.gain,0,t);v.source.stop(t+fade+.05);}
+    }catch{dispose(v);}
+  }
+  function stop(immediate=false){
+    epoch++;active=null;
+    for(const v of voices)retire(v,immediate);
+  }
+  function update(){if(active)ramp(active.gain.gain,target(),ctx.currentTime,.12);}
+  async function start(force=false){
+    if(force)started=true;
+    const token=++epoch;
+    if(!started||!scene||!prefs.enabled||prefs.volume<=0||document.hidden){stop();return false;}
+    if(active&&active.scene===scene){update();return true;}
     const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio)return false;
-    const token=epoch;
     try{
       if(!ctx||ctx.state==='closed')ctx=new Audio();
       if(ctx.state!=='running')await ctx.resume();
-      if(token!==epoch||ctx.state!=='running')return false;
+      if(token!==epoch||ctx.state!=='running'||document.hidden)return false;
+      if(active&&active.scene===scene){update();return true;}
       const buffer=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate),data=buffer.getChannelData(0);
       let prev=0;for(let i=0;i<data.length;i++){prev=prev*.96+(Math.random()*2-1)*.04;const edge=Math.min(1,i/128,(data.length-1-i)/128);data[i]=prev*edge;}
-      const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain();
-      source.buffer=buffer;source.loop=true;filter.type='lowpass';filter.frequency.value=scenes[scene].cutoff;gain.gain.value=scenes[scene].gain*prefs.volume;
-      source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);active={source,filter,gain};source.start();return true;
+      const source=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),gain=ctx.createGain(),t=ctx.currentTime;
+      source.buffer=buffer;source.loop=true;filter.type='lowpass';filter.frequency.value=scenes[scene].cutoff;
+      gain.gain.setValueAtTime(0,t);
+      source.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+      const v={source,filter,gain,scene,retiring:false};
+      source.onended=()=>{if(active===v)active=null;dispose(v);};
+      voices.add(v);
+      try{source.start();ramp(gain.gain,target(),t);}catch(e){dispose(v);throw e;}
+      const old=active;active=v;if(old)retire(old);
+      return true;
     }catch{return false;}
   }
-  function setScene(value){if(value!==null&&!Object.prototype.hasOwnProperty.call(scenes,value))return false;scene=value;return start();}
+  function setScene(value){if(value!==null&&!Object.prototype.hasOwnProperty.call(scenes,value))return false;scene=value;if(value===null){stop();return true;}return start();}
   function install(panel){
     if(!panel||panel.querySelector('[data-pog-ambience]'))return;
     const wrap=document.createElement('div');wrap.dataset.pogAmbience='';
     wrap.innerHTML='<label><input type="checkbox"> Атмосфера окружения (экспериментальная)</label><label>Громкость атмосферы <input type="range" min="0" max="100" step="5"></label><button type="button">Проверить атмосферу</button>';
     const toggle=wrap.querySelector('[type=checkbox]'),volume=wrap.querySelector('[type=range]');toggle.checked=prefs.enabled;volume.value=Math.round(prefs.volume*100);
-    toggle.addEventListener('change',()=>{prefs.enabled=toggle.checked;save();if(prefs.enabled)start();else stop();});
+    toggle.addEventListener('change',()=>{prefs.enabled=toggle.checked;save();if(prefs.enabled)start(true);else stop();});
     volume.addEventListener('input',()=>{prefs.volume=Number(volume.value)/100;save();if(prefs.volume===0)stop();else if(active)update();else if(prefs.enabled)start();});
-    wrap.querySelector('button').addEventListener('click',()=>{prefs.enabled=true;toggle.checked=true;scene||='village';save();start();});panel.append(wrap);
+    wrap.querySelector('button').addEventListener('click',()=>{prefs.enabled=true;toggle.checked=true;scene||='village';save();start(true);});panel.append(wrap);
   }
   window.addEventListener('pog-audio-settings-ready',e=>install(e.detail.panel));
   install(document.getElementById('pog-audio-settings'));
-  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
-  if(window.PathOfGuAudio)Object.assign(window.PathOfGuAudio,{setScene,stopAmbience:stop,startAmbience:start});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop(true);else if(started)start();});
+  document.addEventListener('pointerdown',()=>{if(started&&prefs.enabled&&scene&&!active)start();},{passive:true});
+  if(window.PathOfGuAudio)Object.assign(window.PathOfGuAudio,{setScene,stopAmbience:stop,startAmbience:()=>start(true)});
 })();
