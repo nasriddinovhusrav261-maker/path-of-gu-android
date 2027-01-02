@@ -84,8 +84,10 @@ Base: dark jade, muted stone, parchment, and restrained antique-gold accents. Av
 - Added dedicated illustrated overview layouts for Character, Cultivation, and Inventory.
 - Added three original SVG illustrations for those screens.
 - Added a shared subsection-page header that inherits the active section's visual palette.
-- Existing subsection content and navigation remain in place; this pass changes presentation only.
-- Runtime rendering, touch behavior, Android build, and device layout are not yet verified.
+- Replaced sidebar-only navigation with a full-screen navigation grid for each section level.
+- Added a tactile raised-jade / antique-gold button treatment and full-screen section layout.
+- Added navigation-stack entries that preserve the previous page scroll position when returning.
+- JavaScript syntax and static navigation wiring are checked in this commit; runtime rendering, Android build, and device layout still require verification.
 
 ## Screen design acceptance checklist
 
