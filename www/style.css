@@ -1419,3 +1419,26 @@ body[data-current-screen^="assistant"] {
   .dossier-copy p,.inventory-cover-copy p { max-width:200px; }
   .aperture-copy { width:80%; }
 }
+
+/* Independent subsection page headers. The active root theme supplies each section's palette. */
+.subscreen-cover { position:relative; display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:104px; padding:16px 18px; overflow:hidden; border:1px solid var(--section-line); border-radius:6px; background:linear-gradient(110deg,#15251e,#0b1712 72%); }
+.subscreen-cover::after { content:""; position:absolute; width:190px; height:190px; right:28px; top:-90px; border:1px solid var(--section-line); border-radius:50%; box-shadow:0 0 0 16px #ffffff05,0 0 0 34px #ffffff03; pointer-events:none; }
+.subscreen-cover h2 { position:relative; margin-top:6px; color:#f0e6ce; font-size:clamp(18px,2.2vw,26px); font-weight:600; }
+.subscreen-cover p { position:relative; margin-top:5px; color:var(--text-soft); font-size:10px; line-height:1.45; }
+.subscreen-cover-mark { position:relative; z-index:1; display:grid; place-items:center; width:52px; height:52px; flex:0 0 52px; border:1px solid var(--section-line); border-radius:50%; color:var(--section-accent); background:#07110f88; font-size:25px; }
+.subscreen-count { position:relative; z-index:1; align-self:flex-end; color:var(--section-accent); font-size:7px; letter-spacing:.13em; text-align:right; }
+.subscreen-content { display:flex; flex-direction:column; gap:10px; min-width:0; }
+body[data-current-screen^="character"] .subscreen-cover { background:linear-gradient(110deg,#382d1d,#17150f 75%); }
+body[data-current-screen^="cultivation"] .subscreen-cover { background:linear-gradient(110deg,#0d3a29,#081912 75%); }
+body[data-current-screen^="inventory"] .subscreen-cover { background:linear-gradient(110deg,#40321a,#19150d 75%); }
+body[data-current-screen^="gu"] .subscreen-cover,body[data-current-screen^="collection"] .subscreen-cover { background:linear-gradient(110deg,#30203e,#15101d 75%); }
+body[data-current-screen^="equipment"] .subscreen-cover { background:linear-gradient(110deg,#482719,#1b100b 75%); }
+body[data-current-screen^="encyclopedia"] .subscreen-cover { background:linear-gradient(110deg,#303a23,#13190f 75%); }
+body[data-current-screen^="map"] .subscreen-cover,body[data-current-screen^="travel"] .subscreen-cover { background:linear-gradient(110deg,#164044,#0b1b1d 75%); }
+body[data-current-screen^="battle"] .subscreen-cover { background:linear-gradient(110deg,#54231f,#1a0d0c 75%); }
+@media(max-width:640px) {
+  .subscreen-cover { min-height:88px; padding:12px; gap:9px; }
+  .subscreen-cover-mark { width:40px; height:40px; flex-basis:40px; font-size:19px; }
+  .subscreen-cover::after { right:-55px; }
+  .subscreen-count { max-width:72px; font-size:6px; }
+}
