@@ -1341,3 +1341,81 @@ body[data-current-screen^="assistant"] {
   body[data-current-screen="home"] .scene-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
   body[data-current-screen="home"] .scene-actions .action-button { min-height: 34px; }
 }
+
+/* Bespoke first-pass layouts: character dossier, cultivation aperture, inventory archive. */
+.designed-section { display:flex; flex-direction:column; gap:14px; min-width:0; }
+.designed-intro { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:2px 2px 0; }
+.designed-intro-copy { min-width:0; }
+.designed-eyebrow { display:block; color:var(--section-accent,var(--gold-bright)); font-size:8px; letter-spacing:.2em; font-weight:700; }
+.designed-intro h2 { margin-top:5px; color:#f0e5c9; font-size:clamp(17px,2vw,23px); font-weight:600; }
+.designed-intro p { margin-top:4px; color:var(--text-soft); font-size:11px; line-height:1.5; max-width:620px; }
+.designed-emblem { width:42px; height:42px; flex:0 0 42px; display:grid; place-items:center; border:1px solid var(--section-line); border-radius:50%; color:var(--section-accent); background:#07110f66; font-size:20px; }
+.designed-route-hint { display:flex; align-items:center; gap:7px; margin-top:9px; color:var(--muted); font-size:9px; }
+.designed-route-hint span { width:6px; height:6px; border-radius:50%; background:var(--section-accent); box-shadow:0 0 9px var(--section-accent); }
+.dossier-cover,.aperture-cover,.inventory-cover { position:relative; min-height:190px; overflow:hidden; border:1px solid var(--section-line); border-radius:7px; background:#111a14; isolation:isolate; }
+.dossier-cover>img,.aperture-cover>img,.inventory-cover>img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; }
+.dossier-shade,.inventory-cover-shade { position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(13,15,12,.97) 0%,rgba(20,20,15,.83) 42%,rgba(20,20,15,.12) 100%); }
+.dossier-copy,.inventory-cover-copy { position:relative; max-width:65%; padding:22px 20px; }
+.dossier-copy h2,.inventory-cover-copy h2 { margin-top:9px; color:#f1dfb6; font-size:clamp(22px,3vw,34px); }
+.dossier-copy p,.inventory-cover-copy p { margin-top:5px; color:#d0c7ad; font-size:11px; line-height:1.45; }
+.dossier-seals { display:flex; flex-wrap:wrap; gap:7px; margin-top:16px; }
+.dossier-seals span { padding:5px 8px; border:1px solid rgba(218,190,127,.5); border-radius:3px; color:#f1d99d; background:#17140ecc; font-size:8px; letter-spacing:.12em; }
+.dossier-mark { position:absolute; right:22px; bottom:12px; color:#e3c98e66; font-size:62px; }
+.designed-stat-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
+.designed-stat { min-width:0; padding:11px 12px; border:1px solid rgba(201,166,107,.25); border-radius:5px; background:linear-gradient(145deg,#2b241a,#15140f); }
+.designed-stat span,.cultivation-rank-panel span,.inventory-item-count span { display:block; color:var(--section-accent); font-size:8px; letter-spacing:.13em; }
+.designed-stat strong { display:block; margin-top:7px; color:#f2e6c9; font-size:clamp(15px,2vw,21px); overflow-wrap:anywhere; }
+.designed-stat small { display:block; margin-top:4px; color:#b7b09c; font-size:9px; }
+.designed-note { display:flex; align-items:flex-start; gap:10px; padding:11px 12px; border:1px solid var(--section-line); border-left:3px solid var(--section-accent); border-radius:4px; background:#17150f99; }
+.designed-note p { color:#c9c3b2; font-size:10px; line-height:1.55; }
+.designed-note-mark { flex:0 0 auto; color:var(--section-accent); font-size:17px; }
+.aperture-cover { min-height:205px; background:#071b13; }
+.aperture-cover>img { object-position:center 48%; opacity:.82; }
+.aperture-copy { position:relative; width:min(54%,420px); padding:22px 20px; }
+.aperture-copy h2 { margin-top:8px; color:#d5f0df; font-size:clamp(21px,3vw,31px); }
+.aperture-copy p { margin-top:5px; color:#b6d4c3; font-size:10px; }
+.aperture-value { margin-top:16px; color:#e4f8e9; font-size:24px; font-weight:700; }
+.aperture-value i { color:#83b49b; font-size:14px; font-style:normal; }
+.aperture-track { width:min(100%,240px); height:5px; margin-top:8px; overflow:hidden; border-radius:9px; background:#08110d; }
+.aperture-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#318e68,#a6e5bc); box-shadow:0 0 10px #70d9a4; }
+.cultivation-rank-panel { position:relative; display:flex; align-items:center; gap:clamp(18px,5vw,55px); padding:17px 20px; overflow:hidden; border:1px solid rgba(112,203,176,.3); border-radius:5px; background:linear-gradient(110deg,#0b261c,#153a2a 55%,#0a1d16); }
+.cultivation-rank-panel>div:first-child,.cultivation-rank-panel>div:nth-child(3) { display:flex; flex-direction:column; gap:7px; }
+.cultivation-rank-panel strong { color:#e0f1d9; font-size:27px; }
+.cultivation-rank-panel strong small { color:#9bbba8; font-size:12px; }
+.cultivation-rank-divider { width:1px; height:42px; background:#9ed8b344; }
+.cultivation-rank-seal { margin-left:auto; color:#8dd9ae33; font-size:54px; }
+.cultivation-note { background:#0b2118aa; }
+.inventory-cover { min-height:190px; background:#1a160f; }
+.inventory-cover>img { object-position:center 52%; opacity:.72; }
+.inventory-cover-copy { max-width:75%; }
+.inventory-item-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.inventory-item-card { display:flex; align-items:center; gap:10px; min-width:0; padding:11px; border:1px solid rgba(209,181,122,.25); border-radius:5px; background:linear-gradient(145deg,#292315,#15130e); }
+.inventory-item-symbol { width:37px; height:37px; flex:0 0 37px; display:grid; place-items:center; border:1px solid rgba(209,181,122,.35); border-radius:5px; color:#e4c77e; background:#17150f; font-size:20px; }
+.inventory-herbs .inventory-item-symbol { color:#91c69a; border-color:#91c69a55; }
+.inventory-food .inventory-item-symbol { color:#d9a77b; border-color:#d9a77b55; }
+.inventory-item-copy { min-width:0; flex:1; }
+.inventory-item-copy strong { display:block; color:#eee0bd; font-size:11px; line-height:1.35; }
+.inventory-item-copy small { display:block; margin-top:4px; color:#b8b09a; font-size:9px; line-height:1.35; }
+.inventory-item-count { text-align:right; flex:0 0 auto; }
+.inventory-item-count b { display:block; margin-top:5px; color:#f1d99d; font-size:16px; }
+.inventory-note { border-color:#a88a4c55; border-left-color:#d1b57a; }
+@media (max-width:640px) {
+  .designed-section { gap:10px; }
+  .dossier-cover,.inventory-cover { min-height:160px; }
+  .aperture-cover { min-height:180px; }
+  .dossier-copy,.inventory-cover-copy { max-width:78%; padding:17px 14px; }
+  .dossier-mark { right:10px; bottom:8px; font-size:44px; }
+  .designed-stat-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .designed-stat { padding:9px; }
+  .aperture-copy { width:72%; padding:17px 14px; }
+  .cultivation-rank-panel { padding:13px; gap:15px; }
+  .cultivation-rank-panel strong { font-size:22px; }
+  .cultivation-rank-seal { font-size:38px; }
+  .inventory-item-grid { grid-template-columns:1fr; }
+  .inventory-item-card { padding:9px; }
+}
+@media (max-width:380px) {
+  .dossier-copy h2,.inventory-cover-copy h2 { font-size:21px; }
+  .dossier-copy p,.inventory-cover-copy p { max-width:200px; }
+  .aperture-copy { width:80%; }
+}
