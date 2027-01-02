@@ -1442,3 +1442,186 @@ body[data-current-screen^="battle"] .subscreen-cover { background:linear-gradien
   .subscreen-cover::after { right:-55px; }
   .subscreen-count { max-width:72px; font-size:6px; }
 }
+
+
+/* ── Full-screen section navigation and tactile 3D jade controls ─────────── */
+#section-sidebar[hidden] { display: none !important; }
+.screen-nav-grid[hidden] { display: none !important; }
+.game-app.is-fullscreen-section .topbar,
+.game-app.is-fullscreen-section .world-status,
+.game-app.is-fullscreen-section .bottom-nav {
+  display: none !important;
+}
+.game-app.is-fullscreen-section .game-layout {
+  padding: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left));
+  gap: 0;
+}
+.game-app.is-fullscreen-section .section-page {
+  border-radius: 0;
+  border-width: 0;
+  min-height: 0;
+  background:
+    radial-gradient(ellipse at 82% 0%, rgba(65, 130, 98, .17), transparent 42%),
+    linear-gradient(145deg, #10251d, #08130f 64%, #0c1b15);
+}
+.game-app.is-fullscreen-section .page-header {
+  min-height: 68px;
+  padding: 12px clamp(14px, 3vw, 30px);
+  background: linear-gradient(105deg, #122a20, #0b1913 72%, #17291d);
+  box-shadow: 0 5px 18px #0007, inset 0 1px #ffffff0b;
+}
+.game-app.is-fullscreen-section .page-header h1 {
+  font-size: clamp(20px, 3vw, 30px);
+}
+.game-app.is-fullscreen-section .page-subtitle {
+  white-space: normal;
+  font-size: 12px;
+}
+.game-app.is-fullscreen-section .page-workspace {
+  display: block;
+  overflow: hidden;
+}
+.game-app.is-fullscreen-section .page-body {
+  width: 100%;
+  height: 100%;
+  padding: clamp(12px, 2.4vw, 28px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #76623e transparent;
+}
+.game-app.is-fullscreen-section .page-info { display: none; }
+.game-app.is-fullscreen-section .rich-content {
+  width: min(100%, 1180px);
+  margin: 0 auto;
+}
+.screen-nav-grid {
+  width: min(100%, 1180px);
+  margin: clamp(14px, 2vw, 24px) auto 8px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr));
+  gap: clamp(10px, 1.6vw, 18px);
+}
+.screen-nav-card,
+.action-button,
+.menu-button {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid #9b8753;
+  border-radius: 9px;
+  background:
+    linear-gradient(155deg, #315844 0%, #1a3828 38%, #0d2118 100%);
+  color: #f0e6c9;
+  box-shadow:
+    0 5px 0 #07110c,
+    0 7px 13px #0008,
+    inset 0 2px 1px #ffffff24,
+    inset 0 -3px 7px #0006;
+  text-shadow: 0 1px 2px #000b;
+  transition: transform .13s ease, box-shadow .13s ease, filter .13s ease;
+}
+.screen-nav-card {
+  min-height: 86px;
+  padding: 17px 48px 17px 58px;
+  display: flex;
+  align-items: center;
+  text-align: left;
+  gap: 12px;
+}
+.screen-nav-card::before,
+.action-button::before,
+.menu-button::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid #d7bd7a35;
+  border-radius: 6px;
+  pointer-events: none;
+}
+.screen-nav-index {
+  position: absolute;
+  left: 17px;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #c6a86688;
+  border-radius: 50%;
+  color: #e4c77d;
+  background: linear-gradient(145deg, #294b36, #0a1710);
+  box-shadow: inset 0 1px 4px #0009, 0 1px 2px #ffffff12;
+  font-size: 10px;
+}
+.screen-nav-title {
+  font-size: clamp(13px, 1.4vw, 16px);
+  line-height: 1.35;
+  font-weight: 600;
+}
+.screen-nav-arrow {
+  position: absolute;
+  right: 17px;
+  color: #dfc47e;
+  font-size: 19px;
+}
+.screen-nav-card:active,
+.action-button:active,
+.menu-button:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #07110c, 0 3px 7px #0008, inset 0 2px 5px #0008;
+}
+.screen-nav-card:hover,
+.action-button:hover,
+.menu-button:hover {
+  filter: brightness(1.16);
+  border-color: #e0c77f;
+}
+.game-app.is-fullscreen-section .page-back {
+  min-height: 40px;
+  padding: 8px 17px;
+  border: 1px solid #d1b56f;
+  border-radius: 7px;
+  background: linear-gradient(155deg, #9b7b40, #57452a 62%, #352c1d);
+  color: #fff0c4;
+  box-shadow: 0 4px 0 #211b12, 0 6px 10px #0007, inset 0 1px #fff5;
+  font-weight: 600;
+}
+.game-app.is-fullscreen-section .page-back:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #211b12, inset 0 2px 5px #0008;
+}
+.game-app.is-fullscreen-section .designed-intro,
+.game-app.is-fullscreen-section .subscreen-cover {
+  max-width: 1180px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.game-app.is-fullscreen-section .subscreen-content {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+@media (max-width: 680px) {
+  .game-app.is-fullscreen-section .page-header {
+    min-height: 76px;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+  .game-app.is-fullscreen-section .page-header h1 {
+    font-size: 18px;
+  }
+  .game-app.is-fullscreen-section .page-back {
+    min-height: 38px;
+    padding: 7px 11px;
+    font-size: 11px;
+  }
+  .game-app.is-fullscreen-section .page-body {
+    padding: 12px;
+  }
+  .screen-nav-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .screen-nav-card { min-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen-nav-card, .action-button, .menu-button, .page-back { transition: none; }
+}
