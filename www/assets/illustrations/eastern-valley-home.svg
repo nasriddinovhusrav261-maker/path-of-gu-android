@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 620" role="img" aria-labelledby="title desc">
+<title id="title">Восточные равнины — долина клана</title>
+<desc id="desc">Рассвет над горной долиной, рекой, мостом и поселением культиваторов.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#203b3b"/><stop offset=".55" stop-color="#a77d58"/><stop offset="1" stop-color="#e0b77c"/></linearGradient>
+ <linearGradient id="mist" x2="0" y2="1"><stop stop-color="#e8d2a1" stop-opacity=".5"/><stop offset="1" stop-color="#a9bca4" stop-opacity="0"/></linearGradient>
+ <linearGradient id="mount" x2=".2" y2="1"><stop stop-color="#506a62"/><stop offset="1" stop-color="#172b27"/></linearGradient>
+ <linearGradient id="river" x2="0" y2="1"><stop stop-color="#8eb4a6"/><stop offset="1" stop-color="#274f4b"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#384b42"/><stop offset="1" stop-color="#111f1b"/></linearGradient>
+ <linearGradient id="foreground" x2="0" y2="1"><stop stop-color="#355c48"/><stop offset="1" stop-color="#0c2119"/></linearGradient>
+ <radialGradient id="sun"><stop stop-color="#fff0bc"/><stop offset="1" stop-color="#e6ae6b" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1600" height="620" fill="url(#sky)"/>
+<circle cx="1120" cy="170" r="150" fill="url(#sun)"/><circle cx="1120" cy="170" r="48" fill="#f4d39a" opacity=".9"/>
+<path d="M0 315 170 120 270 260 440 70 600 280 760 115 920 290 1100 82 1290 280 1450 110 1600 280V620H0Z" fill="#354d49" opacity=".65"/>
+<path d="m0 380 200-180 145 135 210-225 180 220 190-165 180 175 200-215 180 180 115-80V620H0Z" fill="url(#mount)"/>
+<path d="M0 420q190-110 380-25t390-18 420 15 410-55v283H0Z" fill="#526d58" opacity=".55"/>
+<path d="M0 430q240-90 480-5t430 5 690-45" fill="none" stroke="#e4c18b" stroke-opacity=".25" stroke-width="18"/>
+<path d="M700 620q130-120 265-175t260-15 375-95v285Z" fill="url(#river)" opacity=".9"/>
+<path d="M0 505q240-90 420-30t310 15 210-70" fill="none" stroke="#c8d9c4" stroke-opacity=".35" stroke-width="7"/>
+<path d="M0 565q240-80 450-15t310 0" fill="none" stroke="#d6e4cf" stroke-opacity=".22" stroke-width="4"/>
+<!-- ridge temple -->
+<g transform="translate(940 155)">
+ <path d="M-40 150h360v18H-40Z" fill="#17251f"/><path d="M10 95h260v58H10Z" fill="#263c32"/>
+ <path d="M-12 98 140 28 292 98Z" fill="url(#roof)" stroke="#c6a66a" stroke-width="3"/>
+ <path d="M34 78 140 25 246 78" fill="none" stroke="#d2b879" stroke-width="4"/>
+ <path d="M38 98v55m205-55v55M70 105v48m140-48v48" stroke="#b9955b" stroke-width="5"/>
+ <path d="M92 116h96v37H92Z" fill="#182720"/><path d="M119 116v37m42-37v37" stroke="#9e8050" stroke-width="3"/>
+ <path d="M140 28V-8" stroke="#d8bd7d" stroke-width="3"/><path d="M140-8l26 10-26 10Z" fill="#b98e4f"/>
+</g>
+<!-- village -->
+<g fill="#253a30" stroke="#b28e59" stroke-width="2">
+ <path d="M1080 380h135v72h-135Z"/><path d="m1060 385 88-52 90 52Z" fill="url(#roof)"/>
+ <path d="M1240 420h160v80h-160Z"/><path d="m1220 425 100-60 100 60Z" fill="url(#roof)"/>
+ <path d="M900 430h110v65H900Z"/><path d="m885 435 70-45 70 45Z" fill="url(#roof)"/>
+ <path d="M1410 475h110v70h-110Z"/><path d="m1394 480 70-45 72 45Z" fill="url(#roof)"/>
+</g>
+<g fill="#e4bd79" opacity=".85"><rect x="1110" y="410" width="12" height="20"/><rect x="1160" y="410" width="12" height="20"/><rect x="1280" y="455" width="14" height="22"/><rect x="1340" y="455" width="14" height="22"/><rect x="940" y="455" width="12" height="18"/></g>
+<!-- bridge -->
+<path d="M790 500q145-110 300 0" fill="none" stroke="#493b2b" stroke-width="19"/><path d="M790 500q145-110 300 0" fill="none" stroke="#b99560" stroke-width="4"/><path d="M820 490v-26m55 5v-28m55 0v-25m55 25v-25m55 28v-20m55 42v-20" stroke="#c7a66e" stroke-width="4"/>
+<!-- foreground slopes and trees -->
+<path d="M0 520q160-85 350-30t330 45q-150 100-320 85H0Z" fill="url(#foreground)"/>
+<path d="M0 580q180-55 330-10t260 50H0Z" fill="#0a1c15"/>
+<g fill="#132a20"><path d="m90 490 38-105 38 105Z"/><path d="m145 515 30-85 30 85Z"/><path d="m360 535 48-130 48 130Z"/><path d="m1490 540 44-120 44 120Z"/><path d="m1415 555 34-95 34 95Z"/></g>
+<g stroke="#d5b477" stroke-width="2" opacity=".55"><path d="M0 605q210-70 410-10M1150 600q200-90 450-35"/></g>
+<!-- atmospheric haze -->
+<path d="M0 335q260-55 520 0t520-4 560 5v125q-300-60-560-5t-520 0T0 470Z" fill="url(#mist)" opacity=".55"/>
+</svg>

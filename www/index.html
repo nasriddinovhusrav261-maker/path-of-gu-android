@@ -100,12 +100,24 @@
           </aside>
 
           <div class="page-body" id="page-body">
+            <section class="home-hero" aria-label="Текущая локация">
+              <img class="home-hero-art" src="assets/illustrations/eastern-valley-home.svg" alt="Горная долина Восточных равнин на рассвете" />
+              <div class="home-hero-shade"></div>
+              <div class="home-hero-copy">
+                <span class="home-hero-kicker">ВОСТОЧНЫЕ РАВНИНЫ · ПЕРВЫЙ РЕГИОН</span>
+                <h2>Рынок трёх дорог</h2>
+                <p>Торговые пути сходятся у подножия гор. Новый день приносит новые возможности.</p>
+                <div class="home-hero-tags"><span>Рассвет</span><span>Спокойная обстановка</span><span>Торговый узел</span></div>
+              </div>
+              <div class="home-hero-compass" aria-hidden="true">東</div>
+            </section>
             <div class="page-info">
               <div class="info-emblem" aria-hidden="true">◈</div>
               <p id="activity-text">Мир продолжает жить своей жизнью.</p>
             </div>
 
             <div class="rich-content" id="rich-content"></div>
+            <nav class="screen-nav-grid" id="screen-nav-grid" aria-label="Подразделы" hidden></nav>
           </div>
         </div>
       </section>
@@ -139,5 +151,6 @@
   <script src="rich-views.js"></script>
   <script src="app.js"></script>
   <script src="engine.bundle.js"></script>
+  <script src="section-designs.js"></script>
 </body>
 </html>

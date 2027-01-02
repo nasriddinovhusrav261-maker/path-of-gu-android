@@ -238,6 +238,12 @@ elements.actions.addEventListener("click", (event) => {
   }
 });
 
+// Полноэкранная сетка использует тот же стек переходов, что и остальные кнопки.
+document.getElementById("screen-nav-grid")?.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-subscreen]");
+  if (button) navigateTo(button.dataset.subscreen);
+});
+
 
 
 const sectionNavigation = {
@@ -713,7 +719,7 @@ const navigationTree = Object.fromEntries(
   ])
 );
 
-const navigationStack = [];
+const navigationStack = []; // { screenId, scrollTop } — сохраняет состояние предыдущего экрана.
 
 function findNavigationNode(screenId) {
   const parts = screenId.split(".");
@@ -791,6 +797,27 @@ function renderScreen(screenId) {
     window.renderRichView(screenId, window.__PATH_OF_GU_STATE__ || null, node);
   }
 
+  // Полноэкранная навигация: каждый уровень получает собственную сетку переходов.
+  const navGrid = document.getElementById("screen-nav-grid");
+  if (navGrid) {
+    navGrid.replaceChildren();
+    const destinations = children || [];
+    destinations.forEach((child, index) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "screen-nav-card";
+      button.dataset.subscreen = child.id;
+      button.innerHTML = `<span class="screen-nav-index">${String(index + 1).padStart(2, "0")}</span><span class="screen-nav-title">${child.title}</span><span class="screen-nav-arrow" aria-hidden="true">↗</span>`;
+      navGrid.appendChild(button);
+    });
+    navGrid.hidden = destinations.length === 0;
+  }
+
+  const appRoot = document.getElementById("game-app");
+  if (appRoot) appRoot.classList.toggle("is-fullscreen-section", screenId !== "home");
+  const sidebar = document.getElementById("section-sidebar");
+  if (sidebar) sidebar.hidden = screenId !== "home";
+
   document.querySelectorAll("[data-screen]").forEach(button => {
     const active = button.dataset.screen === rootId;
     button.classList.toggle("active", active);
@@ -819,12 +846,20 @@ function navigateTo(screenId) {
   const currentScreen = document.body.dataset.currentScreen || "home";
   if (screenId === currentScreen) return;
 
-  navigationStack.push(currentScreen);
+  const pageBody = document.getElementById("page-body");
+  navigationStack.push({
+    screenId: currentScreen,
+    scrollTop: pageBody ? pageBody.scrollTop : 0
+  });
   renderScreen(screenId);
+  if (pageBody) pageBody.scrollTop = 0;
 }
 
 function goBack() {
-  renderScreen(navigationStack.pop() || "home");
+  const previous = navigationStack.pop();
+  renderScreen(previous?.screenId || "home");
+  const pageBody = document.getElementById("page-body");
+  if (pageBody) pageBody.scrollTop = previous?.scrollTop || 0;
 }
 
 window.setScreen = setScreen;
