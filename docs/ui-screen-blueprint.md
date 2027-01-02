@@ -79,6 +79,14 @@ Base: dark jade, muted stone, parchment, and restrained antique-gold accents. Av
 - Settings: Game; Interface; Sound; Notifications; Accessibility.
 - Assistant: Search; Planning; World questions; Game help.
 
+## Implementation progress
+
+- Added dedicated illustrated overview layouts for Character, Cultivation, and Inventory.
+- Added three original SVG illustrations for those screens.
+- Added a shared subsection-page header that inherits the active section's visual palette.
+- Existing subsection content and navigation remain in place; this pass changes presentation only.
+- Runtime rendering, touch behavior, Android build, and device layout are not yet verified.
+
 ## Screen design acceptance checklist
 
 1. The screen has a clear title, short context line, and recognizable visual identity.
