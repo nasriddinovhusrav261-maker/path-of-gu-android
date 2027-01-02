@@ -120,9 +120,43 @@
 
   window.renderRichView = function (screenId, state, node) {
     originalRender(screenId, state, node);
-    if (node) return;
     const container = document.getElementById("rich-content");
     if (!container) return;
+    if (node) {
+      const root = String(screenId || "").split(".")[0];
+      const oldContent = container.innerHTML;
+      const sectionNames = {
+        character: "ДОСЬЕ КУЛЬТИВАТОРА",
+        cultivation: "ВНУТРЕННИЙ ПУТЬ",
+        collection: "АРХИВ ГУ",
+        gu: "УПРАВЛЕНИЕ ГУ",
+        equipment: "АРСЕНАЛ",
+        encyclopedia: "ЗНАНИЯ О МИРЕ",
+        inventory: "ЛИЧНЫЕ ЗАПАСЫ",
+        map: "КАРТА МИРА",
+        journal: "ЗАПИСИ ПУТЕШЕСТВЕННИКА",
+        battle: "ТАКТИЧЕСКИЙ РАЗДЕЛ",
+        professions: "МАСТЕРСКИЕ И РЕМЕСЛО",
+        clan: "РОД И КЛАН",
+        npcs: "ЖИТЕЛИ МИРА",
+        construction: "ВЛАДЕНИЯ И ПОСТРОЙКИ",
+        chronicle: "ЛЕТОПИСЬ",
+        settings: "ПАРАМЕТРЫ ИГРЫ",
+        assistant: "СПРАВОЧНЫЙ РАЗДЕЛ"
+      };
+      container.innerHTML = `
+        <header class="subscreen-cover subscreen-${escapeHtml(root)}">
+          <div class="subscreen-cover-mark" aria-hidden="true">${root === "cultivation" ? "道" : root === "character" ? "卷" : root === "inventory" ? "藏" : "記"}</div>
+          <div>
+            <span class="designed-eyebrow">${sectionNames[root] || "РАЗДЕЛ МИРА"}</span>
+            <h2>${escapeHtml(node.title || "Подраздел")}</h2>
+            <p>Отдельная страница подраздела. Данные и функции подключаются поэтапно.</p>
+          </div>
+          ${node.children?.length ? '<span class="subscreen-count">ЕСТЬ ВЛОЖЕННЫЕ КАТЕГОРИИ</span>' : ""}
+        </header>
+        <div class="subscreen-content">${oldContent}</div>`;
+      return;
+    }
     if (screenId === "character") container.innerHTML = characterScreen(state);
     else if (screenId === "cultivation") container.innerHTML = cultivationScreen(state);
     else if (screenId === "inventory") container.innerHTML = inventoryScreen(state);
