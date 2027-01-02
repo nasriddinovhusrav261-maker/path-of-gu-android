@@ -238,6 +238,12 @@ elements.actions.addEventListener("click", (event) => {
   }
 });
 
+// Полноэкранная сетка использует тот же стек переходов, что и остальные кнопки.
+document.getElementById("screen-nav-grid")?.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-subscreen]");
+  if (button) navigateTo(button.dataset.subscreen);
+});
+
 
 
 const sectionNavigation = {
@@ -810,7 +816,7 @@ function renderScreen(screenId) {
   const appRoot = document.getElementById("game-app");
   if (appRoot) appRoot.classList.toggle("is-fullscreen-section", screenId !== "home");
   const sidebar = document.getElementById("section-sidebar");
-  if (sidebar) sidebar.hidden = true;
+  if (sidebar) sidebar.hidden = screenId !== "home";
 
   document.querySelectorAll("[data-screen]").forEach(button => {
     const active = button.dataset.screen === rootId;
